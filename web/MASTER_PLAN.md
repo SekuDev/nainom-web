@@ -55,3 +55,6 @@ Today prioritizes dose progress, next unmarked sample dose, schedule and add act
 
 ## Navigation regression and GlassCore refinement
 Navigation must be synchronous and independent of motion. Test every tab, history, normal and reduced motion, and solid mode. GlassCore adds layered specular edges, responsive light, raised sliding lens and stable pointer targets. Keep startup recovery available and preserve local records. Verify CI before declaring a release tested.
+
+## Settings and practical management
+Settings uses compact grouped rows with clear labels and segmented controls, not unequal card columns. Medicine stock is manually counted, optional, sample-only and never inferred from recorded doses; low-stock thresholds are user-set. Ended schedule filtering preserves past records. Journal displays seven-day scheduled vs recorded sample doses, not medical adherence judgments. Keep advanced features off Today. No additional paid services.

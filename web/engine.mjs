@@ -6,3 +6,7 @@ export const scheduled=(m,day)=>{const delta=dayNumber(day)-dayNumber(m.start);r
 export const schedule=(meds,day)=>meds.filter(m=>scheduled(m,day)).sort((a,b)=>a.time.localeCompare(b.time));
 export function validate(m){return typeof m.name==='string'&&m.name.trim().length>0&&m.name.length<=80&&typeof m.dose==='string'&&m.dose.trim().length>0&&m.dose.length<=80&&/^([01]\d|2[0-3]):[0-5]\d$/.test(m.time)&&Number.isFinite(dayNumber(m.start))&&[1,2,3,7].includes(m.interval)}
 export function progress(meds,logs,day){const total=schedule(meds,day);const taken=total.filter(m=>!!logs[logKey(day,m.id)]).length;return {total:total.length,taken,pending:total.length-taken,percent:total.length?Math.round(taken/total.length*100):null}}
+
+export function validStock(s){return !!s&&[s.remaining,s.threshold].every(n=>Number.isInteger(n)&&n>=0&&n<=100000)}
+export function stockLevel(s){return !validStock(s)?'unknown':s.remaining===0?'empty':s.remaining<=s.threshold?'low':'ok'}
+export function weeklyRecords(meds,logs,end){return Array.from({length:7},(_,i)=>{const day=shift(end,i-6);return {day,...progress(meds,logs,day)}})}
