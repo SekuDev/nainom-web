@@ -22,3 +22,16 @@ body{background:radial-gradient(ellipse at 85% 0,#dce4fa,transparent 52%),linear
 .nainom-picker[hidden],select[data-nainom-picker][hidden]{display:none!important}
 
 #appIntro[hidden]{display:none!important}.startup-recovery .primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:4px 9px 7px 0}.startup-code{font-size:11px!important;color:var(--soft);letter-spacing:.1px}
+
+/* Flow transition: independent of layout and input. Persistent navigation never moves. */
+.route-wash{position:fixed;z-index:2;pointer-events:none;opacity:0;transform-origin:50% 0;contain:strict;border-radius:24px;background:linear-gradient(180deg,transparent 0%,#8d9bec18 28%,#b7c8ff56 70%,#c8f3ec63 95%,transparent 100%);will-change:auto}
+body[data-theme=night] .route-wash{background:linear-gradient(180deg,transparent 0%,#7b94e51c 28%,#9fb5ff54 72%,#a4ead54d 95%,transparent 100%)}
+body[data-route-pending] main{overflow-anchor:none}
+.dock .nav{font-weight:680;transform:none;transition:color .24s ease}
+.dock .nav.active{font-weight:680}
+.dock .nav:active{transform:none}
+.dock .nav svg{transform:translateY(0);transition:transform .30s cubic-bezier(.16,.78,.22,1)}
+.dock .nav.active svg{transform:translateY(-1px)}
+.dock-lens{transition:transform .46s cubic-bezier(.16,.78,.22,1),width .32s ease-out}
+@media(prefers-reduced-motion:reduce){.route-wash{display:none!important}.dock .nav,.dock .nav svg,.dock-lens{transition:none!important}}
+body[data-motion=off] .route-wash{display:none!important}body[data-motion=off] .dock .nav,body[data-motion=off] .dock .nav svg,body[data-motion=off] .dock-lens{transition:none!important}

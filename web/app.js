@@ -16,9 +16,12 @@ const tabs=[['today','Today','Today','M12 3v2 M12 19v2 M3 12h2 M19 12h2 M12 7a5 
 function icon(path){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);p.setAttribute('d',path);svg.append(p);return svg}
 document.querySelectorAll('[data-nainom-picker]').forEach(select=>{try{enhancePicker(select)}catch(err){console.warn('Picker enhancement unavailable',err?.name);select.hidden=false;const ui=select.parentElement.querySelector('.nainom-picker');if(ui)ui.hidden=true}});
 for(const id of ['#side','#dock']){for(const [key,label,,path] of tabs){const b=node('button','nav');b.type='button';b.dataset.nav=key;b.append(icon(path),node('span','',label));$(id).append(b)}}
-// Route changes do not depend on animations.
-let routeAnimation=[];
-function go(id,{scroll=true}={}){
+// Route changes are synchronous at commit. Only direct tab intent gets a brief exit.
+let routeAnimation=[],routeExit=null,routeTimer=0,pendingRoute=null;
+function cancelRouteIntent(){clearTimeout(routeTimer);routeTimer=0;pendingRoute=null;routeExit?.cancel();routeExit=null;document.body.removeAttribute('data-route-pending')}
+function go(id,{scroll=true,animate=true}={}){
+ cancelRouteIntent();for(const animation of routeAnimation)animation.cancel();routeAnimation=[];
+ document.body.classList.remove('launch-arrived');
  if(!tabs.some(t=>t[0]===id))id='today';
  const previousView=active;active=id;document.body.dataset.route=id;
  const target=document.getElementById(id);
@@ -26,12 +29,27 @@ function go(id,{scroll=true}={}){
  for(const b of $$('.nav')){const on=b.dataset.nav===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  alignLens($('#dock'));
  $('#title').textContent=tabs.find(t=>t[0]===id)[2];
- render();if(scroll)window.scrollTo(0,0);
- for(const animation of routeAnimation)animation.cancel();routeAnimation=[];
- if(previousView!==id)routeAnimation=routeMotion(target,$('#title'));
+ render();if(scroll){try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch{window.scrollTo(0,0)}}
+ if(previousView!==id&&animate&&motionAllowed())routeAnimation=routeMotion(target,$('#title'),$('#routeWash'));
 }
-function navigate(id){if(!tabs.some(t=>t[0]===id))id='today';if(location.hash!=='#'+id)location.hash=id;go(id)}
+function navigate(id,{transition=false}={}){
+ if(!tabs.some(t=>t[0]===id))id='today';
+ if(id===active){cancelRouteIntent();return}
+ const commit=()=>{if(location.hash!=='#'+id)location.hash=id;go(id)};
+ if(!transition||!motionAllowed()||document.querySelector('dialog[open]')){commit();return}
+ if(pendingRoute===id)return;
+ cancelRouteIntent();for(const animation of routeAnimation)animation.cancel();routeAnimation=[];
+ pendingRoute=id;document.body.dataset.routePending=id;
+ routeExit=animateSafe(document.getElementById(active),[{opacity:1},{opacity:.76}],{duration:115,easing:'ease-in',fill:'forwards'});
+ if(!routeExit){commit();return}
+ routeTimer=setTimeout(()=>{if(pendingRoute===id)commit()},115)
+}
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id!==active)go(id)});
+ // A tap on existing content cancels an uncommitted tab intent, never delaying a record or form.
+document.addEventListener('pointerdown',e=>{if(pendingRoute&&!e.target.closest?.('.nav'))cancelRouteIntent()},{capture:true,passive:true});
+document.addEventListener('focusin',e=>{if(pendingRoute&&!e.target.closest?.('.nav'))cancelRouteIntent()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){const pending=pendingRoute;if(pending)navigate(pending);for(const animation of routeAnimation)animation.cancel();routeAnimation=[]}});
+
 function appearance(){for(const k of ['sound','haptics'])for(const b of $$('button[data-'+k+']'))b.setAttribute('aria-pressed',String(b.dataset[k]===(state[k]==='on'?'on':'off')));document.body.dataset.theme=state.theme==='night'?'night':'day';document.body.dataset.motion=state.motion==='off'?'off':'on';document.body.dataset.glass=state.glass==='off'?'off':'on';document.querySelector('meta[name=theme-color]').content=state.theme==='night'?'#101727':'#f0f2f8';$$('button[data-glass]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.glass===document.body.dataset.glass)));$$('button[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===state.theme)));$$('button[data-motion]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.motion===state.motion)))}
 function render(){const now=dayKey();date=rollDate(date,observedToday,now);observedToday=now;appearance();$('#date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(active==='today')today();else if(active==='cabinet')cabinet();else if(active==='records')records()}
 const timeText=t=>{const[h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'AM':'PM')};
@@ -59,11 +77,11 @@ $('#medForm').addEventListener('submit',e=>{e.preventDefault();const m=Object.fr
 $('#noteForm').addEventListener('submit',e=>{e.preventDefault();const text=e.target.elements.note.value.trim();if(!text)return;state.notes.push({id:uid(),text,day:dayKey()});$('#noteDialog').close();change('Note saved')});
 $('#search').addEventListener('input',cabinet);$('#jumpDate').addEventListener('change',e=>{if(e.target.value){date=e.target.value;today()}});
 $('#theme').addEventListener('click',()=>{state.theme=state.theme==='night'?'day':'night';change()});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.cabinetFilter){cabinetFilter=b.dataset.cabinetFilter;cabinet();return}if(b.dataset.filter){filter=b.dataset.filter;today();return}if(b.dataset.nav){navigate(b.dataset.nav);return}if(b.dataset.date){date=b.dataset.date;today();return}if(b.dataset.theme){state.theme=b.dataset.theme;change();return}if(b.dataset.motion){state.motion=b.dataset.motion;change();return}if(b.dataset.glass){state.glass=b.dataset.glass;change();return}for(const k of ['sound','haptics'])if(b.dataset[k]){state[k]=b.dataset[k];change();return}const a=b.dataset.do,id=b.dataset.id;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.cabinetFilter){cabinetFilter=b.dataset.cabinetFilter;cabinet();return}if(b.dataset.filter){filter=b.dataset.filter;today();return}if(b.dataset.nav){navigate(b.dataset.nav,{transition:b.classList.contains('nav')});return}if(b.dataset.date){date=b.dataset.date;today();return}if(b.dataset.theme){state.theme=b.dataset.theme;change();return}if(b.dataset.motion){state.motion=b.dataset.motion;change();return}if(b.dataset.glass){state.glass=b.dataset.glass;change();return}for(const k of ['sound','haptics'])if(b.dataset[k]){state[k]=b.dataset[k];change();return}const a=b.dataset.do,id=b.dataset.id;
 if(a==='add')editor();else if(a==='edit')editor(id);else if(a==='stock')openStock(id);else if(a==='close')$('#editor').close();else if(a==='close-note')$('#noteDialog').close();else if(a==='today'){date=dayKey();filter='all';today()}else if(a==='take'){if(date>dayKey())return;if(b.id==='nextDoseMark'){const now=performance.now();if(now<nextDoseGuardUntil)return;nextDoseGuardUntil=now+650}const m=schedule(state.meds,date).find(x=>x.id===id);if(!m)return;const k=logKey(date,id),done=!!state.logs[k];if(done)delete state.logs[k];else state.logs[k]={day:date,id,name:m.name,dose:m.dose,time:m.time,recorded:new Date().toISOString()};change(done?'Record undone':'Dose recorded');feedbackMotion($('.instrument'),done?'undo':'confirm')}else if(a==='archive'){const m=state.meds.find(x=>x.id===id);if(m&&!m.end&&confirm('End this schedule after today? Past records will remain.')){m.end=shift(dayKey(),1);change('Schedule ends after today')}}else if(a==='note'){$('#noteForm').reset();$('#noteDialog').showModal()}else if(a==='delete-note'){if(confirm('Delete this note?')){state.notes=state.notes.filter(n=>n.id!==id);change('Note deleted')}}else if(a==='seed'){if(state.meds.length||state.notes.length||Object.keys(state.logs).length){notify('Clear existing local records before loading the demo.');return}for(const [name,time,interval] of [['Example A','08:00',1],['Example B','13:00',1],['Example C','20:00',2]])state.meds.push({id:uid(),name,time,interval,start:shift(dayKey(),-6),dose:'Example amount',notes:'Example entry'});change('Examples loaded')}else if(a==='reset'&&confirm('Delete all local medicine schedules, dose records and notes in this browser? This cannot be undone.')){state={...fresh(),theme:state.theme,motion:state.motion,glass:state.glass,sound:state.sound,haptics:state.haptics};change('Local records deleted')}});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('#install').hidden=false});$('#install').addEventListener('click',async()=>{if(!installEvent)return;try{await installEvent.prompt();await installEvent.userChoice}finally{installEvent=null;$('#install').hidden=true}});window.addEventListener('appinstalled',()=>{$('#install').hidden=true;notify('App installed')});
 
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});go(location.hash.slice(1),{scroll:false});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});go(location.hash.slice(1),{scroll:false,animate:false});
 
 // MotionCore: bounded pointer material and an interruptible spring on the instrument.
 // No global animation loop; only responds to mouse input, not touch scrolling.
