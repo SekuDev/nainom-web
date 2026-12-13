@@ -58,3 +58,6 @@ Navigation must be synchronous and independent of motion. Test every tab, histor
 
 ## Settings and practical management
 Settings uses compact grouped rows with clear labels and segmented controls, not unequal card columns. Medicine stock is manually counted, optional, sample-only and never inferred from recorded doses; low-stock thresholds are user-set. Ended schedule filtering preserves past records. Journal displays seven-day scheduled vs recorded sample doses, not medical adherence judgments. Keep advanced features off Today. No additional paid services.
+
+## Atelier visual release
+Unify app and landing through porcelain, indigo instrument surfaces, jade completion signals, custom vector controls, differentiated screen compositions, refined optical navigation and bounded MotionCore animations. Home retains essential actions; Settings stays compact. Route state remains synchronous and independent of motion, no content fades or blocking transition overlays. Motion respects user and system settings. Capture each screen at four widths and verify dark mode, offline and update flows. No external font, renderer, API, account, or paid dependency introduced.

@@ -17,11 +17,12 @@ try {
    await page.locator('#'+id).waitFor();
    assert.deepEqual(await page.locator('.view:not([hidden])').evaluateAll(v=>v.map(x=>x.id)),[id]);
    assert.equal(await page.locator(nav+' [aria-current=page]').getAttribute('data-nav'),id);
-   assert.deepEqual(errors,[]);
+   assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow in '+id+' at '+width);
+   if(['cabinet','records','explore','settings'].includes(id))await page.screenshot({path:'artifacts/atelier-'+id+'-'+width+'.png',fullPage:true,animations:'disabled'});
   }
   await page.goBack();await page.locator('#explore').waitFor();await page.goForward();await page.locator('#today').waitFor();
   await page.locator(nav+' [data-nav=settings]').click();await page.locator('#settings').waitFor();
-  await page.locator('[data-motion=off]').click();await page.locator(nav+' [data-nav=cabinet]').click();await page.locator('#cabinet').waitFor();await page.locator(nav+' [data-nav=settings]').click();await page.locator('[data-motion=on]').click();
+  await page.locator('[data-motion=off]').click();await page.locator(nav+' [data-nav=cabinet]').click();await page.locator('#cabinet').waitFor();await page.locator(nav+' [data-nav=settings]').click();await page.locator('[data-motion=on]').click();await page.locator('[data-theme=night]').click();assert.equal(await page.locator('body').getAttribute('data-theme'),'night');await page.screenshot({path:'artifacts/atelier-dark-'+width+'.png',fullPage:true,animations:'disabled'});await page.locator('[data-theme=day]').click();
   await page.locator(nav+' [data-nav=settings]').click();await page.locator('#settings').waitFor();
   assert.equal(await page.locator('#settings .setting-group').count(),3);await page.screenshot({path:'artifacts/settings-'+width+'.png',fullPage:true,animations:'disabled'});await page.locator('[data-glass=off]').click();assert.equal(await page.locator('body').getAttribute('data-glass'),'off');await page.locator('[data-glass=on]').click();await page.locator('#openLogin').click();await page.locator('#accountForm').waitFor();await page.locator('#loginDialog [aria-label="Close sign in"]').click();assert.equal(await page.locator('#cloudDemo').isVisible(),false);await page.locator(nav+' [data-nav=explore]').click();await page.locator('#guideQuery').fill('Alendronate');assert.equal(await page.locator('#guideList .medicine-row').count(),1);await page.locator(nav+' [data-nav=settings]').click();await page.locator('[data-do=seed]').click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nainom.web.sample.v1')||'null')?.meds?.length===3);
   await page.locator(nav+' [data-nav=today]').click();await page.locator('#today').waitFor();
@@ -31,7 +32,7 @@ try {
   await page.locator('#kapAction').click();await page.locator('#records').waitFor();assert.equal(await page.locator('#weekBars .week-col').count(),7);
   await page.locator(nav+' [data-nav=today]').click();await page.locator('#today').waitFor();
   assert.ok(Number(await page.locator('#total').textContent())>=2);
-  await page.locator('#nextDoseMark').click();assert.equal(await page.locator('#taken').textContent(),'1');
+  await page.locator('#nextDoseMark').click();assert.equal(await page.locator('#taken').textContent(),'1');assert.equal(await page.locator('.home-summary').getAttribute('data-progress'),'active');
   await page.locator('#openScheduleTools').click();await page.locator('[data-filter=taken]').click();assert.equal(await page.locator('#timeline .dose').count(),1);
   await page.locator('#timeline [data-do=take]').click();assert.equal(await page.locator('#taken').textContent(),'0');
   await page.locator('[data-filter=all]').click();await page.locator('#openScheduleTools').click();

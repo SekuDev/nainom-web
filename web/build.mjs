@@ -8,7 +8,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 const source=dirname(fileURLToPath(import.meta.url)),out=resolve(process.argv[2]||'web-dist');
-const names=['index.html','app.html','recover.html','entry.js','landing.js','landing.css','styles.css','glass.css','app.js','engine.mjs','cloud.mjs','online.mjs','guide.mjs','icon.svg','manifest.webmanifest','sw.js'];
+const names=['index.html','app.html','recover.html','entry.js','landing.js','landing.css','landing-atelier.css','styles.css','glass.css','atelier.css','motion.mjs','app.js','engine.mjs','cloud.mjs','online.mjs','guide.mjs','icon.svg','manifest.webmanifest','sw.js'];
 const assets=await Promise.all(names.map(async name=>[name,await readFile(resolve(source,name))]));
 assets.push(['icon-192.png',png(192)],['icon-512.png',png(512)]);
 const hash=createHash('sha256');
