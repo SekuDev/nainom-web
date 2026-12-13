@@ -64,3 +64,6 @@ Unify app and landing through porcelain, indigo instrument surfaces, jade comple
 
 ## Major release candidate
 Measured glass lens uses actual tab offset and width, responds to layout changes, and never intercepts taps. Optional touch sounds (local synthesized tones) and vibration default off; hold feedback is bounded and never triggers repeated actions. Flexible one-time, weekday and 14-day schedules; upcoming date preview. Stock planning adds explicit refill/expiry dates; Journal search and period filters. Remove persistent header banner, retain clear first-use consent, landing and About limitations and medication-specific warnings. No claim of production clinical readiness; no real health records or reminder reliance. Existing records remain compatible. Verify CI, device audio/haptics and deployment before sign-off.
+
+### Release reliability pass
+Guard the next-dose shortcut from rapid duplicate taps, roll Today over at midnight without changing deliberately selected history, preserve filters only while exposed, and provide an explicitly requested local JSON export (not an encrypted backup or restore system). Successful local mutations use distinct feedback; audio resumes only following gestures and expires promptly. No real patient data, no paid services.

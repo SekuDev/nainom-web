@@ -15,3 +15,6 @@ test('weekly records include seven dates without treating missing logs as missed
 import {repeatLabel,upcomingDates,stockDates} from './engine.mjs';
 test('one-time and weekday schedules preserve old recurrence',()=>{const once={...m,once:true};assert.equal(validate(once),true);assert.equal(scheduled(once,m.start),true);assert.equal(scheduled(once,shift(m.start,2)),false);const weekly={...m,interval:1,weekdays:[1,3]};assert.equal(validate(weekly),true);assert.deepEqual(upcomingDates(weekly,m.start),['2026-12-14','2026-12-16','2026-12-21']);assert.equal(repeatLabel(weekly),'Mon, Wed');assert.equal(validate({...weekly,weekdays:[]}),false);assert.equal(validate({...weekly,weekdays:[1,1]}),false);assert.equal(validate({...weekly,once:true}),false);assert.equal(validate({...m,interval:14}),true)});
 test('stock dates are explicit and calendar checked',()=>{assert.equal(validStock({remaining:1,threshold:5,expiry:'2026-02-30'}),false);assert.deepEqual(stockDates({remaining:1,threshold:5,refill:'2026-12-13',expiry:'2026-12-30'},'2026-12-14').map(x=>x.status),['past','soon'])});
+
+import {rollDate} from './engine.mjs';
+test('day rollover follows today and preserves historical selection',()=>{assert.equal(rollDate('2026-12-14','2026-12-14','2026-12-15'),'2026-12-15');assert.equal(rollDate('2026-12-13','2026-12-14','2026-12-15'),'2026-12-13')});

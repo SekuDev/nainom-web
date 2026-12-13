@@ -14,3 +14,5 @@ export function weeklyRecords(meds,logs,end){return Array.from({length:7},(_,i)=
 export function repeatLabel(m){return m.once?'One time':Array.isArray(m.weekdays)?[...m.weekdays].sort((a,b)=>a-b).map(d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]).join(', '):m.interval===1?'Daily':'Every '+m.interval+' days'}
 export function upcomingDates(m,from,limit=3){if(!validate(m)||!Number.isFinite(dayNumber(from)))return [];const dates=[];const first=m.start>from?m.start:from;for(let i=0;i<98&&dates.length<limit;i++){const d=shift(first,i);if(scheduled(m,d))dates.push(d)}return dates}
 export function stockDates(s,today){if(!validStock(s)||!Number.isFinite(dayNumber(today)))return [];const result=[];if(s.refill){const n=dayNumber(s.refill)-dayNumber(today);result.push({kind:'refill',date:s.refill,status:n<0?'past':n===0?'today':n<=7?'soon':'planned'})}if(s.expiry){const n=dayNumber(s.expiry)-dayNumber(today);result.push({kind:'expiry',date:s.expiry,status:n<0?'past':n===0?'today':n<=30?'soon':'planned'})}return result}
+
+export function rollDate(selected,previousToday,currentToday){return selected===previousToday?currentToday:selected}
