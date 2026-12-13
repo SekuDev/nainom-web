@@ -9,7 +9,7 @@ try {
   await context.addInitScript(()=>{const original=window.matchMedia.bind(window);window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true,media:q,addEventListener(){},removeEventListener(){}}:original(q)});
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR',e.message)});
   await page.goto('http://127.0.0.1:8080/');await page.locator('#today').waitFor();
-  assert.equal(await page.title(),'Nainom');
+  assert.equal(await page.title(),'Nainom');await page.waitForFunction(()=>document.querySelector('#title').textContent==='Today');assert.equal(await page.locator('.stage h2').textContent(),'Dose progress');assert.equal(await page.locator('#dock [data-nav=settings]').textContent(),'Settings');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width);
   const nav=width<=850?'#dock':'#side';
   await page.locator(nav+' [data-nav=settings]').click();await page.locator('#settings').waitFor();

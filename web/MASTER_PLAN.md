@@ -40,3 +40,6 @@ MotionCore (carry forward 44 Android previews, prior motion inspiration, catalog
 
 ## Operating loop
 Design → build in batches → review source and tests → deploy preview → owner tests on device → fix → acceptance → controlled release. Use feature register with proposed / implemented / verified / blocked. Record tradeoffs and real evidence; no fake counts or guarantees. No paid integration without permission. Keep the brand Nainom.
+
+## Plain-language interface standard
+Use familiar task names: Today, Medicines, Journal, Explore, Settings. Prefer clear labels and direct action verbs over decorative numbering, technical jargon, or metaphorical navigation. Keep the visual system rich; simplify words, not design. Retain explicit fictional-data, safety, privacy and reminder limitations. Number only genuine instructions or counts. Apply to all new screens and copy.
