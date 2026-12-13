@@ -1,0 +1,38 @@
+name: Nainom Web
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'netlify.toml', '.github/workflows/nainom-web.yml']
+  pull_request:
+    paths: ['web/**', '.github/workflows/nainom-web.yml']
+  workflow_dispatch:
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test web/engine.test.mjs
+      - run: node --input-type=module --check < web/app.js
+      - run: node --check web/sw.js
+      - run: python -m json.tool web/manifest.webmanifest > /dev/null
+      - run: node web/build.mjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8080 --bind 127.0.0.1 --directory web-dist > /tmp/nainom-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/ > /dev/null && break; sleep 1; done
+          node web/browser.test.mjs
+          node web/update.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nainom-web
+          path: web-dist/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nainom-browser-screens
+          path: artifacts/
+          if-no-files-found: ignore

@@ -1,0 +1,14 @@
+# Nainom
+Web-first sample-data rebuild, separate from Android. Visible product name is Nainom only.
+## Run
+Run `node web/build.mjs` from the repository root, then `python -m http.server 8080 --directory web-dist`. Open http://localhost:8080. For Cloudflare Pages Git integration, choose main, framework None, root default, build command `node web/build.mjs`, output directory `web-dist`, NODE_VERSION=22. Netlify is not needed. HTTPS is required outside localhost. Do not replace the Android build.
+Read [MASTER_PLAN.md](MASTER_PLAN.md) for the web project standard and release gates.
+## Delivered
+Responsive CSS grid, original SVG mark and instrument, layered gradient surfaces, motion preferences, hash navigation, daily and anchored 2/3/7-day sample recurrence, add/edit/end schedules, journal, undo, date selection, sample notes, appearance controls, offline shell and manifest, official reference links. No external rendering dependency or paid API.
+## Safety and release
+Experimental fictional data only. Browser storage is unencrypted; do not enter patient information. No reliable background alarms, medication recommendations, interaction clearance, clinical translation or medical validation. Official references are external links, not a built-in verified database. Browser support, installation, offline behavior, accessibility, physical-device performance, and all user flows require manual validation. SVG icon support varies by platform. CI checks engine and syntax, not full browser UX.
+## Next gates
+Add cross-device browser tests, durable IndexedDB schema and privacy design, isolated family profiles, more recurrence shapes, inventory, sourced reference reader with clear identity and jurisdiction, reminders feasibility, validated safety information and clinical/security review. Integrate more MotionCore effects with real workflows, reduced-motion alternatives and measured performance rather than effect-count claims.
+
+## UpdateCore
+Every production build hashes the exact shipped shell files and embeds the fingerprint in the service worker, so a changed asset produces a new worker automatically. It precaches the entire release before becoming ready. The page checks on startup, foreground/focus (throttled), reconnect, manually from Space, and every five minutes while visible. A waiting worker prompts Update now or Later; no forced reload of a tab with an open editor or failed local save. Other tabs receive a refresh prompt if a new worker takes control. When all tabs close, normal service worker activation can apply the next release automatically. Saved fictional data stays in the same origin's local storage. No closed-app push notifications, no guarantee of timely browser checks, no cross-origin data migration. Do not deploy the raw web folder for production: use the build output. Keep future release assets in the build and worker lists. Update behavior requires real browser validation.

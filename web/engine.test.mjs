@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {dayNumber,shift,scheduled,schedule,validate,progress,logKey} from './engine.mjs';
+const m={id:'sample',name:'Sample medicine',dose:'1 fictional unit',time:'08:00',start:'2026-12-13',interval:2};
+test('valid calendar dates only',()=>{assert.ok(Number.isFinite(dayNumber('2024-02-29')));for(const d of ['2026-02-29','2026-02-31','2026-13-01','not a date'])assert.ok(Number.isNaN(dayNumber(d)))});
+test('calendar arithmetic across month and year',()=>{assert.equal(shift('2026-12-31',1),'2027-01-01');assert.equal(shift('2024-03-01',-1),'2024-02-29')});
+test('anchored recurrence and exclusive end date',()=>{assert.equal(scheduled(m,'2026-12-12'),false);assert.equal(scheduled(m,'2026-12-13'),true);assert.equal(scheduled(m,'2026-12-14'),false);assert.equal(scheduled(m,'2026-12-15'),true);assert.equal(scheduled({...m,end:'2026-12-15'},'2026-12-15'),false)});
+test('recurrence invariants across 365 dates',()=>{for(const interval of [1,2,3,7])for(let i=-10;i<365;i++)assert.equal(scheduled({...m,interval},shift(m.start,i)),i>=0&&i%interval===0)});
+test('validate explicit inputs',()=>{assert.equal(validate(m),true);for(const patch of [{name:' '},{dose:''},{time:'24:00'},{start:'2026-02-30'},{interval:0},{interval:2.5}])assert.equal(validate({...m,...patch}),false)});
+test('date scoped journal and empty progress',()=>{const day=m.start,logs={[logKey(day,m.id)]:true};assert.deepEqual(progress([m],logs,day),{total:1,taken:1,pending:0,percent:100});assert.deepEqual(progress([m],logs,shift(day,1)),{total:0,taken:0,pending:0,percent:null});assert.equal(progress([m],logs,shift(day,2)).taken,0)});
+test('timeline sorting',()=>{assert.deepEqual(schedule([m,{...m,id:'early',time:'06:00'}],m.start).map(x=>x.id),['early','sample'])});

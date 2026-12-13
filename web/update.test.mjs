@@ -1,0 +1,36 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+const swPath='web-dist/sw.js',htmlPath='web-dist/index.html';
+const oldSW=await readFile(swPath,'utf8'),oldHTML=await readFile(htmlPath,'utf8');
+const browser=await chromium.launch({headless:true});
+try{
+ const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ const page=await context.newPage();
+ await page.goto('http://127.0.0.1:8080/');
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await page.locator('#dock [data-nav=settings]').click();await page.locator('#settings').waitFor();
+ await page.locator('[data-do=seed]').click();
+ await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nainom.web.sample.v1')||'null')?.meds?.length===3);
+ const before=await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1'));
+ assert.equal(await page.locator('#updateNotice').isVisible(),false,'no update on initial install');
+ await page.locator('#dock [data-nav=cabinet]').click();await page.locator('#cabinet').waitFor();
+ await page.locator('#cabinet [data-do=add]').click();await page.locator('#medForm [name=name]').fill('Unfinished fictional form');
+ await writeFile(htmlPath,oldHTML.replace('<body>','<body data-release-test="new">'));
+ await writeFile(swPath,oldSW.replace(/const RELEASE='[^']+'/,"const RELEASE='test-next-release'"));
+ await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
+ await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration()).waiting);
+ assert.equal(await page.locator('#updateNotice').isVisible(),false,'open form must not be covered');
+ assert.equal(await page.locator('#medForm [name=name]').inputValue(),'Unfinished fictional form');
+ await page.locator('#editor [data-do=close]').click();
+ await page.locator('#updateNotice').waitFor();
+ await page.locator('#updateLater').click();
+ assert.equal(await page.locator('#updateNotice').isVisible(),false);
+ await page.locator('#dock [data-nav=settings]').click();await page.locator('#settings').waitFor();
+ await page.locator('#showUpdate').click();await page.locator('#updateNotice').waitFor();
+ await page.locator('#applyUpdate').click();
+ await page.waitForFunction(()=>document.body.dataset.releaseTest==='new');
+ assert.equal(await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),before,'saved data must survive');
+ assert.equal(await page.locator('#updateNotice').isVisible(),false);
+ await context.close();console.log('Update download, edit protection, defer, activation and persistence passed.');
+}finally{await browser.close();await writeFile(swPath,oldSW);await writeFile(htmlPath,oldHTML)}
