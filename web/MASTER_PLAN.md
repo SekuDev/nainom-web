@@ -88,3 +88,6 @@ Yes plays three acts over 4.9 seconds, then a longer curtain and landing reveal.
 
 ## Manual cinema pacing
 All three affirmative scenes advance only by Next / Enter Nainom, including reduced-motion mode. Align art and text to the same responsive scene rectangle; SVG outlines preserve aspect ratio and never affect layout. Fixed two-line typography and added fit/pacing regression checks. Previous browser regression: custom repeat trigger timed out; move enhancement binding before other app initialization and render fallback-ready picker markup in the HTML. Native selects retain form values and remain visible without enhancement. No schema, data, or infrastructure changes.
+
+## Startup resilience hotfix
+Owner reported startup recovery on Android despite green CI. Native matchMedia receiver was not exercised by earlier tests; bind it correctly, fail closed for animation and isolate optional visual enhancements. Preserve native controls on enhancement errors. Recovery hides splash, offers retry and non-sensitive error category, and has a bounded import watchdog. Native browser media detection now tested with only navigator.standalone simulated; failed module fetch checks recovery and storage preservation. Root cause on physical device not confirmed until retest. No changes to record schema, keys, or medical logic.

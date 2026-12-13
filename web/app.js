@@ -14,7 +14,7 @@ function button(label,action,id){const b=node('button','',label);b.type='button'
 function empty(el,t){el.append(node('div','empty',t))}
 const tabs=[['today','Today','Today','M12 3v2 M12 19v2 M3 12h2 M19 12h2 M12 7a5 5 0 1 0 .01 0 M12 9v3l2 2'],['cabinet','Medicines','My medicines','M5 5h14v14H5z M5 10h14 M10 14h4'],['records','Journal','Journal','M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5'],['explore','Explore','Medicine information','M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z'],['settings','Settings','Settings','M5 6h14 M5 12h14 M5 18h14 M9 4v4 M15 10v4 M10 16v4']];
 function icon(path){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);p.setAttribute('d',path);svg.append(p);return svg}
-document.querySelectorAll('[data-nainom-picker]').forEach(enhancePicker);
+document.querySelectorAll('[data-nainom-picker]').forEach(select=>{try{enhancePicker(select)}catch(err){console.warn('Picker enhancement unavailable',err?.name);select.hidden=false;const ui=select.parentElement.querySelector('.nainom-picker');if(ui)ui.hidden=true}});
 for(const id of ['#side','#dock']){for(const [key,label,,path] of tabs){const b=node('button','nav');b.type='button';b.dataset.nav=key;b.append(icon(path),node('span','',label));$(id).append(b)}}
 // Route changes do not depend on animations.
 let routeAnimation=[];
@@ -68,7 +68,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
 // MotionCore: bounded pointer material and an interruptible spring on the instrument.
 // No global animation loop; only responds to mouse input, not touch scrolling.
 const stage=$('.stage'),instrument=$('.instrument');let raf=0,px=0,py=0,vx=0,vy=0,tx=0,ty=0,previous=0;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const reduced=(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)')}catch{return {matches:true}}})();
 function spring(t){raf=0;if(reduced.matches||state.motion==='off'||active!=='today'||document.hidden){px=py=vx=vy=tx=ty=0;previous=0;instrument.style.transform='';return}
  const dt=Math.min(.025,previous?(t-previous)/1000:1/60);previous=t;
  vx+=(140*(tx-px)-23*vx)*dt;vy+=(140*(ty-py)-23*vy)*dt;px+=vx*dt;py+=vy*dt;
@@ -163,16 +163,16 @@ $('#stockRemove').addEventListener('click',()=>{const m=state.meds.find(x=>x.id=
 $('#settingsAbout').addEventListener('click',()=>$('#aboutPreview').showModal());
 
 // Visual enhancement is independent of routing, storage and medicine logic.
-initVisualMotion();
+try{initVisualMotion()}catch(err){console.warn('Motion enhancement unavailable',err?.name)}
 
 
 // Explicit schedules only. The preview is computed from user-entered dates and days.
 function refreshSchedulePreview(){const f=$('#medForm'),mode=f.elements.interval.value,weekdays=mode==='weekdays'?[...f.querySelectorAll('[name=weekday]:checked')].map(b=>Number(b.value)):null;$('#weekdayChoices').hidden=mode!=='weekdays';const sample={name:'Preview',dose:'Preview',time:f.elements.time.value,start:f.elements.start.value,interval:mode==='once'||mode==='weekdays'?1:Number(mode),once:mode==='once',weekdays};const dates=upcomingDates(sample,dayKey());$('#schedulePreview').textContent=dates.length?'Upcoming dates: '+dates.join(' · '):'Choose a valid date, time and repeat pattern.'}
 $('#medForm').addEventListener('input',refreshSchedulePreview);$('#medForm').addEventListener('change',refreshSchedulePreview);
 $('#journalQuery').addEventListener('input',records);$('#journalPeriod').addEventListener('change',records);
-initLens($('#dock'));
+try{initLens($('#dock'))}catch(err){console.warn('Glass enhancement unavailable',err?.name)}
 const sensory=createSensory(()=>({sound:state.sound==='on',haptics:state.haptics==='on'}));
-sensory.bind(document);document.addEventListener('nainom:confirm',()=>sensory.play('confirm'));
+try{sensory.bind(document)}catch(err){console.warn('Touch enhancement unavailable',err?.name)}document.addEventListener('nainom:confirm',()=>sensory.play('confirm'));
 $('#sensoryStatus').textContent=sensory.supportText();
 $('#testSensory').addEventListener('click',()=>{sensory.play('confirm');notify(state.sound==='on'||state.haptics==='on'?'Feedback requested on this device.':'Turn on sound or vibration first.')});
 const welcome=$('#welcomeNotice');welcome.addEventListener('cancel',e=>e.preventDefault());$('#acceptWelcome').addEventListener('click',()=>{try{localStorage.setItem('nainom.practice.notice.v1','1')}catch{}welcome.close()});let accepted=false;try{accepted=localStorage.getItem('nainom.practice.notice.v1')==='1'}catch{}const startup=beginStartup();if(!accepted)startup.then(()=>{if(!welcome.open)welcome.showModal()});
@@ -193,4 +193,4 @@ questionList.addEventListener('change',updateQuestions);$('#resetQuestions').add
 function syncPicker(select,collapse=false){const ui=select.parentElement.querySelector('.nainom-picker');if(!ui)return;const chosen=select.selectedOptions[0];ui.querySelector('.picker-value').textContent=chosen?.textContent||'';ui.querySelectorAll('[data-picker-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pickerValue===select.value)));if(collapse){ui.querySelector('.picker-options').hidden=true;ui.querySelector('.picker-trigger').setAttribute('aria-expanded','false')}}
 function enhancePicker(select){const ui=select.parentElement.querySelector('.nainom-picker');if(!ui||ui.dataset.ready==='true')return;const trigger=ui.querySelector('.picker-trigger'),options=ui.querySelector('.picker-options'),label=select.parentElement.querySelector('label');if(label){label.id=select.id+'Label';trigger.setAttribute('aria-labelledby',label.id+' '+trigger.id);label.htmlFor=trigger.id}const close=()=>syncPicker(select,true);options.querySelectorAll('[data-picker-value]').forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.pickerValue;select.dispatchEvent(new Event('change',{bubbles:true}));close();trigger.focus({preventScroll:true})}));trigger.addEventListener('click',()=>{const opening=options.hidden;options.hidden=!opening;trigger.setAttribute('aria-expanded',String(opening));if(opening)animateSafe(options,[{translate:'0 -5px',opacity:.75},{translate:'0 0',opacity:1}],{duration:220,easing:'ease-out'})});ui.addEventListener('keydown',e=>{if(e.key==='Escape'&&!options.hidden){e.preventDefault();e.stopPropagation();close();trigger.focus({preventScroll:true})}});select.addEventListener('change',()=>syncPicker(select));syncPicker(select,true);ui.dataset.ready='true';ui.hidden=false;select.hidden=true}
 // Finite launch sequence; no fake loading progress. Returning tabs and reduced motion bypass it.
-function beginStartup(){const intro=$('#appIntro');let seen=false;try{seen=sessionStorage.getItem('nainom.intro.seen.v2')==='1';sessionStorage.setItem('nainom.intro.seen.v2','1')}catch{}if(seen||!motionAllowed()){intro.hidden=true;return Promise.resolve()}document.body.classList.add('launching');return new Promise(resolve=>{let finished=false;const finish=()=>{if(finished)return;finished=true;intro.hidden=true;document.body.classList.remove('launching');document.body.classList.add('launch-arrived');setTimeout(()=>document.body.classList.remove('launch-arrived'),900);resolve()};intro.addEventListener('animationend',e=>{if(e.target===intro&&e.animationName==='launchExit')finish()});setTimeout(finish,3500)})}
+function beginStartup(){const intro=$('#appIntro');if(!intro)return Promise.resolve();let seen=false;try{seen=sessionStorage.getItem('nainom.intro.seen.v2')==='1';sessionStorage.setItem('nainom.intro.seen.v2','1')}catch{}if(seen||!motionAllowed()){intro.hidden=true;return Promise.resolve()}document.body.classList.add('launching');return new Promise(resolve=>{let finished=false;const finish=()=>{if(finished)return;finished=true;intro.hidden=true;document.body.classList.remove('launching');document.body.classList.add('launch-arrived');setTimeout(()=>document.body.classList.remove('launch-arrived'),900);resolve()};intro.addEventListener('animationend',e=>{if(e.target===intro&&e.animationName==='launchExit')finish()});setTimeout(finish,3500)})}

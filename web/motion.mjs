@@ -1,5 +1,5 @@
 // MotionCore / Atelier: short, interruptible effects. Never hide application content.
-export function motionAllowed(doc=globalThis.document,media=globalThis.matchMedia){return !!doc&&!doc.hidden&&doc.body?.dataset.motion!=='off'&&!(typeof media==='function'&&media('(prefers-reduced-motion: reduce)').matches)}
+export function motionAllowed(doc=globalThis.document,media=globalThis.matchMedia){if(!doc||doc.hidden||doc.body?.dataset.motion==='off')return false;try{return typeof media!=='function'||!media.call(doc.defaultView||globalThis,'(prefers-reduced-motion: reduce)').matches}catch{return false}}
 export function animateSafe(el,frames,options){if(!el?.animate||!motionAllowed())return null;try{return el.animate(frames,options)}catch{return null}}
 const activeEffects=new WeakMap();
 function play(el,frames,options){if(!el)return null;activeEffects.get(el)?.cancel();const result=animateSafe(el,frames,options);if(result)activeEffects.set(el,result);return result}
