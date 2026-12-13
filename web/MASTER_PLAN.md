@@ -76,3 +76,6 @@ See CARE_100.md for 100 prioritized ideas and source implementation status. Publ
 
 ## Trust and UpdateCore
 See TRUST_UPDATE_PLAN.md. Cleaner terminology does not imply medical approval or protected personal data storage. Update progress is verified lifecycle milestones, not fabricated download percentages.
+
+## CinemaCore landing
+First browser visit: full-screen black question, word reveal, Yes/No. Yes plays an orbital brand arrival and staged landing entrance. No shows Pity. then a black reconsideration screen. Skip and Escape always available; footer replay; once per tab session; direct anchors and installed app bypass. Optional synthesized audio defaults off, no autoplay. Normal page remains available if script or dialog unsupported. Reduced motion bypasses heavy effects. Existing installation and offline cache behavior preserved. Feature showcase, Filipino origin story, official source references, FAQs and final installation action. No new medical claims or personal-data processing. No dependencies or hosting changes. Browser tests cover both branches, skip, replay, keyboard, mobile/desktop, offline and install gate.
