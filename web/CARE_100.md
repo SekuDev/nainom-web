@@ -82,7 +82,7 @@ Scope: guide and organization aid, not diagnosis, prescribing, or emergency moni
 
 ## Family and access
 
-61. Optional personal accounts — Implemented in source (existing or this batch); verification required
+61. Optional personal accounts — Administrator-created test sign-in implemented; public registration and personal records pending
 62. Consent-based caregiver access — Planned / review required
 63. Separate family profiles — Planned / review required
 64. Revocable sharing — Planned / review required
@@ -122,7 +122,7 @@ Scope: guide and organization aid, not diagnosis, prescribing, or emergency moni
 ## Care ecosystem
 
 91. Appointment preparation — Implemented in source (existing or this batch); verification required
-92. Print generic question checklist — Implemented in source (existing or this batch); verification required
+92. Print generic question checklist — Planned / review required
 93. Offline education hub — Implemented in source (existing or this batch); verification required
 94. Public source directory — Implemented in source (existing or this batch); verification required
 95. Medication safety education links — Implemented in source (existing or this batch); verification required
