@@ -9,7 +9,7 @@ try{
  await context.addInitScript(()=>{const original=window.matchMedia.bind(window);window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true,media:q,addEventListener(){},removeEventListener(){}}:original(q)});
  const page=await context.newPage();
  await page.goto('http://127.0.0.1:8080/');
- await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await page.locator('#acceptWelcome').click();await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await page.locator('#dock [data-nav=settings]').click();await page.locator('#settings').waitFor();
  await page.locator('[data-do=seed]').click();
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nainom.web.sample.v1')||'null')?.meds?.length===3);
