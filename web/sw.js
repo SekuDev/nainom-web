@@ -1,7 +1,7 @@
 // The production build replaces this marker with a hash of all shipped assets.
 const RELEASE='__NAINOM_RELEASE__';
 const CACHE='nainom-web-release-'+RELEASE;
-const ASSETS=['./','./index.html','./app.html','./entry.js','./landing.js','./landing.css','./icon-192.png','./icon-512.png','./styles.css','./app.js','./engine.mjs','./cloud.mjs','./online.mjs','./icon.svg','./manifest.webmanifest'];
+const ASSETS=['./','./index.html','./app.html','./entry.js','./landing.js','./landing.css','./icon-192.png','./icon-512.png','./styles.css','./app.js','./engine.mjs','./cloud.mjs','./online.mjs','./guide.mjs','./icon.svg','./manifest.webmanifest'];
 const urls=new Set(ASSETS.map(a=>new URL(a,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await Promise.all(ASSETS.map(async a=>{const request=new Request(new URL(a,self.registration.scope),{cache:'reload'});const response=await fetch(request);if(!response.ok||response.type==='opaque'||new URL(response.url).origin!==self.location.origin)throw new Error('Asset unavailable: '+a);const safe=response.redirected?new Response(await response.arrayBuffer(),{status:response.status,statusText:response.statusText,headers:response.headers}):response;await cache.put(request,safe)}))}catch(err){await caches.delete(CACHE);throw err}})()));
 // Normal browser activation when all old tabs close; explicit opt-in otherwise.

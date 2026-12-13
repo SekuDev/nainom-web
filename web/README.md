@@ -24,3 +24,6 @@ Precache normalizes redirected same-origin HTML responses to fresh Response obje
 
 ## Online preview setup
 Apply `supabase/migrations/202612130002_online_preview.sql` in Supabase SQL Editor. Expected RLS true, anonymous privileges false, four policies. Create two dedicated test users in Authentication > Users (email/password, confirmed); do not enable public registration for this preview. Sign in within Settings, load the demo, select sample doses and save. Sign in on a second device with the same test user and load; verify a different user cannot see the first user's demo. Sign out and repeat. Sessions are memory-only and expire. Local schedules and notes never sync. Explore searches openFDA public labels; direct service can be unavailable or quota-limited. No health data should be used.
+
+## Guide and login
+Use the top-right account icon or Settings > Sign in. Create confirmed test users in Supabase Authentication > Users. Explore > Medicine guide supports local name filtering and online product search, exact-label details, source links and sample-only add flow. No user records are sent to medicine search; search terms themselves are sent to openFDA. No new migration required beyond online preview.

@@ -46,3 +46,6 @@ Use familiar task names: Today, Medicines, Journal, Explore, Settings. Prefer cl
 
 ## Connected preview milestone
 Public label finder uses openFDA metadata with DailyMed links, not clinical recommendations. Admin-created test accounts only; tokens held in memory. Manual version-checked sync of appearance and three fixed fictional demo booleans only. Real schedules, free text, notes and health data stay local. Before widening access verify RLS with two separate test users, session/logout behavior and source availability on physical devices. No paid infrastructure or unverified medical features.
+
+## Medicine guide and account entry
+Browse 85 generic-name shortcuts; search current US labels by name and choose exact product. Display source sections without AI summaries, keep boxed warnings and link original label; missing sections are not safety clearance. Add only a sample name to the local editor, never infer a dose or schedule. Login sheet accessible from header and Settings, optional local access. Consolidate preview limitations but retain an explicit test-only notice and About details; no real patient data or clinical claims. Public signup remains disabled until separately validated.

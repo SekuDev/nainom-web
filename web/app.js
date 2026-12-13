@@ -88,3 +88,7 @@ $('#cloudCheck').addEventListener('click',async()=>{const b=$('#cloudCheck'),s=$
 
 import {initOnline} from './online.mjs';
 initOnline({getPreferences:()=>({theme:state.theme,motion:state.motion}),applyPreferences:({theme,motion})=>{state.theme=theme;state.motion=motion;const ok=save();render();return ok}});
+
+import {initGuide} from './guide.mjs';
+initGuide({addSample:name=>{navigate('cabinet');editor();const f=$('#medForm');f.elements.name.value=('Sample: '+name).slice(0,80);f.elements.dose.value='';f.elements.time.value='';f.elements.dose.focus()}});
+$('#aboutButton').addEventListener('click',()=>$('#aboutPreview').showModal());document.querySelectorAll('[data-close-sheet]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.closeSheet).close()));
