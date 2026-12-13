@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {checkCloud,PROJECT_URL} from './cloud.mjs';
+test('cloud probe sends no local or user data and validates response',async()=>{let calls=0;assert.equal(await checkCloud({request:async(url,options)=>{calls++;assert.equal(url,PROJECT_URL+'/rest/v1/rpc/nainom_preview_status');assert.equal(options.body,'{}');assert.equal(options.method,'POST');assert.equal(options.credentials,'omit');assert.ok(options.headers.apikey.startsWith('sb_publishable_'));return {ok:true,json:async()=>({ready:true,scope:'fictional-preview'})}}}),true);assert.equal(calls,1)});
+test('cloud probe rejects API errors',async()=>{await assert.rejects(checkCloud({request:async()=>({ok:false,status:404})}))});
+test('cloud probe rejects unrelated response',async()=>{await assert.rejects(checkCloud({request:async()=>({ok:true,json:async()=>({ready:true})})}))});

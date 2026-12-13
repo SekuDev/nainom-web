@@ -1,7 +1,7 @@
 // The production build replaces this marker with a hash of all shipped assets.
 const RELEASE='__NAINOM_RELEASE__';
 const CACHE='nainom-web-release-'+RELEASE;
-const ASSETS=['./','./index.html','./styles.css','./app.js','./engine.mjs','./icon.svg','./manifest.webmanifest'];
+const ASSETS=['./','./index.html','./styles.css','./app.js','./engine.mjs','./cloud.mjs','./icon.svg','./manifest.webmanifest'];
 const urls=new Set(ASSETS.map(a=>new URL(a,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(ASSETS.map(a=>new Request(new URL(a,self.registration.scope),{cache:'reload'})))}catch(err){await caches.delete(CACHE);throw err}})()));
 // Normal browser activation when all old tabs close; explicit opt-in otherwise.

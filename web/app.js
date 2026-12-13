@@ -82,3 +82,6 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){
  }).catch(()=>{checkUpdate.disabled=true;updateText('Automatic updates require a supported secure browser.');$('#installStatus').textContent='Offline setup unavailable. No background reminders are provided.'});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkForUpdate()});window.addEventListener('online',()=>checkForUpdate(true));window.addEventListener('focus',()=>checkForUpdate());setInterval(()=>{if(!document.hidden)checkForUpdate()},300000);
 }else{checkUpdate.disabled=true;updateText('Automatic updates are unavailable in this browser.')}
+
+import {checkCloud} from './cloud.mjs';
+$('#cloudCheck').addEventListener('click',async()=>{const b=$('#cloudCheck'),s=$('#cloudStatus');b.disabled=true;s.textContent='Checking cloud connection…';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);try{await checkCloud({signal:controller.signal});s.textContent='Connected. Preview diagnostic passed; no records uploaded.'}catch{s.textContent='Cloud connection not confirmed. Check internet and database setup, then retry.'}finally{clearTimeout(timeout);b.disabled=false}});
