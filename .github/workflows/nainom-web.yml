@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test web/engine.test.mjs web/cloud.test.mjs web/online.test.mjs web/guide.test.mjs
+      - run: node --test web/navigation.test.mjs web/engine.test.mjs web/cloud.test.mjs web/online.test.mjs web/guide.test.mjs
       - run: node --input-type=module --check < web/app.js
       - run: node --check web/sw.js
       - run: python -m json.tool web/manifest.webmanifest > /dev/null

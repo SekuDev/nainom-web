@@ -12,11 +12,26 @@ function button(label,action,id){const b=node('button','',label);b.type='button'
 function empty(el,t){el.append(node('div','empty',t))}
 const tabs=[['today','Today','Today','M12 3v2 M12 19v2 M3 12h2 M19 12h2 M12 7a5 5 0 1 0 .01 0 M12 9v3l2 2'],['cabinet','Medicines','My medicines','M5 5h14v14H5z M5 10h14 M10 14h4'],['records','Journal','Journal','M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5'],['explore','Explore','Medicine information','M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z'],['settings','Settings','Settings','M5 6h14 M5 12h14 M5 18h14 M9 4v4 M15 10v4 M10 16v4']];
 function icon(path){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);p.setAttribute('d',path);svg.append(p);return svg}
-for(const id of ['#side','#dock']){for(const [key,label,,path] of tabs){const b=node('button','nav');b.dataset.nav=key;b.append(icon(path),node('span','',label));$(id).append(b)}}
-function go(id,{scroll=true}={}){if(!tabs.some(t=>t[0]===id))id='today';const previousView=active;active=id;$('#dock').style.setProperty('--tab-index',String(tabs.findIndex(t=>t[0]===id)));$('.view').forEach(v=>v.hidden=v.id!==id);$$('.nav').forEach(b=>{const on=b.dataset.nav===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#title').textContent=tabs.find(t=>t[0]===id)[2];render();if(scroll)window.scrollTo(0,0);if(previousView!==id&&state.motion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.getElementById(id);v.animate?.([{transform:'translateY(5px)'},{transform:'translateY(0)'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'})}}
-function navigate(id){if(location.hash==='#'+id)go(id);else location.hash=id}
-window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-function appearance(){document.body.dataset.theme=state.theme==='night'?'night':'day';document.body.dataset.motion=state.motion==='off'?'off':'on';document.body.dataset.glass=state.glass==='off'?'off':'on';$('button[data-glass]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.glass===document.body.dataset.glass)));$$('button[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===state.theme)));$$('button[data-motion]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.motion===state.motion)))}
+for(const id of ['#side','#dock']){for(const [key,label,,path] of tabs){const b=node('button','nav');b.type='button';b.dataset.nav=key;b.append(icon(path),node('span','',label));$(id).append(b)}}
+// Route changes do not depend on animations.
+let routeAnimation=null;
+function go(id,{scroll=true}={}){
+ if(!tabs.some(t=>t[0]===id))id='today';
+ const previousView=active;active=id;
+ const target=document.getElementById(id);
+ for(const view of $$('.view'))view.hidden=view!==target;
+ for(const b of $$('.nav')){const on=b.dataset.nav===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+ $('#dock').style.setProperty('--tab-index',String(tabs.findIndex(t=>t[0]===id)));
+ $('#title').textContent=tabs.find(t=>t[0]===id)[2];
+ render();if(scroll)window.scrollTo(0,0);
+ routeAnimation?.cancel();routeAnimation=null;
+ if(previousView!==id&&state.motion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  try{routeAnimation=target.animate?.([{transform:'translateY(5px)'},{transform:'translateY(0)'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'})||null}catch{}
+ }
+}
+function navigate(id){if(!tabs.some(t=>t[0]===id))id='today';if(location.hash!=='#'+id)location.hash=id;go(id)}
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id!==active)go(id)});
+function appearance(){document.body.dataset.theme=state.theme==='night'?'night':'day';document.body.dataset.motion=state.motion==='off'?'off':'on';document.body.dataset.glass=state.glass==='off'?'off':'on';$$('button[data-glass]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.glass===document.body.dataset.glass)));$$('button[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===state.theme)));$$('button[data-motion]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.motion===state.motion)))}
 function render(){appearance();$('#date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();if(active==='today')today();else if(active==='cabinet')cabinet();else if(active==='records')records()}
 const timeText=t=>{const[h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'AM':'PM')};
 const recorded=d=>Object.keys(state.logs).some(k=>k.startsWith(d+'|'));
@@ -96,3 +111,11 @@ $('#aboutButton').addEventListener('click',()=>$('#aboutPreview').showModal());d
 
 // Optional calendar and filters; preserve the primary daily workflow.
 $('#openScheduleTools').addEventListener('click',()=>{const tools=$('#scheduleTools'),b=$('#openScheduleTools');tools.hidden=!tools.hidden;b.setAttribute('aria-expanded',String(!tools.hidden));if(!tools.hidden)$('#jumpDate').focus({preventScroll:true})});
+
+// Passive glass highlights, never intercept navigation.
+const glassDock=$('#dock');let lightFrame=0,lightX=50;
+function clearGlassPress(){glassDock.removeAttribute('data-pressed');if(lightFrame){cancelAnimationFrame(lightFrame);lightFrame=0}}
+function setGlassLight(e){const r=glassDock.getBoundingClientRect();if(!r.width)return;lightX=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));if(!lightFrame)lightFrame=requestAnimationFrame(()=>{lightFrame=0;glassDock.style.setProperty('--light-x',lightX+'%')})}
+glassDock.addEventListener('pointerdown',e=>{if(!e.isPrimary||document.body.dataset.glass==='off'||state.motion==='off'||reduced.matches)return;glassDock.dataset.pressed='true';setGlassLight(e)},{passive:true});
+glassDock.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&document.body.dataset.glass!=='off'&&state.motion!=='off'&&!reduced.matches)setGlassLight(e)},{passive:true});
+for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,clearGlassPress,{passive:true});glassDock.addEventListener('pointerleave',clearGlassPress,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)clearGlassPress()});

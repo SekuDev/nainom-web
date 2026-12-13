@@ -52,3 +52,6 @@ Browse 85 generic-name shortcuts; search current US labels by name and choose ex
 
 ## Home and GlassCore
 Today prioritizes dose progress, next unmarked sample dose, schedule and add actions. Calendar/filters are optional; Kap and guide in Explore, history map in Journal, account/settings optional. GlassCore uses translucent navigation surfaces, a sliding selection lens and spring-like press response, opaque content, solid fallback and reduced motion/contrast/transparency support. Inspired by Apple's published Liquid Glass principles, not native Apple APIs. No extra infrastructure cost. Verify physical device performance.
+
+## Navigation regression and GlassCore refinement
+Navigation must be synchronous and independent of motion. Test every tab, history, normal and reduced motion, and solid mode. GlassCore adds layered specular edges, responsive light, raised sliding lens and stable pointer targets. Keep startup recovery available and preserve local records. Verify CI before declaring a release tested.

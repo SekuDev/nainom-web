@@ -5,13 +5,23 @@ await mkdir('artifacts',{recursive:true});
 const browser=await chromium.launch({headless:true});
 try {
  for(const width of [320,390,768,1280]){
-  const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:{width,height:844},reducedMotion:width===390||width===1280?'no-preference':'reduce'});
   await context.addInitScript(()=>{const original=window.matchMedia.bind(window);window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true,media:q,addEventListener(){},removeEventListener(){}}:original(q)});
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR',e.message)});
   await page.goto('http://127.0.0.1:8080/');await page.locator('#today').waitFor();
   assert.equal(await page.title(),'Nainom');await page.waitForFunction(()=>document.querySelector('#title').textContent==='Today');assert.equal(await page.locator('.stage h2').textContent(),'Dose progress');assert.equal(await page.locator('#dock [data-nav=settings]').textContent(),'Settings');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width);
   const nav=width<=850?'#dock':'#side';
+  for(const id of ['cabinet','records','explore','settings','today','explore','today']){
+   await page.locator(nav+' [data-nav='+id+']').click();
+   await page.locator('#'+id).waitFor();
+   assert.deepEqual(await page.locator('.view:not([hidden])').evaluateAll(v=>v.map(x=>x.id)),[id]);
+   assert.equal(await page.locator(nav+' [aria-current=page]').getAttribute('data-nav'),id);
+   assert.deepEqual(errors,[]);
+  }
+  await page.goBack();await page.locator('#explore').waitFor();await page.goForward();await page.locator('#today').waitFor();
+  await page.locator(nav+' [data-nav=settings]').click();await page.locator('#settings').waitFor();
+  await page.locator('[data-motion=off]').click();await page.locator(nav+' [data-nav=cabinet]').click();await page.locator('#cabinet').waitFor();await page.locator(nav+' [data-nav=settings]').click();await page.locator('[data-motion=on]').click();
   await page.locator(nav+' [data-nav=settings]').click();await page.locator('#settings').waitFor();
   await page.locator('[data-glass=off]').click();assert.equal(await page.locator('body').getAttribute('data-glass'),'off');await page.locator('[data-glass=on]').click();await page.locator('#openLogin').click();await page.locator('#accountForm').waitFor();await page.locator('#loginDialog [aria-label="Close sign in"]').click();assert.equal(await page.locator('#cloudDemo').isVisible(),false);await page.locator(nav+' [data-nav=explore]').click();await page.locator('#guideQuery').fill('Alendronate');assert.equal(await page.locator('#guideList .medicine-row').count(),1);await page.locator(nav+' [data-nav=settings]').click();await page.locator('[data-do=seed]').click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nainom.web.sample.v1')||'null')?.meds?.length===3);
   await page.locator(nav+' [data-nav=today]').click();await page.locator('#today').waitFor();
