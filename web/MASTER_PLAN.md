@@ -70,3 +70,6 @@ Guard the next-dose shortcut from rapid duplicate taps, roll Today over at midni
 
 ## Milestone celebration
 Owner reports external review permitting a guide and organizational aid. Approval papers, issuing organizations, exact scope, covered version and conditions have not been inspected; do not publish approval claims or logos until documented and verified. Retain practice-only data limits, existing reminder limitations and source-based medication warnings. Add a branded welcome animation and optional release tour with direct feature shortcuts, keeping reduced-motion support and no forced interruption for returning users. No database or paid-service changes.
+
+## Care 100
+See CARE_100.md for 100 prioritized ideas and source implementation status. Public medicine education may use real product names, not personal records. Added Philippine verification guidance, patient source directory, bilingual temporary appointment questions, glossary, label section shortcuts and source link copying. Existing practice record restrictions remain pending documented scope and privacy review. No clinical or regulatory approval claim.
