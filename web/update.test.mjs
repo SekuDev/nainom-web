@@ -1,11 +1,12 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
-const swPath='web-dist/sw.js',htmlPath='web-dist/index.html';
+const swPath='web-dist/sw.js',htmlPath='web-dist/app.html';
 const oldSW=await readFile(swPath,'utf8'),oldHTML=await readFile(htmlPath,'utf8');
 const browser=await chromium.launch({headless:true});
 try{
  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ await context.addInitScript(()=>{const original=window.matchMedia.bind(window);window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true,media:q,addEventListener(){},removeEventListener(){}}:original(q)});
  const page=await context.newPage();
  await page.goto('http://127.0.0.1:8080/');
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);

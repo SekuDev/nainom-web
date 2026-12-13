@@ -6,6 +6,7 @@ const browser=await chromium.launch({headless:true});
 try {
  for(const width of [320,390,768,1280]){
   const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
+  await context.addInitScript(()=>{const original=window.matchMedia.bind(window);window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true,media:q,addEventListener(){},removeEventListener(){}}:original(q)});
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR',e.message)});
   await page.goto('http://127.0.0.1:8080/');await page.locator('#today').waitFor();
   assert.equal(await page.title(),'Nainom');

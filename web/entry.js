@@ -1,0 +1,2 @@
+// Installation is a presentation gate, not authorization.
+(()=>{const base=new URL('./',document.currentScript.src),app=/\/app(?:\.html)?\/?$/.test(location.pathname),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(app&&!standalone){location.replace(new URL('./#install',base));return}if(!app&&standalone){location.replace(new URL('app.html'+(location.hash==='#install'?'':location.hash),base));return}document.documentElement.dataset.entry=app?'app':'landing'})();

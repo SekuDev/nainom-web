@@ -15,3 +15,6 @@ Every production build hashes the exact shipped shell files and embeds the finge
 
 ## Supabase preview
 Apply `supabase/migrations/202612130001_preview_foundation.sql` using the project SQL editor. Space → Cloud connection checks a constant RPC response only; it never sends local records. The theme/motion table is restricted to authenticated owners. Verify actual authenticated cross-user isolation before implementing accounts or sync. No real health data. The SQL has not been applied by the GitHub connector.
+
+## Install-first public landing
+Browser visits show the interactive landing and installation guide. Standalone display opens app.html; normal browser visits to app.html return to installation. This is a UX gate, not authentication or a way to prove installation. The demo never stores or transmits health data. Native install prompts are browser-dependent; use the manual guide when absent. Real-device testing remains necessary.
