@@ -73,3 +73,6 @@ Owner reports external review permitting a guide and organizational aid. Approva
 
 ## Care 100
 See CARE_100.md for 100 prioritized ideas and source implementation status. Public medicine education may use real product names, not personal records. Added Philippine verification guidance, patient source directory, bilingual temporary appointment questions, glossary, label section shortcuts and source link copying. Existing practice record restrictions remain pending documented scope and privacy review. No clinical or regulatory approval claim.
+
+## Trust and UpdateCore
+See TRUST_UPDATE_PLAN.md. Cleaner terminology does not imply medical approval or protected personal data storage. Update progress is verified lifecycle milestones, not fabricated download percentages.

@@ -15,6 +15,6 @@ const hash=createHash('sha256');
 for(const [name,bytes] of assets)hash.update(name).update('\0').update(bytes).update('\0');
 const release=hash.digest('hex').slice(0,24);
 await mkdir(out,{recursive:true});
-for(const [name,bytes] of assets){const body=name==='sw.js'?bytes.toString('utf8').replace('__NAINOM_RELEASE__',release):bytes;await writeFile(resolve(out,name),body)}
+for(const [name,bytes] of assets){const body=['sw.js','app.html'].includes(name)?bytes.toString('utf8').replace('__NAINOM_RELEASE__',release):bytes;await writeFile(resolve(out,name),body)}
 await writeFile(resolve(out,'_headers'),'/sw.js\n  Cache-Control: no-cache, must-revalidate\n/recover\n  Cache-Control: no-store\n/recover.html\n  Cache-Control: no-store\n/app.html\n  Cache-Control: no-cache, must-revalidate\n/app\n  Cache-Control: no-cache, must-revalidate\n/index.html\n  Cache-Control: no-cache, must-revalidate\n/\n  Cache-Control: no-cache, must-revalidate\n');
 console.log('Nainom release '+release+' → '+out);

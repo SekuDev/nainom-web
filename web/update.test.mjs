@@ -17,7 +17,7 @@ try{
  assert.equal(await page.locator('#updateNotice').isVisible(),false,'no update on initial install');
  await page.locator('#dock [data-nav=cabinet]').click();await page.locator('#cabinet').waitFor();
  await page.locator('#cabinet [data-do=add]').click();await page.locator('#medForm [name=name]').fill('Unfinished fictional form');
- await writeFile(htmlPath,oldHTML.replace('<body>','<body data-release-test="new">'));
+ await writeFile(htmlPath,oldHTML.replace('<body>','<body data-release-test="new">').replace(/(<meta name="nainom-release" content=")[^"]+/, '$1test-next-release'));
  await writeFile(swPath,oldSW.replace(/const RELEASE='[^']+'/,"const RELEASE='test-next-release'"));
  await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
  await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration()).waiting);
@@ -29,8 +29,11 @@ try{
  assert.equal(await page.locator('#updateNotice').isVisible(),false);
  await page.locator('#dock [data-nav=settings]').click();await page.locator('#settings').waitFor();
  await page.locator('#showUpdate').click();await page.locator('#updateNotice').waitFor();
+ assert.equal(await page.locator('#updateNotice').getAttribute('data-phase'),'ready');
  await page.locator('#applyUpdate').click();
  await page.waitForFunction(()=>document.body.dataset.releaseTest==='new');
+ await page.waitForFunction(()=>document.querySelector('#updateNotice').dataset.phase==='done');
+ assert.equal(await page.locator('#updateBar').getAttribute('aria-valuenow'),'3');assert.equal(await page.locator('#updatePercent').textContent(),'100%');await page.locator('#applyUpdate').click();
  assert.equal(await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),before,'saved data must survive');
  assert.equal(await page.locator('#updateNotice').isVisible(),false);
  await context.close();console.log('Update download, edit protection, defer, activation and persistence passed.');
