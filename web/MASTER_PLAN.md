@@ -49,3 +49,6 @@ Public label finder uses openFDA metadata with DailyMed links, not clinical reco
 
 ## Medicine guide and account entry
 Browse 85 generic-name shortcuts; search current US labels by name and choose exact product. Display source sections without AI summaries, keep boxed warnings and link original label; missing sections are not safety clearance. Add only a sample name to the local editor, never infer a dose or schedule. Login sheet accessible from header and Settings, optional local access. Consolidate preview limitations but retain an explicit test-only notice and About details; no real patient data or clinical claims. Public signup remains disabled until separately validated.
+
+## Home and GlassCore
+Today prioritizes dose progress, next unmarked sample dose, schedule and add actions. Calendar/filters are optional; Kap and guide in Explore, history map in Journal, account/settings optional. GlassCore uses translucent navigation surfaces, a sliding selection lens and spring-like press response, opaque content, solid fallback and reduced motion/contrast/transparency support. Inspired by Apple's published Liquid Glass principles, not native Apple APIs. No extra infrastructure cost. Verify physical device performance.
