@@ -16,7 +16,7 @@ try {
    await page.locator(nav+' [data-nav='+id+']').click();
    await page.locator('#'+id).waitFor();
    assert.deepEqual(await page.locator('.view:not([hidden])').evaluateAll(v=>v.map(x=>x.id)),[id]);
-   assert.equal(await page.locator(nav+' [aria-current=page]').getAttribute('data-nav'),id);if(width<=850)await page.waitForFunction(()=>{const a=document.querySelector('#dock .nav.active').getBoundingClientRect(),b=document.querySelector('.dock-lens').getBoundingClientRect();return Math.abs(a.x-b.x)<1.5&&Math.abs(a.width-b.width)<1.5});
+   assert.equal(await page.locator(nav+' [aria-current=page]').getAttribute('data-nav'),id);assert.equal(await page.locator('body').getAttribute('data-route'),id);if(width<=850)await page.waitForFunction(()=>{const a=document.querySelector('#dock .nav.active').getBoundingClientRect(),b=document.querySelector('.dock-lens').getBoundingClientRect();return Math.abs(a.x-b.x)<1.5&&Math.abs(a.width-b.width)<1.5});
    assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow in '+id+' at '+width);
    if(['cabinet','records','explore','settings'].includes(id))await page.screenshot({path:'artifacts/atelier-'+id+'-'+width+'.png',fullPage:true,animations:'disabled'});
   }

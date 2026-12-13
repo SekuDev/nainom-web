@@ -19,7 +19,7 @@ for(const id of ['#side','#dock']){for(const [key,label,,path] of tabs){const b=
 let routeAnimation=[];
 function go(id,{scroll=true}={}){
  if(!tabs.some(t=>t[0]===id))id='today';
- const previousView=active;active=id;
+ const previousView=active;active=id;document.body.dataset.route=id;
  const target=document.getElementById(id);
  for(const view of $$('.view'))view.hidden=view!==target;
  for(const b of $$('.nav')){const on=b.dataset.nav===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
@@ -27,7 +27,7 @@ function go(id,{scroll=true}={}){
  $('#title').textContent=tabs.find(t=>t[0]===id)[2];
  render();if(scroll)window.scrollTo(0,0);
  for(const animation of routeAnimation)animation.cancel();routeAnimation=[];
- if(previousView!==id)routeAnimation=routeMotion(target);
+ if(previousView!==id)routeAnimation=routeMotion(target,$('#title'));
 }
 function navigate(id){if(!tabs.some(t=>t[0]===id))id='today';if(location.hash!=='#'+id)location.hash=id;go(id)}
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id!==active)go(id)});
