@@ -67,3 +67,6 @@ Measured glass lens uses actual tab offset and width, responds to layout changes
 
 ### Release reliability pass
 Guard the next-dose shortcut from rapid duplicate taps, roll Today over at midnight without changing deliberately selected history, preserve filters only while exposed, and provide an explicitly requested local JSON export (not an encrypted backup or restore system). Successful local mutations use distinct feedback; audio resumes only following gestures and expires promptly. No real patient data, no paid services.
+
+## Milestone celebration
+Owner reports external review permitting a guide and organizational aid. Approval papers, issuing organizations, exact scope, covered version and conditions have not been inspected; do not publish approval claims or logos until documented and verified. Retain practice-only data limits, existing reminder limitations and source-based medication warnings. Add a branded welcome animation and optional release tour with direct feature shortcuts, keeping reduced-motion support and no forced interruption for returning users. No database or paid-service changes.

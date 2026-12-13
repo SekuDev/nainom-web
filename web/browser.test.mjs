@@ -11,7 +11,7 @@ try {
   await page.goto('http://127.0.0.1:8080/');await page.locator('#today').waitFor();await page.locator('#acceptWelcome').click();
   assert.equal(await page.title(),'Nainom');await page.waitForFunction(()=>document.querySelector('#title').textContent==='Today');assert.equal(await page.locator('.stage h2').textContent(),'Dose progress');assert.equal(await page.locator('#dock [data-nav=settings]').textContent(),'Settings');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width);
-  const nav=width<=850?'#dock':'#side';
+  const nav=width<=850?'#dock':'#side';await page.locator('#homeReleaseTour').click();await page.locator('#releaseTour').waitFor();await page.locator('[data-tour-nav=explore]').click();await page.locator('#explore').waitFor();assert.equal(await page.locator('#releaseTour').isVisible(),false);await page.locator(nav+' [data-nav=today]').click();await page.locator('#today').waitFor();
   for(const id of ['cabinet','records','explore','settings','today','explore','today']){
    await page.locator(nav+' [data-nav='+id+']').click();
    await page.locator('#'+id).waitFor();
