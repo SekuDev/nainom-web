@@ -13,7 +13,7 @@ try {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width);
   const nav=width<=850?'#dock':'#side';
   await page.locator(nav+' [data-nav=settings]').click();await page.locator('#settings').waitFor();
-  await page.locator('[data-do=seed]').click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nainom.web.sample.v1')||'null')?.meds?.length===3);
+  await page.locator('#accountForm').waitFor();assert.equal(await page.locator('#cloudDemo').isVisible(),false);await page.locator('[data-do=seed]').click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nainom.web.sample.v1')||'null')?.meds?.length===3);
   await page.locator(nav+' [data-nav=today]').click();await page.locator('#today').waitFor();
   await page.waitForFunction(()=>Number(document.querySelector('#total').textContent)>=2);
   await page.locator('#kapWave').click();assert.equal(await page.locator('#kapTitle').textContent(),'Hello! I’m Kap.');

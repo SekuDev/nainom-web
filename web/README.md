@@ -21,3 +21,6 @@ Browser visits show the interactive landing and installation guide. Standalone d
 
 ## Cloudflare navigation compatibility
 Precache normalizes redirected same-origin HTML responses to fresh Response objects, avoiding Chromium navigation failures. CI simulates Cloudflare extensionless redirects and exercises offline reloads. If an older cache blocks launch, close installed app windows and visit /recover in Chrome, press Repair app files, close that tab, and relaunch. This preserves localStorage.
+
+## Online preview setup
+Apply `supabase/migrations/202612130002_online_preview.sql` in Supabase SQL Editor. Expected RLS true, anonymous privileges false, four policies. Create two dedicated test users in Authentication > Users (email/password, confirmed); do not enable public registration for this preview. Sign in within Settings, load the demo, select sample doses and save. Sign in on a second device with the same test user and load; verify a different user cannot see the first user's demo. Sign out and repeat. Sessions are memory-only and expire. Local schedules and notes never sync. Explore searches openFDA public labels; direct service can be unavailable or quota-limited. No health data should be used.

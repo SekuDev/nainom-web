@@ -85,3 +85,6 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){
 
 import {checkCloud} from './cloud.mjs';
 $('#cloudCheck').addEventListener('click',async()=>{const b=$('#cloudCheck'),s=$('#cloudStatus');b.disabled=true;s.textContent='Checking cloud connection…';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);try{await checkCloud({signal:controller.signal});s.textContent='Connected successfully. No records uploaded.'}catch{s.textContent='Could not connect. Check your internet and try again. If it still fails, contact support.'}finally{clearTimeout(timeout);b.disabled=false}});
+
+import {initOnline} from './online.mjs';
+initOnline({getPreferences:()=>({theme:state.theme,motion:state.motion}),applyPreferences:({theme,motion})=>{state.theme=theme;state.motion=motion;const ok=save();render();return ok}});

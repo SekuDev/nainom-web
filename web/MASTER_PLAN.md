@@ -43,3 +43,6 @@ Design → build in batches → review source and tests → deploy preview → o
 
 ## Plain-language interface standard
 Use familiar task names: Today, Medicines, Journal, Explore, Settings. Prefer clear labels and direct action verbs over decorative numbering, technical jargon, or metaphorical navigation. Keep the visual system rich; simplify words, not design. Retain explicit fictional-data, safety, privacy and reminder limitations. Number only genuine instructions or counts. Apply to all new screens and copy.
+
+## Connected preview milestone
+Public label finder uses openFDA metadata with DailyMed links, not clinical recommendations. Admin-created test accounts only; tokens held in memory. Manual version-checked sync of appearance and three fixed fictional demo booleans only. Real schedules, free text, notes and health data stay local. Before widening access verify RLS with two separate test users, session/logout behavior and source availability on physical devices. No paid infrastructure or unverified medical features.
