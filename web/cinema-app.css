@@ -35,3 +35,16 @@ body[data-route-pending] main{overflow-anchor:none}
 .dock-lens{transition:transform .46s cubic-bezier(.16,.78,.22,1),width .32s ease-out}
 @media(prefers-reduced-motion:reduce){.route-wash{display:none!important}.dock .nav,.dock .nav svg,.dock-lens{transition:none!important}}
 body[data-motion=off] .route-wash{display:none!important}body[data-motion=off] .dock .nav,body[data-motion=off] .dock .nav svg,body[data-motion=off] .dock-lens{transition:none!important}
+
+/* Flow 2: coherent optical reveal. The beam is paint-only and never captures input. */
+.route-wash{overflow:hidden;contain:strict;isolation:isolate;background:none!important;transform:none!important;pointer-events:none;opacity:0;z-index:2;border-radius:24px}
+.route-beam{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 0%,#aebcff08 28%,#becbff38 55%,#b0d9ee65 83%,#b8eee085 97%,#d8fff27a 99%,transparent 100%);transform:translate3d(0,-100%,0)}
+body[data-theme=night] .route-beam{background:linear-gradient(180deg,transparent 0%,#849dec0a 28%,#8daceb2c 55%,#a1baff59 82%,#a4ead57a 97%,#c7ffed75 99%,transparent 100%)}
+.dock-lens{transition:transform .58s cubic-bezier(.16,.78,.22,1),width .38s cubic-bezier(.16,.78,.22,1)}
+.dock .nav,.dock .nav.active{font-weight:680;transform:none}.dock .nav:active{transform:none}
+.cinema-app-header{min-width:0}.cinema-app-header .page-heading{min-width:0}
+.care-sheet[open]{animation:none!important}.care-sheet[open]::backdrop{animation:flowBackdrop .36s ease-out both}@keyframes flowBackdrop{from{opacity:.42}to{opacity:1}}
+button:active{transform:scale(.985)}.nav:active,.dose button:active,.picker-option:active,.medicine-row:active{transform:none}
+.primary,.quick-action,.picker-trigger{transition:background-color .23s ease,box-shadow .23s ease,transform .18s cubic-bezier(.16,.78,.22,1)}
+@media(prefers-reduced-motion:reduce){.route-wash,.route-beam{display:none!important}.care-sheet[open]::backdrop{animation:none!important}.primary,.quick-action,.picker-trigger,.dock-lens{transition:none!important}}
+body[data-motion=off] .route-wash,body[data-motion=off] .route-beam{display:none!important}body[data-motion=off] .care-sheet[open]::backdrop{animation:none!important}body[data-motion=off] .primary,body[data-motion=off] .quick-action,body[data-motion=off] .picker-trigger,body[data-motion=off] .dock-lens{transition:none!important}
