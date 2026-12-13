@@ -22,7 +22,7 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium
       - run: |
-          python -m http.server 8080 --bind 127.0.0.1 --directory web-dist > /tmp/nainom-http.log 2>&1 &
+          python web/pages-test-server.py > /tmp/nainom-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/ > /dev/null && break; sleep 1; done
           node web/landing.test.mjs
           node web/browser.test.mjs

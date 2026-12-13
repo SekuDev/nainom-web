@@ -30,7 +30,7 @@ try {
   await page.locator('#search').fill('Browser test');assert.equal(await page.locator('#cabinetList article').count(),1);
   await page.reload();await page.locator('#cabinet').waitFor();await page.waitForFunction(()=>document.querySelectorAll('#cabinetList article').length>=4);await page.locator('#search').fill('Browser test');assert.equal(await page.locator('#cabinetList article').count(),1);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'cabinet overflow '+width);
-  await page.locator(nav+' [data-nav=today]').click();await page.locator('#today').waitFor();await page.screenshot({path:'artifacts/nainom-'+width+'.png',fullPage:true,animations:'disabled'});assert.deepEqual(errors,[]);await context.close();
+  await page.locator(nav+' [data-nav=today]').click();await page.locator('#today').waitFor();await page.screenshot({path:'artifacts/nainom-'+width+'.png',fullPage:true,animations:'disabled'});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await page.locator('#today').waitFor();await page.waitForFunction(()=>Number(document.querySelector('#total').textContent)>=2);await context.setOffline(false);assert.deepEqual(errors,[]);await context.close();
  }
  console.log('Browser flows passed at four viewport widths.');
 } finally {await browser.close()}

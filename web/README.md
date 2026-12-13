@@ -18,3 +18,6 @@ Apply `supabase/migrations/202612130001_preview_foundation.sql` using the projec
 
 ## Install-first public landing
 Browser visits show the interactive landing and installation guide. Standalone display opens app.html; normal browser visits to app.html return to installation. This is a UX gate, not authentication or a way to prove installation. The demo never stores or transmits health data. Native install prompts are browser-dependent; use the manual guide when absent. Real-device testing remains necessary.
+
+## Cloudflare navigation compatibility
+Precache normalizes redirected same-origin HTML responses to fresh Response objects, avoiding Chromium navigation failures. CI simulates Cloudflare extensionless redirects and exercises offline reloads. If an older cache blocks launch, close installed app windows and visit /recover in Chrome, press Repair app files, close that tab, and relaunch. This preserves localStorage.
