@@ -1,0 +1,5 @@
+# Elysium pre-test audit
+
+Baseline Apex b203a55: CI passed. Elysium foundation 7588368: unit timing floor failed; 3a442e7 restored the floor and passed unit/build steps but failed browser checks that still hardcoded 640/680 ms. This patch uses FLOW_TIMING for both the production departure timer and browser assertions while retaining the independent unit timing limits. Actual arrival remains 620 ms, optical sweep 650 ms, departure 165 ms. Added vertical-arrival assertions and per-route header bounds. Fixed inherited Apex pseudo-element top/right/rotation/border and undersized flex basis in header controls. Latest CI and physical verification pending.
+
+Implementation audit: 1,000 backlog entries remain open; this is a quality matrix, not 1,000 unique shipped features. Elysium commits so far implement route accents, selected surface styling, reader/form styling and motion refinements. Existing Apex and Ascension features are not counted as new Elysium work. Do not represent the entire program as implemented. No clinical or privacy gate changed.

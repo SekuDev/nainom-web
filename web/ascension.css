@@ -158,3 +158,8 @@ body[data-route=settings]{--ely-tone:#65728e;--ely-rgb:101,114,142}
 #lensSheet .lens-input-actions>button,#lensSheet .lens-file-button{border-radius:17px}
 @media(max-width:380px){.cinema-app-header .header-actions .round{width:44px;flex-basis:44px}.cinema-app-header h1{font-size:clamp(23px,7vw,28px)}}
 @media(prefers-reduced-motion:reduce){.cinema-app-header:after{transition:none}}
+
+/* Elysium QA: clear inherited Apex ornament properties and preserve accessible touch targets. */
+.cinema-app-header:after{top:auto;right:auto;bottom:0;left:12px;transform:none;box-shadow:none;border:0;z-index:0;pointer-events:none}
+.cinema-app-header .header-actions{flex-shrink:0;flex-wrap:nowrap}.cinema-app-header .header-actions .round{width:44px;height:44px;flex:0 0 44px;padding:0}
+@media(max-width:380px){.cinema-app-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.cinema-app-header .page-heading{min-width:0}.cinema-app-header #date{white-space:normal;overflow-wrap:anywhere}.cinema-app-header h1{overflow-wrap:normal;word-break:normal;font-size:24px}.cinema-app-header .header-actions{gap:3px;align-self:end}.cinema-app-header .header-actions .round{width:44px;height:44px;flex:0 0 44px}}

@@ -1,5 +1,5 @@
 import {alignLens,initLens,createSensory} from './feedback.mjs';
-import {motionAllowed,animateSafe,routeMotion,feedbackMotion,initVisualMotion,cancelVisualMotion} from './motion.mjs';
+import {motionAllowed,animateSafe,routeMotion,feedbackMotion,initVisualMotion,cancelVisualMotion,FLOW_TIMING} from './motion.mjs';
 import {dayKey,shift,logKey,schedule,validate,progress,validStock,stockLevel,weeklyRecords,repeatLabel,upcomingDates,stockDates,rollDate,dayNumber,doseTimes,hasScheduleRecords,supplyOverview,scheduleEnded,progressForSlots,recordedDays} from './engine.mjs';
 import {encryptBackup,decryptBackup,validateBackup} from './backup.mjs';
 import {isVault,createVault,unlockVault,sealVault} from './vault.mjs';
@@ -57,9 +57,9 @@ function navigate(id,{transition=false}={}){
  if(pendingRoute===id)return;
  cancelRouteIntent();for(const animation of routeAnimation)animation.cancel();routeAnimation=[];
  pendingRoute=id;document.body.dataset.routePending=id;
- routeExit=animateSafe(document.getElementById(active),[{opacity:1},{opacity:.78}],{duration:165,easing:'cubic-bezier(.42,0,.75,1)',fill:'forwards'});
+ routeExit=animateSafe(document.getElementById(active),[{opacity:1},{opacity:.78}],{duration:FLOW_TIMING.exit,easing:'cubic-bezier(.42,0,.75,1)',fill:'forwards'});
  if(!routeExit){commit();return}
- routeTimer=setTimeout(()=>{if(pendingRoute===id)commit()},165)
+ routeTimer=setTimeout(()=>{if(pendingRoute===id)commit()},FLOW_TIMING.exit)
 }
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'today';if(id!==active||pendingRoute)go(id)});
 window.addEventListener('popstate',()=>{const id=location.hash.slice(1)||'today';if(id!==active||pendingRoute)go(id)});
