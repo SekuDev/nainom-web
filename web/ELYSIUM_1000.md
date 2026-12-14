@@ -624,7 +624,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 607. startup: Test rapid repeated interaction.
 - [ ] 608. startup: Check offline or unavailable-service behavior where applicable.
 - [ ] 609. startup: Verify privacy and medical wording.
-- [ ] 610. startup: Add or extend regression coverage.
+- [x] 610. startup: Add or extend regression coverage. (verified CI 58)
 - [ ] 611. route entry: Refine visual hierarchy and spacing.
 - [ ] 612. route entry: Verify accessible names and keyboard focus.
 - [ ] 613. route entry: Check 320px and large-text layout.
@@ -950,7 +950,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 927. calendar picker: Test rapid repeated interaction.
 - [ ] 928. calendar picker: Check offline or unavailable-service behavior where applicable.
 - [ ] 929. calendar picker: Verify privacy and medical wording.
-- [ ] 930. calendar picker: Add or extend regression coverage.
+- [x] 930. calendar picker: Add or extend regression coverage. (verified CI 59)
 - [ ] 931. clock picker: Refine visual hierarchy and spacing.
 - [ ] 932. clock picker: Verify accessible names and keyboard focus.
 - [ ] 933. clock picker: Check 320px and large-text layout.
@@ -960,7 +960,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 937. clock picker: Test rapid repeated interaction.
 - [ ] 938. clock picker: Check offline or unavailable-service behavior where applicable.
 - [ ] 939. clock picker: Verify privacy and medical wording.
-- [ ] 940. clock picker: Add or extend regression coverage.
+- [x] 940. clock picker: Add or extend regression coverage. (verified CI 59)
 - [ ] 941. measurement form: Refine visual hierarchy and spacing.
 - [ ] 942. measurement form: Verify accessible names and keyboard focus.
 - [ ] 943. measurement form: Check 320px and large-text layout.
@@ -1020,4 +1020,4 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 997. report selection: Test rapid repeated interaction.
 - [ ] 998. report selection: Check offline or unavailable-service behavior where applicable.
 - [ ] 999. report selection: Verify privacy and medical wording.
-- [ ] 1000. report selection: Add or extend regression coverage.
+- [x] 1000. report selection: Add or extend regression coverage. (verified CI 58)

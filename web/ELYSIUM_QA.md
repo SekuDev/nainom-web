@@ -38,3 +38,6 @@ Build 56 passed. Build 57 failed opening the care summary because its reset iter
 
 ## Date and time picker safeguards
 Added shared date/time validation, disabled Apply for invalid values, respected min/max when opening, disabled unavailable today and boundary month controls, and guarded against reopening/reset races. Unit and browser checks added. Native date/time inputs remain available. CI pending.
+
+## Ambient initials and verified release status
+Builds 58 and 59 passed, including the care-summary correction and picker constraints. Replaced the foreground constellation with two soft, sequentially drawn initial-shaped paths in an absolute blurred background layer. Full-name lettering is absent; no foreground label or additional layout space. Preserved the six-second first-session intro, no-motion and vault bypass. Added automated checks for background positioning, blur, low opacity and two paths. Physical-device visual check pending.
