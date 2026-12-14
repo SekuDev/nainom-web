@@ -50,3 +50,5 @@ Removed decorative routine numbering and unnecessary guide prefixes; revised pre
 
 ## Compact-screen quality audit and evidence review
 Recorded 36 additional scoped checks from prior passing builds 59–61, for 105/1000 formal checks. Added an independent 320px normal/large reading audit with a validated sample fixture, real dialogs, focus, layout, reduced motion and safety-wording checks; JSON and per-check results are published by the audit workflow. Pending checks are not counted. Removed remaining decorative release-tour label and revised sample loader wording. CI pending.
+
+Audit run 1 stopped before testing because the reading selector matched the body attribute as well as the setting button. Scoped settings selectors to actual buttons, corrected wording-check mappings, and isolated dialog flow failures to their respective open checks. No results counted from run 1.

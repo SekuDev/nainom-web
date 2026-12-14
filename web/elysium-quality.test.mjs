@@ -69,12 +69,12 @@ async function inspect(base,selector,mode,keys=true){
  }
 }
 const inspectAll=async(arr,mode)=>{for(const [base,selector,keys] of arr)await inspect(base,selector,mode,keys!==false)};
-async function sheet(id,trigger,arr,mode,extra){await open(id,trigger);try{if(extra)await extra();await inspectAll(arr,mode)}finally{await close(id)}}
+async function sheet(id,trigger,arr,mode,extra){try{await open(id,trigger);if(extra)await extra();await inspectAll(arr,mode)}catch(e){console.error('ELYSIUM_SCOPE_ERROR '+id+' '+String(e.message||e).slice(0,250));for(const [base,,keys] of arr){record(base+3,false,'dialog flow could not finish');if(mode==='large'){record(base+5,false,'dialog flow could not finish');if(keys!==false)record(base+2,false,'dialog flow could not finish')}}}finally{if(await page.locator('#'+id).isVisible()){try{await close(id)}catch{await page.locator('#'+id).evaluate(el=>el.close())}}}}
 try{
  await page.goto('http://127.0.0.1:8080/app');await page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await page.locator('#startupRecovery').isVisible(),false);
  for(const mode of ['normal','large']){
-  await nav('settings');await page.locator('[data-reading='+mode+']').click();assert.equal(await page.locator('body').getAttribute('data-reading'),mode);
-  await inspectAll([[500,'[data-theme=day]'],[510,'[data-theme=night]'],[540,'[data-reading=large]'],[550,'[data-glass=on]'],[560,'[data-glass=off]'],[820,'#checkUpdate'],[760,'#exportRecords'],[770,'#settings [data-do=reset]'],[680,'[data-motion=off]'],[670,'#testSensory']],mode);
+  await nav('settings');await page.locator('#settings button[data-reading='+mode+']').click();assert.equal(await page.locator('body').getAttribute('data-reading'),mode);
+  await inspectAll([[500,'#settings button[data-theme=day]'],[510,'#settings button[data-theme=night]'],[540,'#settings button[data-reading=large]'],[550,'#settings button[data-glass=on]'],[560,'#settings button[data-glass=off]'],[820,'#checkUpdate'],[760,'#exportRecords'],[770,'#settings [data-do=reset]'],[680,'#settings button[data-motion=off]'],[670,'#testSensory']],mode);
   await sheet('ascCustomize','#settings [data-asc-open=ascCustomize]',[[520,'#ascPalette'],[530,'#ascContrast'],[570,'#ascLayout'],[580,'#apexDesignPreview',false]],mode);
   await sheet('ascDiagnostics','#settings [data-asc-open=ascDiagnostics]',[[890,'#ascDiagnostics']],mode);
   await sheet('backupSheet','#openBackup',[[740,'#backupPass'],[750,'#backupRestore']],mode);
@@ -112,13 +112,13 @@ try{
  }
  // Additional scoped wording and functional checks. Sample mode is explicit.
  const copyChecks=[
- [959,'#ascHealth','does not interpret readings'],
+ [949,'#ascHealth','does not interpret readings'],
  [269,'#ascHealth','suspected effect does not establish'],
- [289,'#ascFamily','Do not add personal health information'],
- [969,'#ascReminder','not a dependable medication alarm'],
+ [959,'#ascFamily','Do not add personal health information'],[289,'#ascPlanner','do not provide medical advice'],
+ [969,'#ascReminder','hiding an item does not change its date'],
  [989,'#ascReminder','Scheduled background push is not available'],
  [999,'#ascReport','not a prescription or clinical assessment'],
- [719,'#vaultSetup','not independently audited'],
+ [709,'#vaultSetup','not independently audited'],
  [359,'#medicineSheet','Read the full official label'],
  [389,'#questionsSheet','temporary and are not saved'],
  [379,'#verifySheet','Registration is not proof'],
@@ -126,8 +126,8 @@ try{
  [479,'#lensSheet','Confirm the name, strength and manufacturer']
  ];
  for(const [id,selector,needle] of copyChecks)await check(id,async()=>assert.ok((await page.locator(selector).textContent()).includes(needle)),selector+' explicitly states '+needle);
- await check(615,async()=>assert.equal(await page.locator('#appIntro').isVisible(),false),'startup bypasses animation under reduced motion');
- await check(695,async()=>assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true),'reduced-motion preference is active');
+ await check(605,async()=>assert.equal(await page.locator('#appIntro').isVisible(),false),'startup bypasses animation under reduced motion');
+ await nav('today');await page.evaluate(()=>{document.querySelector('#dock [data-nav=cabinet]').click();document.querySelector('#dock [data-nav=records]').click();document.querySelector('#dock [data-nav=settings]').click()});await check(695,async()=>{assert.equal(await page.locator('body').getAttribute('data-route'),'settings');assert.equal(await page.locator('body').getAttribute('data-route-pending'),null);assert.equal(await page.locator('#settings').evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length),0)},'rapid navigation under reduced-motion preference');
  assert.deepEqual(errors,[],'uncaught browser errors');
 }catch(e){console.error('ELYSIUM_HARNESS_ERROR',e.stack||e);process.exitCode=1}
 finally{
