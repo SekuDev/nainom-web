@@ -200,3 +200,19 @@ body,body[data-theme=night]{background-size:100% 100vh;background-size:100% 100s
  .settings-page .foundation-access .setting-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .settings-page .foundation-access .setting-segment button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 }
+
+/* Dark-mode reading surfaces: retain depth while ensuring restrained, readable foregrounds. */
+body[data-theme=night]{--soft:#c6d2e9;--apex-surface:color-mix(in srgb,var(--paper) 95%,var(--asc-a) 5%)}
+body[data-theme=night] .home-summary{background:radial-gradient(ellipse at 86% 18%,#374979 0%,transparent 58%),radial-gradient(ellipse at 8% 100%,#254052,transparent 58%),linear-gradient(145deg,#192a50,#101b31)}
+body[data-theme=night] .home-summary[data-progress=complete]{background:radial-gradient(ellipse at 85% 0,#285963,transparent 68%),linear-gradient(145deg,#203749,#132a31)}
+body[data-theme=night] .home-summary :is(.instrument-copy,.statline){color:#f5f8ff}
+body[data-theme=night] .home-summary .statline :is(small,.micro){color:#e3ecff}
+body[data-theme=night] .asc-quick-tile:not([data-tool=lens]){color:var(--ink);background:linear-gradient(145deg,#25354f,#1c263b)}
+body[data-theme=night] .asc-quick-tile[data-tool=lens]{background:radial-gradient(ellipse at 95% 0,#394c77,transparent 90%),linear-gradient(145deg,#243650,#132239)}
+body[data-theme=night] .asc-quick-tile .apex-shortcut-sub{color:#dce7fb}
+body[data-theme=night] :is(input,textarea)::placeholder{color:#b7c7df;opacity:1}
+body[data-theme=night] .care-sheet :is(.sheet-head button,.label-section-nav button,.apex-sheet-index button){color:#edf3ff;background:#26354f}
+body[data-theme=night] .asc-sheet form label{color:#dce6f7}
+body[data-theme=night] .apex-date-rail .day:not(.selected){color:#eef3ff;background:#26354d}
+body[data-theme=night] .apex-date-rail .day span{color:#dce6fa}
+body[data-theme=night] #heat button:not(.marked){color:#d4def1;background:#26354d}

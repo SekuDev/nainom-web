@@ -61,3 +61,6 @@ Build 65 and audit run 3 passed. Recorded the six remaining compact-screen and f
 
 ## Expanded dark and offline audit
 The audit now samples actual screenshot backgrounds beneath visible text against 4.5:1 (normal) or 3:1 (large) thresholds, and checks local views after a genuine service-worker-controlled offline reload. The PNG decoder is CI-only and not included in the app. This is scoped evidence, not comprehensive accessibility certification. New checks pending; no points credited before results.
+
+## Dark and offline audit run 4
+103 additional scoped passes recorded, for 425/1000. Twenty-seven contrast/sampling findings remain open. Improved dark reading surfaces, muted gradients, placeholders and contrast of local control text. Strengthened screenshot text suppression, modal close cleanup and stale OCR results. Added real interaction tests for filters, forms, reports, lens and settings. New checks require passing CI before recording.
