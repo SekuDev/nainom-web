@@ -25,6 +25,7 @@ try{
  assert.equal(await page.locator('#updateNotice').isVisible(),false,'no update on initial install');
  await page.locator('#dock [data-nav=cabinet]').click();await page.locator('#cabinet').waitFor();
  await page.locator('#cabinet [data-do=add]').click();await page.locator('#medForm [name=name]').fill('Unfinished fictional form');
+ const emptyContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});await emptyContext.addInitScript(()=>{Object.defineProperty(navigator,'standalone',{configurable:true,value:true});localStorage.setItem('nainom.practice.notice.v1','1')});const emptyPage=await emptyContext.newPage();await emptyPage.goto('http://127.0.0.1:8080/app');await emptyPage.waitForFunction(()=>document.documentElement.dataset.appReady==='true'&&!!navigator.serviceWorker.controller);const emptyBefore=await emptyPage.evaluate(()=>localStorage.getItem('nainom.web.sample.v1'));
  await writeFile(htmlPath,oldHTML.replace('<body>','<body data-release-test="new">').replace(/(<meta name="nainom-release" content=")[^"]+/, '$1test-next-release'));
  await writeFile(swPath,oldSW.replace(/const RELEASE='[^']+'/,"const RELEASE='test-next-release'"));
  await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
@@ -51,6 +52,8 @@ try{
  assert.equal(await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),before,'saved data must survive');
  assert.equal(await page.locator('#updateNotice').isVisible(),false);
  await check(838,'activated release reopens offline with saved records intact',async()=>{await context.setOffline(true);await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await page.locator('body').getAttribute('data-release-test'),'new');assert.equal(await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),before);await context.setOffline(false)});
+ await check(836,'actual update activation preserves empty workspace and populated saved records',async()=>{assert.equal(await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),before);await emptyPage.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});await emptyPage.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration()).waiting);await emptyPage.locator('#updateNotice').waitFor();await emptyPage.locator('#applyUpdate').click();await emptyPage.waitForFunction(()=>document.body.dataset.releaseTest==='new');await emptyPage.waitForFunction(()=>document.querySelector('#updateNotice').dataset.phase==='done');assert.equal(await emptyPage.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),emptyBefore);await emptyPage.locator('#applyUpdate').click();await emptyPage.locator('#dock [data-nav=cabinet]').click();assert.equal(await emptyPage.locator('#cabinetList article').count(),0)});
+ await emptyContext.close();
  await context.close();console.log('Update download, edit protection, defer, activation and persistence passed.');
  console.log('ELYSIUM_UPDATE_RESULTS '+JSON.stringify(evidence));
 }finally{await browser.close();await writeFile(swPath,oldSW);await writeFile(htmlPath,oldHTML)}

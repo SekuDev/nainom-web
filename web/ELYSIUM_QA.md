@@ -172,3 +172,6 @@ State audit 14 passed 261/261; Lens audit 9 passed 72/72. Build 101 passed. Reco
 
 ## Final motion and external-source verification batch
 Added explicit external-label offline fallback, cancellation scope, feedback limits and compact dark presentation refinements. Added browser checks for route entry/exit, replacement for removed wash, feedback, date contrast and startup states. Pending CI; not counted in advance.
+
+## Final encryption, recovery and update batch
+Added tests for vault setup on empty and populated workspaces, duplicate restore requests, dark storage and version history readability, offline corrupt-storage preservation, empty and populated repair, and actual release activation in both workspace states. Added restore dialog guard. Pending CI, no advance checklist credit.
