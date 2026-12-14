@@ -470,3 +470,7 @@ body[data-theme=night] #dock .nav[aria-current=page]{color:var(--ink);outline:1p
 #returnToday{min-height:44px;white-space:normal}
 #elyDateScope{margin:8px 0 12px}
 @media(prefers-reduced-motion:reduce){#startupRecovery,#startupRecovery *,#storageNotice,#storageNotice *, .ely-offline-status{animation:none!important;transition:none!important}}
+
+/* Compact animation segment must not overflow its padded grid track. */
+.ely-appearance-group .setting-segment[aria-label=Animations]{min-width:0;max-width:100%;box-sizing:border-box}
+.ely-appearance-group .setting-segment[aria-label=Animations] button{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;line-height:1.25}

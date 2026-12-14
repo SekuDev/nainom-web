@@ -157,3 +157,6 @@ State audit run 11 passed 178/178. Recorded 21 matched entries (864/1000). Added
 
 ## Offline worker status, startup and date rollover
 Added explicit controller-status region and cache-versus-record disclosure, recovery focus and hiding of uninitialized controls on startup failure, and device-date scope for historical selection. Expanded cached startup, worker, repeated reload, real module failure and simulated clock rollover browser checks. Pending CI.
+
+## Shared presentation verification
+State audit run 12 passed 213/214. Recorded 35 new matched entries (899/1000). Fixed remaining compact animation selector overflow; retest pending. Startup and worker status audit pending.

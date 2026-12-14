@@ -513,7 +513,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 500. camera cleanup: Add or extend regression coverage. (Lens audit run 6: clear/reopen, offline cleanup and stale result regression)
 
 ## Appearance
-- [ ] 501. light theme: Refine visual hierarchy and spacing.
+- [x] 501. light theme: Refine visual hierarchy and spacing. (state audit run 12: appearance group has padding and full-height selected action: [aria-label=Theme])
 - [x] 502. light theme: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings button[data-theme=day])
 - [x] 503. light theme: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-theme=day])
 - [x] 504. light theme: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-theme=day])
@@ -521,9 +521,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 506. light theme: Test empty and populated states. (appearance state audit run 8: day theme renders both empty and populated schedules without changing records)
 - [x] 507. light theme: Test rapid repeated interaction. (audit run 6: day theme can be selected repeatedly without changing preference)
 - [x] 508. light theme: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-theme=day])
-- [ ] 509. light theme: Verify privacy and medical wording.
+- [x] 509. light theme: Verify privacy and medical wording. (state audit run 12: appearance-only scope is associated with control: [aria-label=Theme])
 - [x] 510. light theme: Add or extend regression coverage. (CI 59: browser: theme controls)
-- [ ] 511. dark theme: Refine visual hierarchy and spacing.
+- [x] 511. dark theme: Refine visual hierarchy and spacing. (state audit run 12: appearance group has padding and full-height selected action: [aria-label=Theme])
 - [x] 512. dark theme: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings button[data-theme=night])
 - [x] 513. dark theme: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-theme=night])
 - [x] 514. dark theme: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-theme=night])
@@ -531,9 +531,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 516. dark theme: Test empty and populated states. (appearance state audit run 8: night theme renders both empty and populated schedules without changing records)
 - [x] 517. dark theme: Test rapid repeated interaction. (audit run 6: night theme remains selected across repeated presses)
 - [x] 518. dark theme: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-theme=night])
-- [ ] 519. dark theme: Verify privacy and medical wording.
+- [x] 519. dark theme: Verify privacy and medical wording. (state audit run 12: appearance-only scope is associated with control: [aria-label=Theme])
 - [x] 520. dark theme: Add or extend regression coverage. (CI 59: browser: night theme navigation)
-- [ ] 521. palette: Refine visual hierarchy and spacing.
+- [x] 521. palette: Refine visual hierarchy and spacing. (state audit run 12: appearance select has separate padded surface and full-height input: #ascPalette)
 - [x] 522. palette: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascPalette)
 - [x] 523. palette: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascPalette)
 - [x] 524. palette: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascPalette)
@@ -541,7 +541,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 526. palette: Test empty and populated states. (appearance state audit run 8: palette applies to both empty and populated workspaces)
 - [x] 527. palette: Test rapid repeated interaction. (state audit run 1: palette repeated switches update preview without applying until saved)
 - [x] 528. palette: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascPalette)
-- [ ] 529. palette: Verify privacy and medical wording.
+- [x] 529. palette: Verify privacy and medical wording. (state audit run 12: design control explicitly preserves care records and medical information: #ascPalette)
 - [x] 530. palette: Add or extend regression coverage. (CI 59: browser: palette persistence)
 - [x] 531. contrast: Refine visual hierarchy and spacing. (composition audit run 7: high contrast control includes explanatory text and generous spacing)
 - [x] 532. contrast: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascContrast)
@@ -551,9 +551,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 536. contrast: Test empty and populated states. (appearance state audit run 8: high contrast applies to both populated and empty workspaces without changing records)
 - [x] 537. contrast: Test rapid repeated interaction. (state audit run 1: high contrast checkbox remains reversible before applying)
 - [x] 538. contrast: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascContrast)
-- [ ] 539. contrast: Verify privacy and medical wording.
+- [x] 539. contrast: Verify privacy and medical wording. (state audit run 12: design control explicitly preserves care records and medical information: #ascContrast)
 - [x] 540. contrast: Add or extend regression coverage. (state audits 8–9: high-contrast preview toggling and empty/populated persistence regression)
-- [ ] 541. reading size: Refine visual hierarchy and spacing.
+- [x] 541. reading size: Refine visual hierarchy and spacing. (state audit run 12: appearance group has padding and full-height selected action: [aria-label="Reading size"])
 - [x] 542. reading size: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings button[data-reading=large])
 - [x] 543. reading size: Check 320px and large-text layout. (audit run 3: 320px normal and large text: #settings button[data-reading=large])
 - [x] 544. reading size: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-reading=large])
@@ -561,9 +561,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 546. reading size: Test empty and populated states. (appearance state audit run 8: large reading mode preserves empty and populated schedules)
 - [x] 547. reading size: Test rapid repeated interaction. (audit run 6: reading preference switches repeatedly and persists)
 - [x] 548. reading size: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-reading=large])
-- [ ] 549. reading size: Verify privacy and medical wording.
+- [x] 549. reading size: Verify privacy and medical wording. (state audit run 12: appearance-only scope is associated with control: [aria-label="Reading size"])
 - [x] 550. reading size: Add or extend regression coverage. (CI 59: browser: reading-size toggle)
-- [ ] 551. glass dock: Refine visual hierarchy and spacing.
+- [x] 551. glass dock: Refine visual hierarchy and spacing. (state audit run 12: appearance group has padding and full-height selected action: [aria-label="Navigation appearance"])
 - [x] 552. glass dock: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings button[data-glass=on])
 - [x] 553. glass dock: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-glass=on])
 - [x] 554. glass dock: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-glass=on])
@@ -571,9 +571,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 556. glass dock: Test empty and populated states. (appearance state audit run 8: glass dock remains aligned in empty and populated workspaces)
 - [x] 557. glass dock: Test rapid repeated interaction. (audit run 6: glass mode repeated switches preserve the selected mode)
 - [x] 558. glass dock: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-glass=on])
-- [ ] 559. glass dock: Verify privacy and medical wording.
+- [x] 559. glass dock: Verify privacy and medical wording. (state audit run 12: appearance-only scope is associated with control: [aria-label="Navigation appearance"])
 - [x] 560. glass dock: Add or extend regression coverage. (CI 59: browser: glass toggle)
-- [ ] 561. solid dock: Refine visual hierarchy and spacing.
+- [x] 561. solid dock: Refine visual hierarchy and spacing. (state audit run 12: appearance group has padding and full-height selected action: [aria-label="Navigation appearance"])
 - [x] 562. solid dock: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings button[data-glass=off])
 - [x] 563. solid dock: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-glass=off])
 - [x] 564. solid dock: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-glass=off])
@@ -581,9 +581,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 566. solid dock: Test empty and populated states. (appearance state audit run 8: solid dock removes glass effects in both workspaces)
 - [x] 567. solid dock: Test rapid repeated interaction. (audit run 6: solid mode remains selected when pressed twice)
 - [x] 568. solid dock: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-glass=off])
-- [ ] 569. solid dock: Verify privacy and medical wording.
+- [x] 569. solid dock: Verify privacy and medical wording. (state audit run 12: appearance-only scope is associated with control: [aria-label="Navigation appearance"])
 - [x] 570. solid dock: Add or extend regression coverage. (CI 59: browser: solid dock toggle)
-- [ ] 571. dashboard layout: Refine visual hierarchy and spacing.
+- [x] 571. dashboard layout: Refine visual hierarchy and spacing. (state audit run 12: appearance select has separate padded surface and full-height input: #ascLayout)
 - [x] 572. dashboard layout: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascLayout)
 - [x] 573. dashboard layout: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascLayout)
 - [x] 574. dashboard layout: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascLayout)
@@ -591,7 +591,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 576. dashboard layout: Test empty and populated states. (appearance state audit run 8: detailed layout shows accurate summary for empty and populated schedules)
 - [x] 577. dashboard layout: Test rapid repeated interaction. (state audit run 1: dashboard layout repeated changes update appearance preview)
 - [x] 578. dashboard layout: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascLayout)
-- [ ] 579. dashboard layout: Verify privacy and medical wording.
+- [x] 579. dashboard layout: Verify privacy and medical wording. (state audit run 12: design control explicitly preserves care records and medical information: #ascLayout)
 - [x] 580. dashboard layout: Add or extend regression coverage. (state audits 8–9: detailed recap counts, saved layout initialization and reversible preview regression)
 - [x] 581. preview: Refine visual hierarchy and spacing. (appearance state audit run 8: appearance preview separates summary from decorative illustration)
 - [x] 582. preview: Verify accessible names and keyboard focus. (appearance state audit run 8: preview region has accessible name and receives keyboard focus)
@@ -603,15 +603,15 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 588. preview: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #apexDesignPreview)
 - [x] 589. preview: Verify privacy and medical wording. (appearance state audit run 8: appearance preview explicitly states clinical information and care records are unchanged)
 - [x] 590. preview: Add or extend regression coverage. (CI 59: browser: palette preview)
-- [ ] 591. icons: Refine visual hierarchy and spacing.
-- [ ] 592. icons: Verify accessible names and keyboard focus.
-- [ ] 593. icons: Check 320px and large-text layout.
-- [ ] 594. icons: Check dark theme contrast.
-- [ ] 595. icons: Verify reduced-motion behavior.
-- [ ] 596. icons: Test empty and populated states.
-- [ ] 597. icons: Test rapid repeated interaction.
-- [ ] 598. icons: Check offline or unavailable-service behavior where applicable.
-- [ ] 599. icons: Verify privacy and medical wording.
+- [x] 591. icons: Refine visual hierarchy and spacing. (state audit run 12: header icons occupy separated full-height actions)
+- [x] 592. icons: Verify accessible names and keyboard focus. (state audit run 12: icon graphics are decorative and controls have names and keyboard focus)
+- [x] 593. icons: Check 320px and large-text layout. (state audit run 12: header and dock icons fit compact large-text display)
+- [x] 594. icons: Check dark theme contrast. (state audit run 12: dark header icons use readable solid foreground and background)
+- [x] 595. icons: Verify reduced-motion behavior. (state audit run 12: header icon activation respects reduced motion)
+- [x] 596. icons: Test empty and populated states. (state audit run 12: generic icons remain present in empty and populated workspaces)
+- [x] 597. icons: Test rapid repeated interaction. (state audit run 12: repeated account icon opening leaves one dialog)
+- [x] 598. icons: Check offline or unavailable-service behavior where applicable. (state audit run 12: cached app retains navigation icons and actions offline)
+- [x] 599. icons: Verify privacy and medical wording. (state audit run 12: navigation icon names do not reveal record data and scope is explicit)
 - [x] 600. icons: Add or extend regression coverage. (CI 59: browser: settings icon presence)
 
 ## Motion
@@ -645,15 +645,15 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 628. route exit: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: offline route exit preserves record history)
 - [ ] 629. route exit: Verify privacy and medical wording.
 - [x] 630. route exit: Add or extend regression coverage. (verified CI 52)
-- [ ] 631. heading: Refine visual hierarchy and spacing.
+- [x] 631. heading: Refine visual hierarchy and spacing. (state audit run 12: heading has distinct wordmark and title spacing)
 - [x] 632. heading: Verify accessible names and keyboard focus. (navigation state audit run 6: skip link and heading establish a keyboard entry into the main content)
 - [x] 633. heading: Check 320px and large-text layout. (navigation state audit run 6: each route heading fits compact large-text display)
 - [ ] 634. heading: Check dark theme contrast.
 - [x] 635. heading: Verify reduced-motion behavior. (navigation state audit run 6: heading changes have no running animation under reduced motion)
-- [ ] 636. heading: Test empty and populated states.
+- [x] 636. heading: Test empty and populated states. (state audit run 12: section headings remain generic in empty and populated workspaces)
 - [x] 637. heading: Test rapid repeated interaction. (navigation state audit run 6: heading remains synchronized across rapid route changes)
 - [x] 638. heading: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: heading updates correctly when offline)
-- [ ] 639. heading: Verify privacy and medical wording.
+- [x] 639. heading: Verify privacy and medical wording. (state audit run 12: route announcements expose generic section titles without record contents)
 - [x] 640. heading: Add or extend regression coverage. (verified CI 52)
 - [ ] 641. surface wash: Refine visual hierarchy and spacing.
 - [ ] 642. surface wash: Verify accessible names and keyboard focus.
@@ -662,18 +662,18 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 645. surface wash: Verify reduced-motion behavior. (state audit run 9: switching to OS reduced motion cancels an active route animation and keeps requested route)
 - [x] 646. surface wash: Test empty and populated states. (state audit run 9: empty and populated route surfaces remain fully opaque during entry)
 - [x] 647. surface wash: Test rapid repeated interaction. (state audit run 9: rapid motion-enabled route switching never introduces a luminous overlay)
-- [ ] 648. surface wash: Check offline or unavailable-service behavior where applicable.
+- [x] 648. surface wash: Check offline or unavailable-service behavior where applicable. (state audit run 12: intentionally removed surface wash stays absent on offline navigation)
 - [ ] 649. surface wash: Verify privacy and medical wording.
 - [x] 650. surface wash: Add or extend regression coverage. (CI 59: browser: luminous overlay absent)
-- [ ] 651. dock lens: Refine visual hierarchy and spacing.
+- [x] 651. dock lens: Refine visual hierarchy and spacing. (state audit run 12: dock gives icons and labels separate vertical rhythm)
 - [x] 652. dock lens: Verify accessible names and keyboard focus. (navigation state audit run 6: dock actions have readable labels and each receives focus)
 - [x] 653. dock lens: Check 320px and large-text layout. (navigation state audit run 6: dock remains inside the compact viewport with large reading size)
 - [ ] 654. dock lens: Check dark theme contrast.
 - [x] 655. dock lens: Verify reduced-motion behavior. (navigation state audit run 6: dock indicator has no running animation in reduced motion)
-- [ ] 656. dock lens: Test empty and populated states.
+- [x] 656. dock lens: Test empty and populated states. (state audit run 12: dock indicator stays aligned in empty and populated workspaces)
 - [x] 657. dock lens: Test rapid repeated interaction. (navigation state audit run 6: dock active indicator stays aligned after repeated route switches)
 - [x] 658. dock lens: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: offline dock route switches retain one active action)
-- [ ] 659. dock lens: Verify privacy and medical wording.
+- [x] 659. dock lens: Verify privacy and medical wording. (state audit run 12: dock ornament remains decorative and navigation scope is explicit)
 - [x] 660. dock lens: Add or extend regression coverage. (CI 59: browser: dock lens alignment)
 - [ ] 661. dialog entry: Refine visual hierarchy and spacing.
 - [x] 662. dialog entry: Verify accessible names and keyboard focus. (state audit run 9: health dialog entry focuses a named control and close restores trigger focus)
@@ -703,17 +703,17 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 686. reduced motion: Test empty and populated states. (state audit run 9: both empty and populated states support a live OS reduced-motion preference change)
 - [x] 687. reduced motion: Test rapid repeated interaction. (audit run 6: repeated motion switches leave no active route animations)
 - [x] 688. reduced motion: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-motion=off])
-- [ ] 689. reduced motion: Verify privacy and medical wording.
+- [x] 689. reduced motion: Verify privacy and medical wording. (state audit run 12: appearance-only scope is associated with control: [aria-label=Animations])
 - [x] 690. reduced motion: Add or extend regression coverage. (verified CI 52)
 - [ ] 691. rapid navigation: Refine visual hierarchy and spacing.
 - [x] 692. rapid navigation: Verify accessible names and keyboard focus. (navigation state audit run 6: keyboard navigation remains usable after rapid route switches)
-- [ ] 693. rapid navigation: Check 320px and large-text layout.
+- [x] 693. rapid navigation: Check 320px and large-text layout. (state audit run 12: rapid switching remains inside compact viewport)
 - [ ] 694. rapid navigation: Check dark theme contrast.
 - [x] 695. rapid navigation: Verify reduced-motion behavior. (audit run 2: rapid navigation under reduced-motion preference)
-- [ ] 696. rapid navigation: Test empty and populated states.
+- [x] 696. rapid navigation: Test empty and populated states. (state audit run 12: rapid switching preserves empty and populated records)
 - [x] 697. rapid navigation: Test rapid repeated interaction. (navigation state audit run 6: interleaved rapid route clicks and history navigation settle correctly)
 - [x] 698. rapid navigation: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: rapid navigation remains functional after cached offline reload)
-- [ ] 699. rapid navigation: Verify privacy and medical wording.
+- [x] 699. rapid navigation: Verify privacy and medical wording. (state audit run 12: rapid navigation announcements stay generic)
 - [x] 700. rapid navigation: Add or extend regression coverage. (verified CI 52)
 
 ## Privacy
