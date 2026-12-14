@@ -24,3 +24,5 @@ Reviewed owner 43-second Android recording. Existing Atelier CI passed. At ~24s 
 
 ## Apex release
 Device-video-led design and utility upgrade. See APEX_1000.md for the 1,000-candidate engineering backlog (not 1,000 implemented features). Added visible calendar rail, interactive journal dates, cabinet counts, directory initial filter and reset, label passage search and scroll progress, settings category index, refined glass and surfaces, lighter transitions, cohesive forms, and updated release tour. No new data schema, dependencies, medical interpretation or patient-data permissions. Verify CI and physical phone before claiming release readiness.
+
+Apex utility follow-up: global search from all tabs, scoped local search categories and expandable results, correct navigation to active/ended schedule results, planner section navigation and appointment/expense filters, care summary counts, health journal recorded-value summary, live unsaved appearance preview, and regression coverage. No new medical interpretations, data formats or paid services.
