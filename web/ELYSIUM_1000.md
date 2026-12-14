@@ -722,7 +722,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 703. vault setup: Check 320px and large-text layout. (audit run 3: 320px normal and large text: #vaultSetup)
 - [x] 704. vault setup: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #vaultSetup)
 - [x] 705. vault setup: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #vaultSetup)
-- [ ] 706. vault setup: Test empty and populated states.
+- [x] 706. vault setup: Test empty and populated states. (Security audit 14: populated setup validates mismatch, and empty setup encrypts and unlocks without adding records; 48/48 passed.)
 - [x] 707. vault setup: Test rapid repeated interaction. (CI 59–61: browser: interrupted and repeated tab navigation)
 - [x] 708. vault setup: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #vaultSetup)
 - [x] 709. vault setup: Verify privacy and medical wording. (audit run 2: #vaultSetup explicitly states not independently audited)
@@ -854,7 +854,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 833. update activation: Check 320px and large-text layout. (build 83 update audit: update notice fits 320px and large text)
 - [x] 834. update activation: Check dark theme contrast. (build 83 update audit: dark update message has readable contrast on its surface)
 - [x] 835. update activation: Verify reduced-motion behavior. (build 83 update audit: update notice respects reduced motion)
-- [ ] 836. update activation: Test empty and populated states.
+- [x] 836. update activation: Test empty and populated states. (Main build 104: actual update activation preserves both empty workspace and populated saved records; update audit 15/15 passed.)
 - [x] 837. update activation: Test rapid repeated interaction. (build 83 update audit: rapid activation clicks trigger only one update request)
 - [x] 838. update activation: Check offline or unavailable-service behavior where applicable. (build 83 update audit: activated release reopens offline with saved records intact)
 - [x] 839. update activation: Verify privacy and medical wording. (build 83 update audit: update notice states local records remain on device)
