@@ -6,3 +6,5 @@ Implementation audit: 1,000 backlog entries remain open; this is a quality matri
 
 ## Elysium utility and accessibility batch
 Run 49297404446 passed unit/build checks but failed a computed-style assertion (resolved absolute `top` is not reliably `auto`). Use a real decorative accent and test its rendered bounds. Added named dialogs, cabinet metadata search, sorting, filter reset and bounded listing, editable appointments/expenses/care notes with ID preservation and validation rollback, expanded browser and unit tests. All remaining ledger items retain open status until verified. No live clinical or privacy scope change.
+
+Run 49298369360 passed unit and build checks but failed the new geometry assertion. Explicitly reset accent box properties; use layout dimensions and subpixel-tolerant rendered bounds, with actual values in assertion logs. Full browser verification remains required.
