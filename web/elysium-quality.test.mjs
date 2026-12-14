@@ -107,9 +107,68 @@ async function darkContrast(scope){
  }
  assert.ok(Number.isFinite(min),'no measurable samples');assert.deepEqual([...new Set(bad)].slice(0,6),[]);
 }
+// The composition checks below verify particular refinements rather than
+// inferring design completion merely from the existence of an element.
+async function composition(id,selector,test,description){
+ await check(id,async()=>{
+  const el=page.locator(selector).first();await el.waitFor({state:'visible'});
+  const report=await el.evaluate((root,config)=>{
+   const s=getComputedStyle(root),b=root.getBoundingClientRect(),num=x=>parseFloat(x)||0;
+   const value=config.prop==='width'?b.width:config.prop==='height'?b.height:num(s[config.prop]);
+   const failures=[];
+   if(config.min!=null&&value<config.min-.1)failures.push(config.prop+' '+value);
+   if(config.child){const items=[...root.querySelectorAll(config.child)].filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().height&&!e.closest('[hidden]'));if(!items.length)failures.push('no visible children');for(const e of items){const t=getComputedStyle(e),r=e.getBoundingClientRect();if(config.childMinHeight&&r.height<config.childMinHeight-.1)failures.push('short '+(e.id||e.tagName));if(config.childGap&&num(t.rowGap)<config.childGap)failures.push('gap '+(e.id||e.tagName));}}
+   return failures;
+  },test);
+  assert.deepEqual(report,[]);await layout(el);
+ },description);
+}
+const compositions={
+ 0:['.asc-brief',{prop:'marginBottom',min:16},'greeting separates the heading from progress with a 16px rhythm'],
+ 10:['.home-summary .statline',{prop:'columnGap',min:7,child:':scope > div',childMinHeight:36},'progress uses separated stat cards with readable vertical padding'],
+ 20:['#week',{prop:'columnGap',min:2,child:'.day',childMinHeight:50},'seven date cells retain 50px touch height'],
+ 30:['#filters',{prop:'paddingTop',min:4,child:'button',childMinHeight:44},'schedule filters grouped in one padded surface with 44px actions'],
+ 40:['#nextDose',{prop:'paddingTop',min:13,child:'#nextDoseMark',childMinHeight:44},'next dose has separated summary and full-height action'],
+ 60:['#ascQuick',{prop:'columnGap',min:8,child:'.asc-quick-tile',childMinHeight:66},'quick actions use spaced tool cards with distinct labels'],
+ 70:['.asc-agenda-link',{prop:'height',min:66},'agenda link has a distinct two-line action surface'],
+ 90:['#supplyPanel .section-head',{prop:'columnGap',min:10,child:'button',childMinHeight:44},'supply section keeps heading and cabinet action separate'],
+ 100:['.cabinet-search',{prop:'height',min:50},'medicine search has a dedicated 50px input surface'],
+ 110:['.asc-cabinet-tools',{prop:'columnGap',min:9,child:':scope > button',childMinHeight:46},'collection controls retain distinct spacing and full-height action'],
+ 120:['#cabinetList',{prop:'rowGap',min:12,child:'.medicine-card',childMinHeight:44},'active medicine cards separated by a 12px rhythm'],
+ 130:['#stockOverview',{prop:'paddingTop',min:13},'low-stock notice visually distinct from medicine cards'],
+ 200:['.journal-week',{prop:'paddingTop',min:16},'weekly chart uses a padded reading surface'],
+ 220:['#notes',{prop:'rowGap',min:10},'journal notes have separate reading rows'],
+ 240:['#journalPeriodTrigger',{prop:'height',min:44},'period picker remains a dedicated full-height control'],
+ 250:['#ascMeasurements',{prop:'rowGap',min:4,child:'.asc-row',childMinHeight:44},'measurement rows use individual readable surfaces'],
+ 260:['#ascCareNotes',{prop:'rowGap',min:4,child:'.asc-row',childMinHeight:44},'care notes use distinct readable rows'],
+ 270:['#ascTasks',{prop:'rowGap',min:4,child:'.asc-row',childMinHeight:44},'family task rows separate text and actions'],
+ 280:['#ascPlanner .apex-sheet-index',{prop:'columnGap',min:8,child:'button',childMinHeight:44},'planner navigation groups section actions'],
+ 290:['.ely-report-total',{prop:'paddingTop',min:15},'report preview foregrounds selected count in a distinct panel'],
+ 300:['#guideList',{prop:'rowGap',min:4,child:'.medicine-row',childMinHeight:65},'medicine browse rows have a consistent reading rhythm'],
+ 310:['#apexLetter',{prop:'height',min:44},'letter filter has full-height selection surface'],
+ 330:['#medicineReader .label-section',{prop:'paddingTop',min:14},'official label sections provide padded reading blocks'],
+ 400:['#lensSheet .lens-file-button',{prop:'height',min:48},'photo chooser has a full-height touch surface'],
+ 410:['#ascCamera',{prop:'height',min:48},'camera launch matches photo chooser touch size'],
+ 470:['#lensSheet .lens-text-step',{prop:'paddingTop',min:11},'printed detail entry has a separate contextual surface'],
+ 480:['#lensSheet .lens-name-step',{prop:'paddingTop',min:11},'manual name lookup has a separate contextual surface'],
+ 530:['.ely-switch-label:has(#ascContrast)',{prop:'paddingTop',min:12},'high contrast control includes explanatory text and generous spacing'],
+ 740:['#backupExport',{prop:'height',min:46},'encrypted export action has a distinct full-height button'],
+ 750:['#backupRestore',{prop:'height',min:46},'restore action has a distinct full-height button'],
+ 900:['#ascAppointmentForm',{prop:'paddingTop',min:11,child:'button.primary',childMinHeight:44},'appointment form uses a padded panel and dedicated save action'],
+ 910:['#ascExpenseForm',{prop:'paddingTop',min:11,child:'button.primary',childMinHeight:44},'expense form uses a padded panel and dedicated save action'],
+ 920:['#ascDatePicker .asc-month-nav',{prop:'marginBottom',min:14,child:'button',childMinHeight:44},'calendar month navigation separated from date cells'],
+ 930:['.asc-time-face',{prop:'paddingTop',min:24},'clock value has a separate prominent reading surface'],
+ 940:['#ascHealthForm',{prop:'paddingTop',min:11,child:'button.primary',childMinHeight:44},'measurement entry retains a dedicated save action'],
+ 950:['#ascProfileForm',{prop:'paddingTop',min:11,child:'button.primary',childMinHeight:44},'family profile creation has a distinct form surface'],
+ 960:['#ascReminder .ely-family-filter',{prop:'columnGap',min:10},'agenda filters align in a separate two-column group'],
+ 970:['.ely-switch-label:has(#ascCalendarNames)',{prop:'paddingTop',min:12},'calendar name-sharing consent is a separate readable control'],
+ 990:['#ascReport fieldset',{prop:'rowGap',min:10},'report selection separates each optional category']
+};
+
 async function inspect(base,selector,mode,keys=true){
  const scope=page.locator(selector).first();
- if(mode==='dark'){if(await scope.isVisible())await check(base+4,()=>darkContrast(scope),'sampled visible text contrast in dark theme: '+selector);return}
+ if(mode==='normal'&&compositions[base]){const [target,config,detail]=compositions[base];await composition(base+1,target,config,detail)}
+ if(mode==='dark'){const targets={310:'#apexGuideTools',400:'.lens-file-button',480:'.lens-name-step',530:'.ely-switch-label:has(#ascContrast)',740:'#backupPass'};const target=targets[base]?page.locator(targets[base]).first():scope;if(await target.isVisible())await check(base+4,()=>darkContrast(target),'sampled visible text contrast in dark theme: '+(targets[base]||selector));return}
  if(mode==='offline'){if([320,400,410,480,740,750,820,980].includes(base))return;if(await scope.isVisible())await check(base+8,async()=>{assert.equal(await page.evaluate(()=>navigator.onLine),false);assert.ok(await scope.isVisible());const content=await scope.evaluate(el=>({text:el.innerText?.trim(),value:el.value,controls:el.querySelectorAll('button,input,select,textarea,a').length,tag:el.tagName}));assert.ok(content.text||content.value||content.controls||['INPUT','SELECT','TEXTAREA'].includes(content.tag));},'local surface available after offline reload: '+selector);return}
  if(!await scope.isVisible()){record(base+3,false,'scope not visible: '+selector);if(mode==='large'){record(base+5,false,'scope not visible: '+selector);if(keys)record(base+2,false,'scope not visible: '+selector)}return}
  await check(base+3,()=>layout(scope),'320px normal and large text: '+selector);

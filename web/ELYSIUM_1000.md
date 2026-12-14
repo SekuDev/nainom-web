@@ -426,20 +426,20 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 413. camera preview: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascCamera)
 - [x] 414. camera preview: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascCamera)
 - [x] 415. camera preview: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascCamera)
-- [ ] 416. camera preview: Test empty and populated states.
+- [x] 416. camera preview: Test empty and populated states. (lens audit run 1: camera preview is initially absent and populated after simulated permission)
 - [ ] 417. camera preview: Test rapid repeated interaction.
-- [ ] 418. camera preview: Check offline or unavailable-service behavior where applicable.
-- [ ] 419. camera preview: Verify privacy and medical wording.
+- [x] 418. camera preview: Check offline or unavailable-service behavior where applicable. (lens audit run 1: camera permission failure provides local photo fallback)
+- [x] 419. camera preview: Verify privacy and medical wording. (lens audit run 1: camera preview asks for package without patient details)
 - [ ] 420. camera preview: Add or extend regression coverage.
 - [ ] 421. capture: Refine visual hierarchy and spacing.
-- [ ] 422. capture: Verify accessible names and keyboard focus.
-- [ ] 423. capture: Check 320px and large-text layout.
+- [x] 422. capture: Verify accessible names and keyboard focus. (lens audit run 1: capture control has readable name and receives keyboard focus)
+- [x] 423. capture: Check 320px and large-text layout. (lens audit run 1: capture control fits 320px with large reading size)
 - [ ] 424. capture: Check dark theme contrast.
-- [ ] 425. capture: Verify reduced-motion behavior.
-- [ ] 426. capture: Test empty and populated states.
-- [ ] 427. capture: Test rapid repeated interaction.
+- [x] 425. capture: Verify reduced-motion behavior. (lens audit run 1: capture control has no running motion under reduced-motion preference)
+- [x] 426. capture: Test empty and populated states. (lens audit run 1: capture creates a local image and removes live preview)
+- [x] 427. capture: Test rapid repeated interaction. (lens audit run 1: second camera capture replaces previous image and hides stale preview)
 - [ ] 428. capture: Check offline or unavailable-service behavior where applicable.
-- [ ] 429. capture: Verify privacy and medical wording.
+- [x] 429. capture: Verify privacy and medical wording. (lens audit run 1: capture instructions explicitly state local image handling)
 - [ ] 430. capture: Add or extend regression coverage.
 - [ ] 431. contrast: Refine visual hierarchy and spacing.
 - [ ] 432. contrast: Verify accessible names and keyboard focus.
@@ -466,20 +466,20 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 453. OCR: Check 320px and large-text layout.
 - [ ] 454. OCR: Check dark theme contrast.
 - [ ] 455. OCR: Verify reduced-motion behavior.
-- [ ] 456. OCR: Test empty and populated states.
+- [x] 456. OCR: Test empty and populated states. (lens audit run 1: simulated OCR fills printed details after capture)
 - [ ] 457. OCR: Test rapid repeated interaction.
 - [ ] 458. OCR: Check offline or unavailable-service behavior where applicable.
-- [ ] 459. OCR: Verify privacy and medical wording.
+- [x] 459. OCR: Verify privacy and medical wording. (lens audit run 1: OCR results require manual review rather than automatic identification)
 - [ ] 460. OCR: Add or extend regression coverage.
 - [ ] 461. barcode: Refine visual hierarchy and spacing.
 - [ ] 462. barcode: Verify accessible names and keyboard focus.
 - [ ] 463. barcode: Check 320px and large-text layout.
 - [ ] 464. barcode: Check dark theme contrast.
 - [ ] 465. barcode: Verify reduced-motion behavior.
-- [ ] 466. barcode: Test empty and populated states.
+- [x] 466. barcode: Test empty and populated states. (lens audit run 1: simulated barcode returns text, not inferred product identity)
 - [ ] 467. barcode: Test rapid repeated interaction.
 - [ ] 468. barcode: Check offline or unavailable-service behavior where applicable.
-- [ ] 469. barcode: Verify privacy and medical wording.
+- [x] 469. barcode: Verify privacy and medical wording. (lens audit run 1: barcode output explicitly denies verification)
 - [ ] 470. barcode: Add or extend regression coverage.
 - [ ] 471. printed text: Refine visual hierarchy and spacing.
 - [x] 472. printed text: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascPackageText)
@@ -499,7 +499,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 486. name search: Test empty and populated states.
 - [ ] 487. name search: Test rapid repeated interaction.
 - [ ] 488. name search: Check offline or unavailable-service behavior where applicable.
-- [ ] 489. name search: Verify privacy and medical wording.
+- [x] 489. name search: Verify privacy and medical wording. (lens audit run 1: manual medicine search asks for the printed name and confirmation)
 - [x] 490. name search: Add or extend regression coverage. (CI 59: browser: package name search)
 - [ ] 491. camera cleanup: Refine visual hierarchy and spacing.
 - [ ] 492. camera cleanup: Verify accessible names and keyboard focus.
@@ -875,9 +875,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 854. network failure: Check dark theme contrast.
 - [ ] 855. network failure: Verify reduced-motion behavior.
 - [x] 856. network failure: Test empty and populated states. (CI 59–61: browser: module fetch failure leads to recovery page; successful normal startup)
-- [ ] 857. network failure: Test rapid repeated interaction.
+- [x] 857. network failure: Test rapid repeated interaction. (lens audit run 1: network failure returns safe fallback and permits retry)
 - [ ] 858. network failure: Check offline or unavailable-service behavior where applicable.
-- [ ] 859. network failure: Verify privacy and medical wording.
+- [x] 859. network failure: Verify privacy and medical wording. (lens audit run 1: failed official search does not invent medicine details)
 - [ ] 860. network failure: Add or extend regression coverage.
 - [ ] 861. search cancellation: Refine visual hierarchy and spacing.
 - [ ] 862. search cancellation: Verify accessible names and keyboard focus.
@@ -885,7 +885,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 864. search cancellation: Check dark theme contrast.
 - [ ] 865. search cancellation: Verify reduced-motion behavior.
 - [ ] 866. search cancellation: Test empty and populated states.
-- [ ] 867. search cancellation: Test rapid repeated interaction.
+- [x] 867. search cancellation: Test rapid repeated interaction. (lens audit run 1: rapid typing after starting official search prevents old result from overwriting browse results)
 - [ ] 868. search cancellation: Check offline or unavailable-service behavior where applicable.
 - [ ] 869. search cancellation: Verify privacy and medical wording.
 - [ ] 870. search cancellation: Add or extend regression coverage.

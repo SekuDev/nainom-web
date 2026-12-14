@@ -76,3 +76,6 @@ Recorded 15 new scoped passes from audit run 6. Added duplicate verification sup
 
 ## Camera and search lifecycle
 Security audit run 1 passed all 14 scenarios; 10 scoped entries recorded, total 534/1000. Added hidden-tab camera stream refusal, stale preview cleanup, failed capture feedback, and search detail close/reopen guards. New camera workflow uses Chromium fake media, simulated recognition and mocked label responses to test app behavior without paid services; it cannot establish native recognition accuracy or physical-device reliability. Results pending.
+
+## Visual composition and readable controls
+Builds 70 and 71 passed; lens/network audit passed 19/19, 17 new matching entries recorded (total 551/1000). Refined spacing, label grouping, touch controls, list rhythm, consent surfaces, date/time pickers, care report and Lens reading areas. Kept the blurred CY intro unchanged. Added targeted per-surface geometry assertions and corrected dark sampling of controls with no visible inner text. Measurement reset now restores native defaults and dependent units. CI and actual device visual review pending.

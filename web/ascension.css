@@ -221,3 +221,106 @@ body[data-theme=night] #heat button:not(.marked){color:#d4def1;background:#26354
 body[data-theme=night] .home-summary .instrument{filter:none}
 body[data-theme=night] .home-summary .instrument-copy{background:#172743e6;border-radius:50%;box-shadow:0 0 12px #17274380;color:#fff}
 body[data-theme=night] .home-summary .statline>div{background:#142238d9;border-radius:10px;padding:5px 2px}
+
+/* Elysium composition pass: generous reading rhythm and route-specific hierarchy. */
+.asc-brief{align-items:center;gap:14px;margin-bottom:16px;padding:3px 0}
+.asc-brief-copy{min-width:0;flex:1}
+.asc-brief-copy h2{line-height:1.13;margin:0 0 6px}
+.asc-brief-copy p{line-height:1.5;font-size:13px}
+.asc-search-launch{flex-shrink:0;min-height:44px}
+.home-summary .statline{gap:7px;padding-top:12px}
+.home-summary .statline>div{min-width:0;padding:9px 5px;border:1px solid #dce7ff29;border-radius:13px;background:#111e3440}
+.home-summary .statline .micro{line-height:1.25;letter-spacing:.025em;white-space:normal;overflow-wrap:anywhere}
+.home-summary .instrument-copy{padding:5px}
+.apex-date-rail .day{min-height:50px}
+.apex-date-rail .day.selected{outline:1px solid var(--asc-a);outline-offset:1px}
+#filters{gap:5px;padding:4px;border:1px solid var(--edge);border-radius:15px;background:var(--paper)}
+#filters button{min-width:0;min-height:44px;padding:7px 4px;line-height:1.25;white-space:normal}
+#nextDose{gap:10px;padding:13px;border-radius:20px;border:1px solid var(--edge)}
+#nextDose>div{min-width:0;display:grid;gap:4px}
+#nextDose strong{overflow-wrap:anywhere;line-height:1.25}
+#nextDose small,#nextDoseTime{line-height:1.4}
+#nextDoseMark{min-height:44px;flex-shrink:0;white-space:normal}
+.asc-quick-tile,.asc-care-hub button{padding:13px;gap:8px;text-align:left}
+.asc-quick-tile strong,.asc-care-hub strong{line-height:1.28}
+.asc-agenda-link{min-height:66px;padding:12px 14px;gap:10px}
+.asc-agenda-link>span:nth-child(2){min-width:0;display:grid;gap:4px;text-align:left}
+.asc-agenda-link small{line-height:1.4}
+#supplyPanel .section-head{gap:10px;align-items:center;margin-bottom:10px}
+#supplyPanel .section-head button{min-height:44px}
+.cabinet-search{min-height:50px;border-radius:17px;padding:10px 13px}
+.asc-cabinet-tools{gap:9px;margin-top:10px}
+.asc-cabinet-tools>button,.collection-select{min-height:46px}
+#cabinetList{gap:12px}
+#cabinetList .medicine-card{padding:14px;min-width:0;border-radius:20px}
+#cabinetList .medicine-card :is(h3,p,small){overflow-wrap:anywhere}
+#stockOverview{padding:13px 15px;border:1px solid var(--edge);border-radius:15px;line-height:1.5}
+.journal-week{padding:16px}
+.journal-week-head{gap:12px}
+#weekSummary{line-height:1.5;margin-top:12px}
+#history,#notes{display:grid;gap:10px}
+#history>*,#notes>*{min-width:0;overflow-wrap:anywhere}
+#journalPeriodTrigger{min-height:44px}
+#guideList .medicine-row{min-height:65px;padding:11px 12px;gap:11px}
+#guideList .guide-row-copy{min-width:0}
+#guideList .guide-row-copy strong{line-height:1.25;overflow-wrap:anywhere}
+#guideList .guide-row-copy small{line-height:1.4}
+#apexGuideTools{gap:8px}
+#apexLetter{min-height:44px}
+#medicineReader .label-section{padding:14px 12px;margin:12px 0}
+#medicineReader .label-text{line-height:1.7}
+#medicineReader .label-section h3{margin:0 0 10px;line-height:1.3}
+#medicineReader .label-section-nav{gap:8px}
+.care-sheet .sheet-head h2{line-height:1.22;min-width:0;overflow-wrap:anywhere}
+.asc-sheet form{padding:14px;gap:12px}
+.asc-sheet form label{line-height:1.4}
+.asc-sheet form :is(input,select,textarea){min-width:0;max-width:100%}
+.asc-sheet .apex-sheet-index{gap:8px;margin:12px 0 16px}
+.asc-sheet .apex-sheet-index button{min-height:44px;white-space:normal}
+.asc-sheet .asc-row{padding:12px;gap:8px}
+.asc-sheet .asc-row :is(strong,small){display:block;line-height:1.45}
+.asc-sheet .asc-row>div:first-child{display:grid;gap:3px}
+#ascProfileDetail:not([hidden]){margin-top:16px;padding-top:12px;border-top:1px solid var(--edge)}
+.ely-result-summary{padding:9px 12px;background:var(--apex-surface);border-radius:12px;margin:10px 0;line-height:1.4}
+.ely-family-filter{align-items:end;gap:10px}
+#ascDatePicker .asc-month-nav{margin:10px 0 14px}
+#ascDatePicker .asc-calendar-week{margin-bottom:6px}
+#ascDateGrid button{font-variant-numeric:tabular-nums}
+#ascPickToday{min-height:44px;margin-top:12px}
+.asc-time-face{padding:24px 15px}
+.asc-time-face span{line-height:1.05}
+#ascTimePicker .formrow{gap:12px}
+#ascPickerStatus{line-height:1.5;margin:12px 0}
+#ascPickerApply{min-height:46px}
+#lensSheet .lens-input-actions{gap:8px}
+#lensSheet .lens-input-actions>button,#lensSheet .lens-file-button{min-height:48px}
+.ely-context-note{line-height:1.55;padding:11px 13px;background:var(--apex-surface);border:1px solid var(--edge);border-radius:14px}
+#lensSheet :is(.lens-text-step,.lens-name-step){margin-top:14px;padding:14px;border:1px solid var(--edge);border-radius:18px;background:var(--paper)}
+#lensSheet :is(.lens-text-step,.lens-name-step) h3{margin:0 0 10px;line-height:1.3}
+#lensSheet .asc-lens-controls{gap:8px}
+#lensSheet .asc-lens-controls button{min-height:44px}
+.ely-switch-label{display:flex!important;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--edge);border-radius:14px;background:var(--apex-surface);margin:10px 0}
+.ely-switch-label input{width:20px!important;height:20px;flex:0 0 20px;margin-top:2px}
+.ely-switch-label>span{display:grid;gap:4px;min-width:0;line-height:1.4}
+.ely-switch-label strong{font-size:14px;color:var(--ink)}
+.ely-switch-label small{color:var(--soft);line-height:1.4}
+#ascReport fieldset{display:grid;gap:10px;padding:14px;border-radius:16px}
+#ascReport fieldset label{display:flex;align-items:flex-start;gap:9px;line-height:1.4}
+#ascReport fieldset input{flex:0 0 auto;width:20px;height:20px}
+.ely-report-total{padding:15px;gap:6px;border-left:3px solid var(--accent)}
+.ely-report-total strong{font-size:18px;line-height:1.25}
+.ely-report-total small{line-height:1.5}
+#ascReportConfirm{min-height:46px}
+#ascSecurity .ely-switch-label{margin:12px 0}
+#ascSecurity :is(#ascBackupDate,#ascSecurityActivity){line-height:1.5;overflow-wrap:anywhere}
+#backupSheet #backupExport,#backupSheet #backupRestore{min-height:46px}
+@media(max-width:360px){
+ .asc-brief{gap:8px}.asc-brief-copy h2{font-size:22px}
+ .asc-search-launch{padding:8px}
+ #nextDose{flex-wrap:wrap}#nextDose>div{flex:1 1 120px}#nextDoseMark{flex:1 1 100%}
+ .asc-quick-tile,.asc-care-hub button{padding:11px}
+ .home-summary .statline>div{padding:8px 3px}
+ .asc-sheet form{padding:11px}
+ #lensSheet :is(.lens-text-step,.lens-name-step){padding:11px}
+ #ascReport fieldset{padding:11px}
+}
