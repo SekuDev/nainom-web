@@ -1,1 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0fa"><title>Nainom | Repair app</title><style>body{font:16px system-ui;color:#20284b;background:#edf0fa;max-width:480px;margin:12vh auto;padding:24px}h1{font-size:32px;letter-spacing:-1px}p{line-height:1.6}button{background:#5057d2;border:0;border-radius:12px;padding:14px 20px;color:white;font:inherit;font-weight:700}button:disabled{opacity:.5}</style></head><body><img src="./icon.svg" width="64" height="64" alt=""><h1>Repair Nainom</h1><p>Refresh the offline app files. This does not delete your saved records or preferences. Connect to the internet and close other Nainom windows first.</p><button id="repair">Repair app files</button><p id="status" role="status"></p><script>document.querySelector('#repair').addEventListener('click',async()=>{const b=document.querySelector('#repair'),s=document.querySelector('#status');b.disabled=true;s.textContent='Repairing app files…';try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.unregister()}if('caches'in window)await Promise.all((await caches.keys()).filter(k=>k.startsWith('nainom-web-')).map(k=>caches.delete(k)));s.textContent='Repair complete. Close this screen and reopen Nainom from your home screen while connected to the internet.';document.querySelector('#repair').hidden=true}catch{b.disabled=false;s.textContent='Repair could not finish. Close other Nainom windows and try again.'}})</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf0fa">
+<meta name="color-scheme" content="light dark">
+<title>Nainom | Repair app</title>
+<style>
+:root{color-scheme:light;--bg:#e9eef9;--paper:#fff;--ink:#20284b;--soft:#4f5e7b;--line:#d2dbea;--accent:#464cb4;--wash:#e0e7ff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101727;--paper:#1c283d;--ink:#f2f5fc;--soft:#c4d0e5;--line:#3b4a64;--accent:#aab9ff;--wash:#273650}}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:var(--ink);background:var(--bg);margin:0;padding:clamp(16px,5vw,36px);min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,480px);min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,5vw,32px);box-shadow:0 18px 60px #18284315}
+.hero{display:flex;align-items:center;gap:12px;margin-bottom:20px}.hero img{border-radius:15px}.hero span{font-weight:700;font-size:20px}
+h1{font-size:clamp(27px,7vw,36px);line-height:1.15;margin:0 0 14px;letter-spacing:-.04em}p{line-height:1.6;overflow-wrap:anywhere;color:var(--soft)}
+.note{padding:12px 14px;border:1px solid var(--line);background:var(--wash);border-radius:14px;color:var(--ink)}
+.actions{display:grid;gap:10px;margin-top:20px}
+button,a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;text-align:center;text-decoration:none;color:var(--ink);background:var(--paper)}
+button{background:#464cb4;color:#fff;border-color:#464cb4;cursor:pointer}button:disabled{opacity:.65;cursor:wait}button[hidden],a[hidden]{display:none}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#status{margin:14px 0 0;min-height:1.6em}#status:not(:empty){padding:10px 12px;background:var(--wash);border-radius:12px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main aria-labelledby="repairTitle">
+<div class="hero"><img src="./icon.svg" width="48" height="48" alt=""><span>nainom.</span></div>
+<h1 id="repairTitle">Repair Nainom</h1>
+<p>Refresh the offline app files without deleting saved records or preferences.</p>
+<p class="note">Connect to the internet and close other Nainom windows first. Repair removes only Nainom's cached app files; reopening requires a working connection.</p>
+<div class="actions"><button id="repair" type="button">Repair app files</button><a id="returnApp" href="./app">Return to Nainom</a></div>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+const button=document.getElementById('repair'),status=document.getElementById('status'),back=document.getElementById('returnApp');let busy=false;
+button.addEventListener('click',async()=>{
+ if(busy)return;
+ if(!navigator.onLine){status.textContent='You are offline. Existing cached app files are unchanged. Connect and try again.';return}
+ busy=true;button.disabled=true;button.setAttribute('aria-busy','true');status.textContent='Checking connection…';
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+ try{
+  // This page is not served by the app-shell cache. A fresh same-origin response
+  // is required before clearing the cached release.
+  const url=new URL('./recover.html',location.href);url.searchParams.set('repair-check',String(Date.now()));
+  const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+  if(!response.ok||new URL(response.url).origin!==location.origin||!(await response.text()).includes('id="repairTitle"'))throw Error('Connection not confirmed');
+  clearTimeout(timeout);status.textContent='Refreshing app files…';
+  if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.unregister()}
+  if('caches'in window)await Promise.all((await caches.keys()).filter(k=>k.startsWith('nainom-web-')).map(k=>caches.delete(k)));
+  status.textContent='Repair complete. Reopen Nainom while connected to download fresh app files. Your saved records were not deleted.';
+  button.hidden=true;back.textContent='Reopen Nainom';
+ }catch{status.textContent='Repair could not finish. Check your connection and try again. Saved records have not been deleted.'}
+ finally{clearTimeout(timeout);busy=false;button.disabled=false;button.removeAttribute('aria-busy')}
+});
+</script>
+</body>
+</html>

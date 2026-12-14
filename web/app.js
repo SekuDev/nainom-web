@@ -162,7 +162,7 @@ function setUpdatePhase(phase,step=0,message){
 }
 function presentUpdate(force=false){if(applying||(!waitingWorker&&!needsReload))return;showUpdate.hidden=false;updateText('A new update is ready to install.');if(!snoozed||force){snoozed=false;setUpdatePhase('ready');updateNotice.hidden=false}}
 function observeWaiting(worker){if(!worker)return;if(waitingWorker!==worker){waitingWorker=worker;snoozed=false}presentUpdate()}
-function canReload(){return !document.querySelector('dialog[open]')&&!backupBusy&&!vaultBusy&&!pendingWrites&&!storageUnsaved}
+function canReload(){return !document.querySelector('dialog[open]')&&!backupBusy&&!vaultBusy&&!clearBusy&&!storageRetryBusy&&!pendingWrites&&!storageUnsaved&&!storageIssue}
 function pendingWrite(){try{sessionStorage.setItem(UPDATE_PENDING,JSON.stringify({from:currentRelease,at:Date.now()}))}catch{}}
 function pendingClear(){try{sessionStorage.removeItem(UPDATE_PENDING)}catch{}}
 function failedUpdate(message){clearTimeout(applyTimeout);clearTimeout(reloadTimer);applying=false;setUpdatePhase('error',needsReload?2:1,message);updateText('Update not confirmed. Try again.');updateNotice.hidden=false;showUpdate.hidden=false}

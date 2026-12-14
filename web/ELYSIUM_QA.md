@@ -100,3 +100,6 @@ Builds 76 and 77 passed. Clear-records now stages deletion until persistence suc
 
 ## Navigation continuity and verified offline restore
 State audit run 5 passed 70/70 and security run 7 passed 18/18. Recorded 9 new matched checks (627/1000). Added a keyboard skip link, route heading focus when prior content disappears, polite route-only announcements, and improved dock focus visibility; tests exercise compact/large-text and offline route behavior. Retests pending. Agency approval reported by user; scope not inspected.
+
+## Recovery page connection guard
+Reworked standalone repair page with responsive light/dark surfaces, visible keyboard focus and explicit local-data limits. It refuses offline repair and requires a fresh same-origin recovery response before unregistering the worker or deleting Nainom caches; other cache names and local records are untouched. Update activation also refuses reload while deletion/retry or storage issues are active. Added targeted compact, contrast, reduced-motion, offline and repeated-request tests. CI pending.
