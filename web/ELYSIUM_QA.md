@@ -121,3 +121,6 @@ State audit run 8 passed 112/112; recorded 13 matched checks (669/1000). Securit
 
 ## UpdateCore verification
 Main build 83 passed with all 14 explicit update scenarios. Recorded 13 matching previously open checklist entries (682/1000). ID 819 remains open: its service-worker wording requirement needs more direct evidence than the update settings note. Live reduced-motion tests remain pending.
+
+## MotionCore milestone verification
+State audit run 9 passed 128/128. Recorded 18 additional precisely matched checks including contrast, dashboard and dialog regression coverage. Total 700/1000. The first-launch reduced-motion switch is verified but was not used to close startup rapid-interaction ID 607. Build 84 passed; builds 85–86 pending.

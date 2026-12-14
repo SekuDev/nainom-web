@@ -552,7 +552,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 537. contrast: Test rapid repeated interaction. (state audit run 1: high contrast checkbox remains reversible before applying)
 - [x] 538. contrast: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascContrast)
 - [ ] 539. contrast: Verify privacy and medical wording.
-- [ ] 540. contrast: Add or extend regression coverage.
+- [x] 540. contrast: Add or extend regression coverage. (state audits 8–9: high-contrast preview toggling and empty/populated persistence regression)
 - [ ] 541. reading size: Refine visual hierarchy and spacing.
 - [x] 542. reading size: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings button[data-reading=large])
 - [x] 543. reading size: Check 320px and large-text layout. (audit run 3: 320px normal and large text: #settings button[data-reading=large])
@@ -592,7 +592,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 577. dashboard layout: Test rapid repeated interaction. (state audit run 1: dashboard layout repeated changes update appearance preview)
 - [x] 578. dashboard layout: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascLayout)
 - [ ] 579. dashboard layout: Verify privacy and medical wording.
-- [ ] 580. dashboard layout: Add or extend regression coverage.
+- [x] 580. dashboard layout: Add or extend regression coverage. (state audits 8–9: detailed recap counts, saved layout initialization and reversible preview regression)
 - [x] 581. preview: Refine visual hierarchy and spacing. (appearance state audit run 8: appearance preview separates summary from decorative illustration)
 - [x] 582. preview: Verify accessible names and keyboard focus. (appearance state audit run 8: preview region has accessible name and receives keyboard focus)
 - [x] 583. preview: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #apexDesignPreview)
@@ -616,21 +616,21 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 
 ## Motion
 - [ ] 601. startup: Refine visual hierarchy and spacing.
-- [ ] 602. startup: Verify accessible names and keyboard focus.
+- [x] 602. startup: Verify accessible names and keyboard focus. (state audit run 9: first-launch welcome exposes named keyboard actions)
 - [ ] 603. startup: Check 320px and large-text layout.
 - [ ] 604. startup: Check dark theme contrast.
 - [x] 605. startup: Verify reduced-motion behavior. (audit run 2: startup bypasses animation under reduced motion)
 - [ ] 606. startup: Test empty and populated states.
 - [ ] 607. startup: Test rapid repeated interaction.
 - [ ] 608. startup: Check offline or unavailable-service behavior where applicable.
-- [ ] 609. startup: Verify privacy and medical wording.
+- [x] 609. startup: Verify privacy and medical wording. (state audit run 9: first-launch welcome preserves accurate medical and local encryption limits)
 - [x] 610. startup: Add or extend regression coverage. (verified CI 58)
 - [ ] 611. route entry: Refine visual hierarchy and spacing.
 - [x] 612. route entry: Verify accessible names and keyboard focus. (navigation state audit run 6: route entry moves focus from disappearing content to heading)
 - [ ] 613. route entry: Check 320px and large-text layout.
 - [ ] 614. route entry: Check dark theme contrast.
 - [x] 615. route entry: Verify reduced-motion behavior. (navigation state audit run 6: route entry is motion-free when reduced motion is requested)
-- [ ] 616. route entry: Test empty and populated states.
+- [x] 616. route entry: Test empty and populated states. (state audit run 9: motion-enabled route entry preserves empty and populated view states)
 - [x] 617. route entry: Test rapid repeated interaction. (navigation state audit run 6: repeated route entry keeps only the requested content visible)
 - [x] 618. route entry: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: cached offline route entry displays recorded local schedule)
 - [ ] 619. route entry: Verify privacy and medical wording.
@@ -640,7 +640,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 623. route exit: Check 320px and large-text layout.
 - [ ] 624. route exit: Check dark theme contrast.
 - [x] 625. route exit: Verify reduced-motion behavior. (navigation state audit run 6: route exit is immediate and leaves no outgoing animation in reduced motion)
-- [ ] 626. route exit: Test empty and populated states.
+- [x] 626. route exit: Test empty and populated states. (state audit run 9: motion-enabled departure hides old view without removing its stored schedule)
 - [x] 627. route exit: Test rapid repeated interaction. (navigation state audit run 6: rapid route exit never leaves a hidden view selected)
 - [x] 628. route exit: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: offline route exit preserves record history)
 - [ ] 629. route exit: Verify privacy and medical wording.
@@ -659,9 +659,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 642. surface wash: Verify accessible names and keyboard focus.
 - [ ] 643. surface wash: Check 320px and large-text layout.
 - [ ] 644. surface wash: Check dark theme contrast.
-- [ ] 645. surface wash: Verify reduced-motion behavior.
-- [ ] 646. surface wash: Test empty and populated states.
-- [ ] 647. surface wash: Test rapid repeated interaction.
+- [x] 645. surface wash: Verify reduced-motion behavior. (state audit run 9: switching to OS reduced motion cancels an active route animation and keeps requested route)
+- [x] 646. surface wash: Test empty and populated states. (state audit run 9: empty and populated route surfaces remain fully opaque during entry)
+- [x] 647. surface wash: Test rapid repeated interaction. (state audit run 9: rapid motion-enabled route switching never introduces a luminous overlay)
 - [ ] 648. surface wash: Check offline or unavailable-service behavior where applicable.
 - [ ] 649. surface wash: Verify privacy and medical wording.
 - [x] 650. surface wash: Add or extend regression coverage. (CI 59: browser: luminous overlay absent)
@@ -676,15 +676,15 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 659. dock lens: Verify privacy and medical wording.
 - [x] 660. dock lens: Add or extend regression coverage. (CI 59: browser: dock lens alignment)
 - [ ] 661. dialog entry: Refine visual hierarchy and spacing.
-- [ ] 662. dialog entry: Verify accessible names and keyboard focus.
-- [ ] 663. dialog entry: Check 320px and large-text layout.
+- [x] 662. dialog entry: Verify accessible names and keyboard focus. (state audit run 9: health dialog entry focuses a named control and close restores trigger focus)
+- [x] 663. dialog entry: Check 320px and large-text layout. (state audit run 9: health dialog entry is contained at 320px with large reading size)
 - [ ] 664. dialog entry: Check dark theme contrast.
-- [ ] 665. dialog entry: Verify reduced-motion behavior.
-- [ ] 666. dialog entry: Test empty and populated states.
-- [ ] 667. dialog entry: Test rapid repeated interaction.
-- [ ] 668. dialog entry: Check offline or unavailable-service behavior where applicable.
-- [ ] 669. dialog entry: Verify privacy and medical wording.
-- [ ] 670. dialog entry: Add or extend regression coverage.
+- [x] 665. dialog entry: Verify reduced-motion behavior. (state audit run 9: dialog entry does not animate under OS reduced-motion preference)
+- [x] 666. dialog entry: Test empty and populated states. (state audit run 9: dialog entry handles both empty and populated health journals)
+- [x] 667. dialog entry: Test rapid repeated interaction. (state audit run 9: rapid repeated dialog entry and closing leave exactly one active dialog)
+- [x] 668. dialog entry: Check offline or unavailable-service behavior where applicable. (state audit run 9: local health dialog opens and closes after cached offline restart)
+- [x] 669. dialog entry: Verify privacy and medical wording. (state audit run 9: entry into health dialog retains explicit measurement limitation)
+- [x] 670. dialog entry: Add or extend regression coverage. (state audit run 9: new dialog keyboard, compact layout, motion, repeated-open and offline regression tests)
 - [ ] 671. button feedback: Refine visual hierarchy and spacing.
 - [x] 672. button feedback: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #testSensory)
 - [x] 673. button feedback: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #testSensory)
@@ -700,7 +700,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 683. reduced motion: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-motion=off])
 - [x] 684. reduced motion: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-motion=off])
 - [x] 685. reduced motion: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-motion=off])
-- [ ] 686. reduced motion: Test empty and populated states.
+- [x] 686. reduced motion: Test empty and populated states. (state audit run 9: both empty and populated states support a live OS reduced-motion preference change)
 - [x] 687. reduced motion: Test rapid repeated interaction. (audit run 6: repeated motion switches leave no active route animations)
 - [x] 688. reduced motion: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-motion=off])
 - [ ] 689. reduced motion: Verify privacy and medical wording.
