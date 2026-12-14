@@ -839,25 +839,25 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 818. service worker: Check offline or unavailable-service behavior where applicable.
 - [ ] 819. service worker: Verify privacy and medical wording.
 - [x] 820. service worker: Add or extend regression coverage. (CI 59–61: browser: service worker controlled offline restart; update suite)
-- [ ] 821. update check: Refine visual hierarchy and spacing.
+- [x] 821. update check: Refine visual hierarchy and spacing. (build 83 update audit: update check has distinct padded setting row and 44px control)
 - [x] 822. update check: Verify accessible names and keyboard focus. (audit run 3: named and focusable update check with service worker enabled)
 - [x] 823. update check: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #checkUpdate)
 - [x] 824. update check: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #checkUpdate)
 - [x] 825. update check: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #checkUpdate)
-- [ ] 826. update check: Test empty and populated states.
-- [ ] 827. update check: Test rapid repeated interaction.
-- [ ] 828. update check: Check offline or unavailable-service behavior where applicable.
-- [ ] 829. update check: Verify privacy and medical wording.
+- [x] 826. update check: Test empty and populated states. (build 83 update audit: update checking works in empty workspace before any records are loaded)
+- [x] 827. update check: Test rapid repeated interaction. (build 83 update audit: repeated update check clicks start one registration update request)
+- [x] 828. update check: Check offline or unavailable-service behavior where applicable. (build 83 update audit: offline update check leaves local records and cached release available)
+- [x] 829. update check: Verify privacy and medical wording. (build 83 update audit: settings states software updates do not change prescribed instructions or records)
 - [x] 830. update check: Add or extend regression coverage. (CI 59: update: initial install and update detection)
-- [ ] 831. update activation: Refine visual hierarchy and spacing.
-- [ ] 832. update activation: Verify accessible names and keyboard focus.
-- [ ] 833. update activation: Check 320px and large-text layout.
-- [ ] 834. update activation: Check dark theme contrast.
-- [ ] 835. update activation: Verify reduced-motion behavior.
+- [x] 831. update activation: Refine visual hierarchy and spacing. (build 83 update audit: update surface separates title, artwork and full-height actions)
+- [x] 832. update activation: Verify accessible names and keyboard focus. (build 83 update audit: both update actions have names and accept keyboard focus)
+- [x] 833. update activation: Check 320px and large-text layout. (build 83 update audit: update notice fits 320px and large text)
+- [x] 834. update activation: Check dark theme contrast. (build 83 update audit: dark update message has readable contrast on its surface)
+- [x] 835. update activation: Verify reduced-motion behavior. (build 83 update audit: update notice respects reduced motion)
 - [ ] 836. update activation: Test empty and populated states.
-- [ ] 837. update activation: Test rapid repeated interaction.
-- [ ] 838. update activation: Check offline or unavailable-service behavior where applicable.
-- [ ] 839. update activation: Verify privacy and medical wording.
+- [x] 837. update activation: Test rapid repeated interaction. (build 83 update audit: rapid activation clicks trigger only one update request)
+- [x] 838. update activation: Check offline or unavailable-service behavior where applicable. (build 83 update audit: activated release reopens offline with saved records intact)
+- [x] 839. update activation: Verify privacy and medical wording. (build 83 update audit: update notice states local records remain on device)
 - [x] 840. update activation: Add or extend regression coverage. (CI 59: update: activation and saved data persistence)
 - [x] 841. recovery page: Refine visual hierarchy and spacing. (repair state audit run 7: repair page separates recovery guidance from the primary action)
 - [x] 842. recovery page: Verify accessible names and keyboard focus. (repair state audit run 7: repair and return actions have keyboard focus and visible names)

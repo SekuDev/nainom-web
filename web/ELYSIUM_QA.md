@@ -118,3 +118,6 @@ Added immediate contrast preview, accessible preview focus/status, compact short
 
 ## Appearance verification and live accessibility preferences
 State audit run 8 passed 112/112; recorded 13 matched checks (669/1000). Security and Lens retests passed. Added immediate cancellation of active motion when OS reduced motion changes, including startup, pending route intent and instrument spring. Added first-launch and real route/dialog interaction tests; CI pending.
+
+## UpdateCore verification
+Main build 83 passed with all 14 explicit update scenarios. Recorded 13 matching previously open checklist entries (682/1000). ID 819 remains open: its service-worker wording requirement needs more direct evidence than the update settings note. Live reduced-motion tests remain pending.
