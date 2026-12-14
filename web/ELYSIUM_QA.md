@@ -29,3 +29,6 @@ Added care-date category/date filters and counts, 1/3/7/14-day calendar export w
 
 ## Personal startup and verified tools
 Builds 53–55 passed. Replaced the numeric dedication with a local vector signature that writes the name in eight sequential pen strokes, holds, then fades before the six-second first-session intro exits. Reduced-motion and vault bypass remain. Added startup regression checks and a shorter-height layout. Latest CI and visual review pending.
+
+## Report privacy and discovery
+Reset optional report categories and history period on each open and close, clear the closed preview, and expose selected entry counts before printing. Added browser regression checks for reset and disabled empty reports. No actual patient data gate changes. CI pending.
