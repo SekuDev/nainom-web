@@ -4,7 +4,7 @@ export function animateSafe(el,frames,options){if(!el?.animate||!motionAllowed()
 const activeEffects=new WeakMap(),running=new Set();
 function play(el,frames,options){if(!el)return null;activeEffects.get(el)?.cancel();const result=animateSafe(el,frames,options);if(result){activeEffects.set(el,result);running.add(result);if(result.finished?.then)result.finished.then(()=>running.delete(result),()=>running.delete(result));}return result}
 export function cancelVisualMotion(){for(const a of running)a.cancel();running.clear()}
-export const FLOW_TIMING=Object.freeze({exit:165,surface:590,heading:420,light:650,dialog:410});
+export const FLOW_TIMING=Object.freeze({exit:165,surface:620,heading:420,light:650,dialog:410});
 export function routeMotion(target,heading,wash,direction=1){
  if(!target||!motionAllowed())return [];
  const ease='cubic-bezier(.16,.78,.22,1)',animations=[];const lightDevice=(globalThis.navigator?.deviceMemory||8)<=2||(globalThis.navigator?.hardwareConcurrency||8)<=2;
