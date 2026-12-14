@@ -762,9 +762,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 743. encrypted export: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #backupPass)
 - [x] 744. encrypted export: Check dark theme contrast. (composition audit run 7: sampled visible text contrast in dark theme: #backupPass)
 - [x] 745. encrypted export: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #backupPass)
-- [ ] 746. encrypted export: Test empty and populated states.
+- [x] 746. encrypted export: Test empty and populated states. (passing offline/deletion audit: encrypted export supports empty and populated workspace with explicit scopes)
 - [x] 747. encrypted export: Test rapid repeated interaction. (security audit run 1: repeated encrypted exports create distinct salts and IVs)
-- [ ] 748. encrypted export: Check offline or unavailable-service behavior where applicable.
+- [x] 748. encrypted export: Check offline or unavailable-service behavior where applicable. (passing offline/deletion audit: complete encrypted export works offline and decrypts to saved schedules)
 - [x] 749. encrypted export: Verify privacy and medical wording. (security audit run 1: encrypted export warns passphrase cannot be recovered)
 - [x] 750. encrypted export: Add or extend regression coverage. (CI 59: backup: encrypted round trip)
 - [x] 751. restore: Refine visual hierarchy and spacing. (composition audit run 7: restore action has a distinct full-height button)
@@ -772,12 +772,12 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 753. restore: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #backupRestore)
 - [x] 754. restore: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #backupRestore)
 - [x] 755. restore: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #backupRestore)
-- [ ] 756. restore: Test empty and populated states.
+- [x] 756. restore: Test empty and populated states. (passing offline/deletion audit: restore refuses populated workspace and accepts an empty encrypted workspace)
 - [ ] 757. restore: Test rapid repeated interaction.
-- [ ] 758. restore: Check offline or unavailable-service behavior where applicable.
+- [x] 758. restore: Check offline or unavailable-service behavior where applicable. (passing offline/deletion audit: offline restored records survive lock and unlock with existing vault passphrase)
 - [x] 759. restore: Verify privacy and medical wording. (security audit run 1: restore refuses to overwrite a populated encrypted workspace)
 - [x] 760. restore: Add or extend regression coverage. (CI 59: browser: backup restore and wrong password)
-- [ ] 761. local export: Refine visual hierarchy and spacing.
+- [x] 761. local export: Refine visual hierarchy and spacing. (passing offline/deletion audit: local export uses its own distinct full-height setting action)
 - [x] 762. local export: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #exportRecords)
 - [x] 763. local export: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #exportRecords)
 - [x] 764. local export: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #exportRecords)
@@ -787,15 +787,15 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 768. local export: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #exportRecords)
 - [x] 769. local export: Verify privacy and medical wording. (state audit run 4: unencrypted export visibly warns that the file is private)
 - [x] 770. local export: Add or extend regression coverage. (state audit run 4 passed newly added valid JSON export and repeated-action regression)
-- [ ] 771. clear records: Refine visual hierarchy and spacing.
+- [x] 771. clear records: Refine visual hierarchy and spacing. (passing offline/deletion audit: clear-records action has its own distinct warning surface)
 - [x] 772. clear records: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings [data-do=reset])
 - [x] 773. clear records: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings [data-do=reset])
 - [x] 774. clear records: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings [data-do=reset])
 - [x] 775. clear records: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings [data-do=reset])
-- [ ] 776. clear records: Test empty and populated states.
-- [ ] 777. clear records: Test rapid repeated interaction.
+- [x] 776. clear records: Test empty and populated states. (passing offline/deletion audit: clear-records handles populated and empty workspace and preserves appearance)
+- [x] 777. clear records: Test rapid repeated interaction. (passing offline/deletion audit: repeated empty deletion is a no-op and does not rewrite saved records)
 - [x] 778. clear records: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings [data-do=reset])
-- [ ] 779. clear records: Verify privacy and medical wording.
+- [x] 779. clear records: Verify privacy and medical wording. (passing offline/deletion audit: deletion disclosure covers irreversible local removal and independent copies)
 - [x] 780. clear records: Add or extend regression coverage. (CI 59: browser: clear records before restore)
 - [ ] 781. background concealment: Refine visual hierarchy and spacing.
 - [ ] 782. background concealment: Verify accessible names and keyboard focus.

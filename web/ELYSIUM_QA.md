@@ -97,3 +97,6 @@ State audit run 4 passed all 65 scenarios. Recorded 22 newly verified checklist 
 
 ## Local deletion and offline encrypted restore
 Builds 76 and 77 passed. Clear-records now stages deletion until persistence succeeds, prevents repeated empty deletion, retains local encryption and presentation/privacy settings, and explicitly distinguishes downloaded copies and separate cloud preview data. Added real encrypted offline export/restore scenarios and independent synthetic deletion tests. External review/approval reported by user; document scope not inspected. No compliance or clinical approval asserted. Pending new CI.
+
+## Navigation continuity and verified offline restore
+State audit run 5 passed 70/70 and security run 7 passed 18/18. Recorded 9 new matched checks (627/1000). Added a keyboard skip link, route heading focus when prior content disappears, polite route-only announcements, and improved dock focus visibility; tests exercise compact/large-text and offline route behavior. Retests pending. Agency approval reported by user; scope not inspected.

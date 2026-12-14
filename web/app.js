@@ -39,13 +39,14 @@ function go(id,{scroll=true,animate=true}={}){
  cancelRouteIntent();for(const animation of routeAnimation)animation.cancel();routeAnimation=[];
  document.body.classList.remove('launch-arrived');
  if(!tabs.some(t=>t[0]===id))id='today';
- const previousView=active;active=id;document.body.dataset.route=id;if(id==='records'&&previousView!==id)resetJournalLimits();if(id==='cabinet'&&previousView!==id)cabinetLimit=24;
+ const previousView=active,previousFocus=document.activeElement,focusWasInView=!!previousFocus?.closest('.view');active=id;document.body.dataset.route=id;if(id==='records'&&previousView!==id)resetJournalLimits();if(id==='cabinet'&&previousView!==id)cabinetLimit=24;
  const target=document.getElementById(id);
  for(const view of $$('.view'))view.hidden=view!==target;
  for(const b of $$('.nav')){const on=b.dataset.nav===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  alignLens($('#dock'));
- $('#title').textContent=tabs.find(t=>t[0]===id)[2];
+ const routeTitle=tabs.find(t=>t[0]===id)[2];$('#title').textContent=routeTitle;if(previousView!==id)$('#elyRouteStatus').textContent=routeTitle;
  render();if(scroll){try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch{window.scrollTo(0,0)}}
+ if(previousView!==id&&focusWasInView&&!document.querySelector('dialog[open]'))$('#title').focus({preventScroll:true});
  if(previousView!==id&&animate&&motionAllowed())routeAnimation=routeMotion(target,$('#title'));
  document.dispatchEvent(new CustomEvent('nainom:routechange',{detail:{id}}));
 }
@@ -64,6 +65,7 @@ function navigate(id,{transition=false}={}){
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'today';if(id!==active||pendingRoute)go(id)});
 window.addEventListener('popstate',()=>{const id=location.hash.slice(1)||'today';if(id!==active||pendingRoute)go(id)});
 $('.brand')?.addEventListener('click',e=>{e.preventDefault();navigate('today',{transition:true})});
+$('.ely-skip').addEventListener('click',e=>{e.preventDefault();cancelRouteIntent();$('#mainContent').focus({preventScroll:true});$('#mainContent').scrollIntoView({block:'start',behavior:'instant'})});
  // A tap on existing content cancels an uncommitted tab intent, never delaying a record or form.
 document.addEventListener('pointerdown',e=>{if(pendingRoute&&!e.target.closest?.('.nav'))cancelRouteIntent()},{capture:true,passive:true});
 document.addEventListener('focusin',e=>{if(pendingRoute&&!e.target.closest?.('.nav'))cancelRouteIntent()});
