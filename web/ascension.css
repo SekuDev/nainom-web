@@ -543,3 +543,47 @@ body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:
 .smart-profile-dialog .smart-combo-fields input{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--edge);border-radius:13px;padding:12px;background:var(--paper);color:var(--ink);font:inherit;min-height:44px}
 .smart-profile-dialog>button,.care-combo-launch{min-height:44px;margin-top:8px}
 #cabinetList .care-danger-action{border:1px solid var(--edge);color:var(--ink);min-height:44px;font-weight:650}
+
+/* Care experience: native-feeling sheets, meaningful hierarchy and local keyboard. */
+.smart-profile-dialog{max-height:min(92dvh,780px);overflow-y:auto;overscroll-behavior:contain;padding:18px 18px calc(18px + env(safe-area-inset-bottom));}
+.smart-profile-dialog .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;min-width:0}
+.smart-profile-dialog .sheet-head h2{flex:1;min-width:0;font-size:clamp(23px,6vw,32px);overflow-wrap:anywhere;line-height:1.15;margin:0}
+.smart-profile-dialog .sheet-head .smart-close{box-sizing:border-box;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border-radius:50%;font-size:28px;line-height:1;font-weight:500;color:var(--ink);background:var(--stage);border:1px solid var(--edge)}
+.smart-profile-content{display:grid;gap:9px;min-width:0}
+.smart-profile-content .smart-profile-name{font-size:19px}
+.smart-info-card{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--edge);border-radius:16px;background:var(--paper);min-width:0;overflow-wrap:anywhere}
+.smart-info-card h4{font-size:14px;margin:0;line-height:1.35;color:var(--ink)}
+.smart-info-card p{font-size:14px;line-height:1.55;color:var(--soft);margin:0}
+.smart-info-card.info-use{border-left:3px solid #696ac7}.smart-info-card.info-take{border-left:3px solid #33867b}.smart-info-card.info-caution{border-left:3px solid #b17a35}.smart-info-card.info-alert{border-left:3px solid #ae5557}
+.smart-practical{display:grid;gap:8px}
+.smart-info-card summary{cursor:pointer;font-weight:650;min-height:32px;line-height:1.5}
+.smart-info-card[open]>:not(summary){margin-top:8px}
+.smart-offline-label{justify-self:start;padding:5px 10px;border:1px solid var(--edge);border-radius:999px;background:var(--stage);color:var(--soft);font-size:11px}
+.smart-profile-add{min-height:48px;width:100%;margin-top:6px}
+.smart-combo-fields{margin:14px 0;gap:10px}
+.smart-combo-fields label{font-weight:650;font-size:14px}
+.smart-combo-fields input{font-weight:400}
+.smart-combo-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.smart-combo-actions button{min-height:48px;white-space:normal;line-height:1.35;font-size:13px;padding:9px}
+.smart-combo-result:not(:empty){margin-top:14px;padding:13px;border:1px solid var(--edge);border-radius:16px;background:var(--stage)}
+#today .care-combo-launch{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;width:100%;padding:12px;border:1px solid var(--edge);border-radius:18px;background:var(--paper);margin:12px 0}
+.care-combo-launch strong,.care-combo-launch small{display:block;line-height:1.35}.care-combo-launch small{font-size:12px;color:var(--soft);margin-top:3px}.care-combo-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--stage);color:var(--accent);font-size:24px}
+#today #nextDose{margin-bottom:10px}
+#today #timeline:empty{display:none}
+.care-keyboard-toggle{justify-self:start;display:inline-flex;align-items:center;min-height:36px;font-size:12px!important;padding:6px 10px;margin:4px 0;color:var(--ink);border-radius:10px;border:1px solid var(--edge);background:var(--stage)}
+.care-keyboard{box-sizing:border-box;display:grid;gap:7px;min-width:0;width:100%;padding:10px 7px;background:linear-gradient(145deg,var(--stage),var(--paper));border:1px solid var(--edge);border-radius:18px;box-shadow:0 7px 18px #111a3314;touch-action:manipulation}
+.care-keyboard-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px}
+.care-keyboard-bar strong{font-size:12px;color:var(--soft)}
+.care-keyboard-bar button{font-size:11px;min-height:32px;padding:4px 8px}
+.care-keyboard-hints{display:flex;gap:4px;min-width:0;overflow:auto}
+.care-keyboard-hints:empty{display:none}
+.care-keyboard-hints button{flex:0 0 auto;font-size:11px!important;max-width:100%;padding:6px 8px}
+.care-keyboard-keys{display:grid;gap:5px;min-width:0}
+.care-key-row{display:flex;justify-content:center;gap:3px;min-width:0}
+.care-key-row .care-key{box-sizing:border-box;flex:1 1 0;min-width:0;max-width:100%;min-height:43px;padding:0 1px;font:600 15px/1 system-ui,sans-serif;border:1px solid var(--edge);border-radius:9px;background:var(--paper);color:var(--ink);box-shadow:0 2px 0 color-mix(in srgb,var(--edge) 65%,transparent);touch-action:manipulation;user-select:none}
+.care-key-row:last-child .care-key:nth-child(3){flex:4}
+.care-key-row:last-child .care-key:last-child{flex:2;background:var(--accent);color:white}
+.care-key:active{transform:translateY(1px);background:var(--stage);box-shadow:none}
+@media(prefers-reduced-motion:reduce){.care-key{transition:none;transform:none!important}}
+
+.care-key-row .care-key:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.smart-combo-fields>.care-keyboard-toggle{margin-top:-4px}.smart-profile-dialog .smart-info-card a{font-size:13px;color:var(--accent);min-height:32px;display:inline-flex;align-items:center}
