@@ -79,3 +79,6 @@ Security audit run 1 passed all 14 scenarios; 10 scoped entries recorded, total 
 
 ## Visual composition and readable controls
 Builds 70 and 71 passed; lens/network audit passed 19/19, 17 new matching entries recorded (total 551/1000). Refined spacing, label grouping, touch controls, list rhythm, consent surfaces, date/time pickers, care report and Lens reading areas. Kept the blurred CY intro unchanged. Added targeted per-surface geometry assertions and corrected dark sampling of controls with no visible inner text. Measurement reset now restores native defaults and dependent units. CI and actual device visual review pending.
+
+## Notification request lifecycle
+Added single-flight notification permission handling, a disabled/busy state, cancellation guards when the reminder dialog closes, and explicit download-request wording. State tests simulate the notification API (not physical-device delivery) and inspect the generic exported calendar file for absence of medicine names and automatic alarms. New CI pending; no added verified checks recorded yet.
