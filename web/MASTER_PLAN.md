@@ -105,3 +105,6 @@ Foundation follow-up: ended schedule consistency, local optional barcode reading
 
 ## Foundation QA
 See QA_REVIEW.md. Local storage conflict handling is best effort, not a transactional database. Existing personal-data limits unchanged.
+
+## Foundation optimization
+See PERFORMANCE_REVIEW.md. Prioritize bounded DOM work, single-pass schedule calculations, cancellation of obsolete requests, and mobile-friendly rendering. No changes to medical recommendations or data format.
