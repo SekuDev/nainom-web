@@ -691,3 +691,18 @@ body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:
 #smartComboDialog .smart-combo-actions button{min-height:48px}
 #smartComboDialog :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:350px){#smartComboDialog .smart-combo-actions{grid-template-columns:1fr}}
+
+/* Optional personal safety context and actual-intake recording. */
+.safety-profile-form{display:block;border:1px solid var(--edge);background:var(--paper);border-radius:14px;padding:10px 12px;margin:12px 0;color:var(--ink);min-width:0}
+.safety-profile-form summary,.history-intake summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;font-weight:650;line-height:1.45}
+.safety-profile-form p,.history-intake small{font-size:13px;line-height:1.55;color:var(--soft)}
+.safety-profile-form>label,.history-intake label{display:grid;gap:5px;margin:12px 0;font-size:14px;font-weight:650}
+.safety-profile-form input:not([type=checkbox]),.safety-profile-form select,.history-intake input{width:100%;box-sizing:border-box;min-width:0;min-height:44px;border:1px solid var(--edge);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;padding:10px}
+.safety-profile-flags{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:4px 12px;margin:8px 0}
+.safety-profile-flags label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;line-height:1.4}
+.safety-profile-flags input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.safety-profile-form button,.history-intake button{min-height:44px;margin:4px 4px 4px 0;white-space:normal}
+.history-intake{margin-top:8px;min-width:0;max-width:100%}
+.history-intake small{display:block;white-space:normal}
+.history-intake label{max-width:100%}
+#smartSafetyReview .combo-dose-results{margin:12px 0}
