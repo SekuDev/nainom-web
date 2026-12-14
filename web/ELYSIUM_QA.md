@@ -32,3 +32,6 @@ Builds 53–55 passed. Replaced the numeric dedication with a local vector signa
 
 ## Report privacy and discovery
 Reset optional report categories and history period on each open and close, clear the closed preview, and expose selected entry counts before printing. Added browser regression checks for reset and disabled empty reports. No actual patient data gate changes. CI pending.
+
+## Celestial startup and report regression correction
+Build 56 passed. Build 57 failed opening the care summary because its reset iterated a single DOM element rather than a collection. Corrected the selector and guarded delayed close cleanup on reopening. Replaced the signature with faint angular star connections, unrelated field stars and orbital arcs; connections dissolve before the six-second intro ends. Decorative SVG contains no name text or accessible name. User visual review and new CI pending.
