@@ -148,3 +148,6 @@ Security audit run 11 passed all 45 scenarios. Recorded 29 precisely matched ent
 
 ## Daily records verification
 State audit run 10 passed 158/158. Recorded 32 new scoped checks (843/1000) including greeting/stock regression, accessible summaries, offline empty state and duplicate stock submission prevention.
+
+## Care tool interaction safety
+Added synchronous duplicate-submit guards, dialog-open checks, one-shot picker application, single active print summary with close/pagehide cleanup, and explicit local record scope for appointment, expense and date/time controls. Extended browser audit with repeated submits, real stored records, picker events, synthetic print lifecycle and offline notification fallback. Pending CI.

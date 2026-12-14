@@ -429,3 +429,9 @@ body.asc-privacy #ascPrivacyCurtain small{color:#d7e3f5;max-width:280px;line-hei
 .journal-controls{padding:12px;border:1px solid var(--edge);border-radius:15px;background:var(--paper)}
 #heat button{min-height:32px}
 @media(max-width:360px){#stockForm .formrow{grid-template-columns:1fr}}
+
+/* Care forms keep context and actions in separate reading surfaces. */
+.ely-form-note{color:var(--soft);font-size:12px;line-height:1.5;margin:0 0 8px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--apex-surface)}
+#ascTestNotification{min-height:44px;margin:8px 0 14px;padding:10px 14px}
+#ascDiagnosticList .asc-row{padding:13px;border-left:3px solid var(--edge)}
+#ascPicker .ely-form-note{margin-top:12px}
