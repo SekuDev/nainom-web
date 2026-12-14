@@ -46,3 +46,6 @@ export function filterCareAgenda(items,today,kind='all',when='all'){return items
 
 // Picker validation shares native input limits and never changes the field until Apply.
 export function pickerValueAllowed(type,value,min='',max=''){if(type==='date'?!date(value):type==='time'?!time(value):true)return false;return (!min||value>=min)&&(!max||value<=max)}
+
+// A read-only chain of saved versions, bounded and resilient to missing or cyclic links.
+export function scheduleVersionChain(meds,id){const byId=new Map(meds.map(m=>[m.id,m])),seen=new Set(),versions=[];let next=id,reason='';while(next){if(seen.has(next)){reason='cycle';break}if(versions.length>=100){reason='limit';break}const m=byId.get(next);if(!m){reason='missing';break}seen.add(next);versions.push(m);next=m.previousId}return {versions,reason}}

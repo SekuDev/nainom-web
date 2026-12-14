@@ -329,3 +329,14 @@ body[data-theme=night] .home-summary .statline>div{background:#142238d9;border-r
 #guideList{display:grid;gap:6px;border:0;padding:0;background:transparent}
 #guideList .medicine-row{border:1px solid var(--edge);border-radius:14px}
 #guideList .medicine-row:focus-visible{outline-offset:2px}
+
+/* Recovery and linked history: clear priorities without relying on color alone. */
+#storageNotice{padding:15px;border-radius:18px;border:1px solid var(--edge);border-left:4px solid var(--accent);margin:12px 0;overflow-wrap:anywhere}
+#storageNotice h2{font-size:18px;line-height:1.3;margin:0 0 6px}
+#storageNotice p{line-height:1.5;margin:0 0 12px}
+#storageNotice .actions{display:flex;flex-wrap:wrap;gap:8px}
+#storageNotice .actions button{flex:1 1 120px;min-height:44px;white-space:normal}
+#storageNotice .actions button[hidden]{display:none}
+.ely-version-list .asc-row{position:relative;border-left:3px solid var(--edge);padding:14px;min-width:0}
+.ely-version-list .asc-row[data-version=selected]{border-left-color:var(--accent);background:var(--apex-surface)}
+#elyVersionNotice{line-height:1.5}

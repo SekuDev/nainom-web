@@ -309,7 +309,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 300. print report: Add or extend regression coverage.
 
 ## Explore
-- [ ] 301. medicine directory: Refine visual hierarchy and spacing.
+- [x] 301. medicine directory: Refine visual hierarchy and spacing. (passing audit: medicine browse rows have a consistent reading rhythm)
 - [x] 302. medicine directory: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #guideList)
 - [x] 303. medicine directory: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #guideList)
 - [x] 304. medicine directory: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #guideList)
@@ -414,7 +414,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 401. photo chooser: Refine visual hierarchy and spacing. (composition audit run 7: photo chooser has a full-height touch surface)
 - [ ] 402. photo chooser: Verify accessible names and keyboard focus.
 - [x] 403. photo chooser: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #lensFile)
-- [ ] 404. photo chooser: Check dark theme contrast.
+- [x] 404. photo chooser: Check dark theme contrast. (passing audit: sampled visible text contrast in dark theme: .lens-file-button)
 - [x] 405. photo chooser: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #lensFile)
 - [x] 406. photo chooser: Test empty and populated states. (audit run 6: photo chooser accepts a valid image and rejects unsupported media)
 - [ ] 407. photo chooser: Test rapid repeated interaction.
@@ -1007,7 +1007,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 984. notification test: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascTestNotification)
 - [x] 985. notification test: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascTestNotification)
 - [x] 986. notification test: Test empty and populated states. (CI 59–61: calendar unit tests: generic populated export and no eligible events)
-- [ ] 987. notification test: Test rapid repeated interaction.
+- [x] 987. notification test: Test rapid repeated interaction. (passing audit: rapid notification taps produce a single permission request and closing cancels stale delivery)
 - [ ] 988. notification test: Check offline or unavailable-service behavior where applicable.
 - [x] 989. notification test: Verify privacy and medical wording. (audit run 2: #ascReminder explicitly states Scheduled background push is not available)
 - [ ] 990. notification test: Add or extend regression coverage.

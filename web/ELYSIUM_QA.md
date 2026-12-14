@@ -85,3 +85,6 @@ Added single-flight notification permission handling, a disabled/busy state, can
 
 ## Composition results and retest fixes
 Audit run 7 passed 427/429; 42 new matching checklist entries recorded (593/1000). Corrected medicine browse row spacing and transparent file input contrast sampling without excluding visible text. Security audit run 3 failed only on capitalization of the retained best-effort warning; added a case-insensitive assertion plus explicit device-preview limitation. Notification lifecycle batch and these corrections need CI verification. No open checks closed without matching passing evidence.
+
+## Recovery, export and schedule versions
+Builds 73/74 passed, quality audit 429/429, state audit 43/43 and security retest passed. Recorded 3 matched entries (total 596/1000). Added single-flight retry, explicit recovery headings, guarded stale local and encrypted exports, rapid-export throttling, and bounded version chain with recurrence and link-limit disclosure. Added unit and browser checks; no new checks counted without CI.
