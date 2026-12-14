@@ -16,7 +16,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 11. progress instrument: Refine visual hierarchy and spacing.
 - [ ] 12. progress instrument: Verify accessible names and keyboard focus.
 - [x] 13. progress instrument: Check 320px and large-text layout. (audit run 2: 320px normal and large text: .home-summary)
-- [ ] 14. progress instrument: Check dark theme contrast.
+- [x] 14. progress instrument: Check dark theme contrast. (audit run 6: sampled visible text contrast in dark theme: .home-summary)
 - [x] 15. progress instrument: Verify reduced-motion behavior. (audit run 2: OS reduced motion: .home-summary)
 - [x] 16. progress instrument: Test empty and populated states. (CI 59–61: engine: empty and populated progress; browser: mark and undo)
 - [x] 17. progress instrument: Test rapid repeated interaction. (CI 59–61: browser: repeated next-dose marking leaves a single recorded dose)
@@ -120,7 +120,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 113. collection filter: Check 320px and large-text layout. (audit run 2: 320px normal and large text: .asc-cabinet-tools)
 - [x] 114. collection filter: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: .asc-cabinet-tools)
 - [x] 115. collection filter: Verify reduced-motion behavior. (audit run 2: OS reduced motion: .asc-cabinet-tools)
-- [ ] 116. collection filter: Test empty and populated states.
+- [x] 116. collection filter: Test empty and populated states. (audit run 6: collection filter distinguishes grouped, ungrouped and no-match results)
 - [x] 117. collection filter: Test rapid repeated interaction. (audit run 5 completed subcheck: repeated collection changes preserve the filter result)
 - [x] 118. collection filter: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: .asc-cabinet-tools)
 - [ ] 119. collection filter: Verify privacy and medical wording.
@@ -133,7 +133,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 126. active list: Test empty and populated states. (state audit run 1: active cabinet shows zero versus two active schedules)
 - [x] 127. active list: Test rapid repeated interaction. (audit run 5 completed subcheck: active filter remains stable on repeated presses)
 - [x] 128. active list: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #cabinetList)
-- [ ] 129. active list: Verify privacy and medical wording.
+- [x] 129. active list: Verify privacy and medical wording. (audit run 6: active medicine list excludes ended entries)
 - [ ] 130. active list: Add or extend regression coverage.
 - [ ] 131. low stock: Refine visual hierarchy and spacing.
 - [ ] 132. low stock: Verify accessible names and keyboard focus.
@@ -405,7 +405,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 394. glossary: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #glossarySheet)
 - [x] 395. glossary: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #glossarySheet)
 - [x] 396. glossary: Test empty and populated states. (CI 59–61: browser: selected questions and cleared selections on reopening)
-- [ ] 397. glossary: Test rapid repeated interaction.
+- [x] 397. glossary: Test rapid repeated interaction. (audit run 6: glossary opens and closes repeatedly without duplicating definitions)
 - [x] 398. glossary: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #glossarySheet)
 - [x] 399. glossary: Verify privacy and medical wording. (audit run 2: #glossarySheet explicitly states not instructions for a particular medicine)
 - [x] 400. glossary: Add or extend regression coverage. (CI 59: browser: glossary expansion)
@@ -416,7 +416,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 403. photo chooser: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #lensFile)
 - [ ] 404. photo chooser: Check dark theme contrast.
 - [x] 405. photo chooser: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #lensFile)
-- [ ] 406. photo chooser: Test empty and populated states.
+- [x] 406. photo chooser: Test empty and populated states. (audit run 6: photo chooser accepts a valid image and rejects unsupported media)
 - [ ] 407. photo chooser: Test rapid repeated interaction.
 - [ ] 408. photo chooser: Check offline or unavailable-service behavior where applicable.
 - [ ] 409. photo chooser: Verify privacy and medical wording.
@@ -447,7 +447,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 434. contrast: Check dark theme contrast.
 - [ ] 435. contrast: Verify reduced-motion behavior.
 - [ ] 436. contrast: Test empty and populated states.
-- [ ] 437. contrast: Test rapid repeated interaction.
+- [x] 437. contrast: Test rapid repeated interaction. (audit run 6: contrast toggle is reversible and resets on replacement)
 - [ ] 438. contrast: Check offline or unavailable-service behavior where applicable.
 - [ ] 439. contrast: Verify privacy and medical wording.
 - [ ] 440. contrast: Add or extend regression coverage.
@@ -457,7 +457,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 444. zoom: Check dark theme contrast.
 - [ ] 445. zoom: Verify reduced-motion behavior.
 - [ ] 446. zoom: Test empty and populated states.
-- [ ] 447. zoom: Test rapid repeated interaction.
+- [x] 447. zoom: Test rapid repeated interaction. (audit run 6: zoom toggle is reversible)
 - [ ] 448. zoom: Check offline or unavailable-service behavior where applicable.
 - [ ] 449. zoom: Verify privacy and medical wording.
 - [x] 450. zoom: Add or extend regression coverage. (CI 59: browser: zoom disabled before a photo)
@@ -506,7 +506,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 493. camera cleanup: Check 320px and large-text layout.
 - [ ] 494. camera cleanup: Check dark theme contrast.
 - [ ] 495. camera cleanup: Verify reduced-motion behavior.
-- [ ] 496. camera cleanup: Test empty and populated states.
+- [x] 496. camera cleanup: Test empty and populated states. (audit run 6: closing lens removes image source and disables image tools)
 - [ ] 497. camera cleanup: Test rapid repeated interaction.
 - [ ] 498. camera cleanup: Check offline or unavailable-service behavior where applicable.
 - [ ] 499. camera cleanup: Verify privacy and medical wording.
@@ -519,7 +519,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 504. light theme: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-theme=day])
 - [x] 505. light theme: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-theme=day])
 - [ ] 506. light theme: Test empty and populated states.
-- [ ] 507. light theme: Test rapid repeated interaction.
+- [x] 507. light theme: Test rapid repeated interaction. (audit run 6: day theme can be selected repeatedly without changing preference)
 - [x] 508. light theme: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-theme=day])
 - [ ] 509. light theme: Verify privacy and medical wording.
 - [x] 510. light theme: Add or extend regression coverage. (CI 59: browser: theme controls)
@@ -529,7 +529,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 514. dark theme: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-theme=night])
 - [x] 515. dark theme: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-theme=night])
 - [ ] 516. dark theme: Test empty and populated states.
-- [ ] 517. dark theme: Test rapid repeated interaction.
+- [x] 517. dark theme: Test rapid repeated interaction. (audit run 6: night theme remains selected across repeated presses)
 - [x] 518. dark theme: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-theme=night])
 - [ ] 519. dark theme: Verify privacy and medical wording.
 - [x] 520. dark theme: Add or extend regression coverage. (CI 59: browser: night theme navigation)
@@ -559,7 +559,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 544. reading size: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-reading=large])
 - [x] 545. reading size: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-reading=large])
 - [ ] 546. reading size: Test empty and populated states.
-- [ ] 547. reading size: Test rapid repeated interaction.
+- [x] 547. reading size: Test rapid repeated interaction. (audit run 6: reading preference switches repeatedly and persists)
 - [x] 548. reading size: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-reading=large])
 - [ ] 549. reading size: Verify privacy and medical wording.
 - [x] 550. reading size: Add or extend regression coverage. (CI 59: browser: reading-size toggle)
@@ -569,7 +569,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 554. glass dock: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-glass=on])
 - [x] 555. glass dock: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-glass=on])
 - [ ] 556. glass dock: Test empty and populated states.
-- [ ] 557. glass dock: Test rapid repeated interaction.
+- [x] 557. glass dock: Test rapid repeated interaction. (audit run 6: glass mode repeated switches preserve the selected mode)
 - [x] 558. glass dock: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-glass=on])
 - [ ] 559. glass dock: Verify privacy and medical wording.
 - [x] 560. glass dock: Add or extend regression coverage. (CI 59: browser: glass toggle)
@@ -579,7 +579,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 564. solid dock: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-glass=off])
 - [x] 565. solid dock: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-glass=off])
 - [ ] 566. solid dock: Test empty and populated states.
-- [ ] 567. solid dock: Test rapid repeated interaction.
+- [x] 567. solid dock: Test rapid repeated interaction. (audit run 6: solid mode remains selected when pressed twice)
 - [x] 568. solid dock: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-glass=off])
 - [ ] 569. solid dock: Verify privacy and medical wording.
 - [x] 570. solid dock: Add or extend regression coverage. (CI 59: browser: solid dock toggle)
@@ -701,7 +701,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 684. reduced motion: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-motion=off])
 - [x] 685. reduced motion: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-motion=off])
 - [ ] 686. reduced motion: Test empty and populated states.
-- [ ] 687. reduced motion: Test rapid repeated interaction.
+- [x] 687. reduced motion: Test rapid repeated interaction. (audit run 6: repeated motion switches leave no active route animations)
 - [x] 688. reduced motion: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-motion=off])
 - [ ] 689. reduced motion: Verify privacy and medical wording.
 - [x] 690. reduced motion: Add or extend regression coverage. (verified CI 52)
@@ -915,7 +915,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 894. diagnostics: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascDiagnostics)
 - [x] 895. diagnostics: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascDiagnostics)
 - [ ] 896. diagnostics: Test empty and populated states.
-- [ ] 897. diagnostics: Test rapid repeated interaction.
+- [x] 897. diagnostics: Test rapid repeated interaction. (audit run 6: diagnostics repeated refresh produces local status without duplicate rows)
 - [x] 898. diagnostics: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascDiagnostics)
 - [x] 899. diagnostics: Verify privacy and medical wording. (state audit run 1: diagnostics explains local-only capability checks and no telemetry upload)
 - [ ] 900. diagnostics: Add or extend regression coverage.

@@ -70,3 +70,6 @@ Added a separate state audit using two independently validated browser fixtures,
 
 ## 50% quality milestone
 Recorded 47 individually completed, scoped checks from audit run 5 and 37 new passes from state audit run 1 (40/40). Excluded IDs 89,116,126,267 from run 5 because their checks were insufficiently aligned; counted 126 only from independent empty/populated fixture evidence. Total 509/1000. Run 5 did not pass overall: a glossary assertion left its dialog open, preventing remaining tests. Added reliable native toggle waits and finally cleanup, corrected several check mappings, and further refined dark progress readability. Full latest CI pending. No release or clinical-readiness claim.
+
+## Security workflow hardening
+Recorded 15 new scoped passes from audit run 6. Added duplicate verification suppression, stale verification cancellation, clear invalid-file feedback, refusal to reuse current passphrase, and vault close/reopen guards. Added separate security browser audit. User reports tested version works. No new security checks counted before passing results.
