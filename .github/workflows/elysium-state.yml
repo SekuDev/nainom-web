@@ -1,0 +1,27 @@
+name: Elysium state audit
+on:
+  push:
+    branches: [main]
+    paths: ['web/elysium-state.test.mjs', '.github/workflows/elysium-state.yml']
+  workflow_dispatch:
+jobs:
+  states:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node web/build.mjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium
+      - run: |
+          python web/pages-test-server.py > /tmp/nainom-state-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/app > /dev/null && break; sleep 1; done
+          node web/elysium-state.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: elysium-state-evidence
+          path: artifacts/elysium-state.json
+          if-no-files-found: ignore

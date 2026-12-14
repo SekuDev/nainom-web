@@ -64,3 +64,6 @@ The audit now samples actual screenshot backgrounds beneath visible text against
 
 ## Dark and offline audit run 4
 103 additional scoped passes recorded, for 425/1000. Twenty-seven contrast/sampling findings remain open. Improved dark reading surfaces, muted gradients, placeholders and contrast of local control text. Strengthened screenshot text suppression, modal close cleanup and stale OCR results. Added real interaction tests for filters, forms, reports, lens and settings. New checks require passing CI before recording.
+
+## Empty/populated state and durable offline checks
+Added a separate state audit using two independently validated browser fixtures, including empty and populated care screens, repeated interactions, transparent source/privacy wording, and actual offline creation and reload of local entries. Explicit dialog initialization prevents a late close event leaving stale edit state. No additional checks recorded before results.
