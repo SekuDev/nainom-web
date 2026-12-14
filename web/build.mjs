@@ -8,7 +8,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 const source=dirname(fileURLToPath(import.meta.url)),out=resolve(process.argv[2]||'web-dist');
-const names=['index.html','app.html','recover.html','entry.js','landing.js','landing.css','landing-atelier.css','cinema.css','cinema.js','cinema-type.css','cinema-world.css','cinema-app.css','styles.css','glass.css','atelier.css','release.css','feedback.mjs','motion.mjs','app.js','engine.mjs','backup.mjs','vault.mjs','cloud.mjs','online.mjs','guide.mjs','icon.svg','manifest.webmanifest','sw.js'];
+const names=['index.html','app.html','recover.html','entry.js','landing.js','landing.css','landing-atelier.css','cinema.css','cinema.js','cinema-type.css','cinema-world.css','cinema-app.css','styles.css','glass.css','atelier.css','release.css','feedback.mjs','motion.mjs','app.js','engine.mjs','backup.mjs','vault.mjs','ascension-data.mjs','ascension.mjs','ascension.css','cloud.mjs','online.mjs','guide.mjs','icon.svg','manifest.webmanifest','sw.js'];
 const assets=await Promise.all(names.map(async name=>[name,await readFile(resolve(source,name))]));
 assets.push(['icon-192.png',png(192)],['icon-512.png',png(512)]);
 const hash=createHash('sha256');

@@ -111,3 +111,6 @@ See PERFORMANCE_REVIEW.md. Prioritize bounded DOM work, single-pass schedule cal
 
 ## CareVault milestone 1
 See CAREVAULT.md. Local experimental encryption; no clinical approval or cloud expansion claimed.
+
+## Ascension integrated release
+Five-phase local-first implementation; see ASCENSION.md for exact scope and gates.
