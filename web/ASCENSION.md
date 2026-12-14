@@ -5,3 +5,5 @@ Integrated local-first release. Phase 1: dashboard, shortcuts, layout, search, m
 Follow-up: correct full expiry candidates, custom calendar and clock alongside native fallback, camera lifecycle safety, and skip weekly calculations on focused Home. Regression tests for date parsing and custom date selection.
 
 Added categorized example care notes, linked schedule version view, selective encrypted exports, saved-label metadata comparison, backup and passphrase activity, and lightweight device-adaptive light sweep. See ASCENSION_100.md for exact feature statuses.
+
+Final experience refinement: explicit custom day intervals (1–90 days), origin-linked medicine dialog transitions, accent-aware glass material, original illustrated English/Filipino tutorials, Kap local feature search and measured synchronous-render diagnostics. Existing native controls, accessible motion options and core safeguards retained. New recurrence and care-note browser tests added.

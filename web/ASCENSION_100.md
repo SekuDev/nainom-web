@@ -21,7 +21,7 @@ Statuses: I = implemented in source in Ascension; E = existing foundation; P = p
 14. Protected photo library — G
 15. Schedule version history — P
 16. Schedule duplication — I
-17. Custom recurrence builder — P
+17. Custom recurrence builder — I
 18. Stock adjustment history — I
 19. Refill planner — I
 20. Expense tracker — I
@@ -100,11 +100,11 @@ Statuses: I = implemented in source in Ascension; E = existing foundation; P = p
 
 ## Design
 81. MotionCore 3 refinement — P
-82. Shared-element transitions — G
+82. Shared-element transitions — P
 83. GlassCore 2 refinement — P
 84. CinemaCore 2 introductions — P
 85. Custom date/time pickers — I
-86. Visual tutorials — P
+86. Visual tutorials — I
 87. Signature icon system — P
 88. Dynamic accents — I
 89. Senior-friendly mode — P
@@ -115,7 +115,7 @@ Statuses: I = implemented in source in Ascension; E = existing foundation; P = p
 92. Natural-language navigation — P
 93. Interactive Kap animations — E
 94. Adaptive motion — I
-95. Performance diagnostics — P
+95. Performance diagnostics — I
 96. Lazy advanced tool loading — G
 97. OfflineCore 2 — P
 98. UpdateCore 2 diagnostics — P

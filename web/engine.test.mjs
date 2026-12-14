@@ -30,3 +30,5 @@ test('invalid and extreme dates do not throw or return malformed strings',()=>{a
 
 import {progressForSlots,recordedDays} from './engine.mjs';
 test('single schedule pass produces identical progress and indexed recorded days',()=>{const meds=[{...m,interval:1,extraTimes:['13:00','20:00']}],logs={[logKey(m.start,'sample')]:{},[logKey(m.start,'sample@20:00')]:{},[logKey(shift(m.start,1),'sample')]:{}};assert.deepEqual(progressForSlots(schedule(meds,m.start),logs,m.start),progress(meds,logs,m.start));assert.deepEqual([...recordedDays(logs)],[m.start,shift(m.start,1)]);assert.equal(progressForSlots(schedule(meds,m.start),logs,m.start).taken,2)});
+
+test('custom day intervals are bounded and remain anchored to the entered start',()=>{const custom={...m,interval:90};assert.equal(validate(custom),true);assert.equal(validate({...custom,interval:91}),false);assert.equal(validate({...custom,interval:1.5}),false);assert.deepEqual(upcomingDates(custom,custom.start),[custom.start,shift(custom.start,90),shift(custom.start,180)]);assert.equal(scheduled(custom,shift(custom.start,89)),false);assert.equal(scheduled(custom,shift(custom.start,90)),true)});
