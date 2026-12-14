@@ -130,3 +130,6 @@ Added explicit clear-photo/text control, single-flight camera/OCR operations, st
 
 ## Official medicine guide reliability
 Added explicit cancellation, accessible pending state, direct official registry fallback, focused section navigation, stale source URL/text cleanup and guarded clipboard status. Dedicated browser audit uses synthetic label fixtures only; it does not verify real product label completeness or clinical suitability. New CI pending.
+
+## Lens verification
+Lens audit run 6 passed all 60 scenarios. Recorded 46 matching checks (746/1000), including direct regression coverage for camera, capture, OCR, barcode and cleanup. Recognition tests use browser simulation. Main and dedicated guide audit pending.

@@ -412,7 +412,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 
 ## Medicine Lens
 - [x] 401. photo chooser: Refine visual hierarchy and spacing. (composition audit run 7: photo chooser has a full-height touch surface)
-- [ ] 402. photo chooser: Verify accessible names and keyboard focus.
+- [x] 402. photo chooser: Verify accessible names and keyboard focus. (Lens audit run 6: photo chooser has an explicit accessible name and keyboard focus)
 - [x] 403. photo chooser: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #lensFile)
 - [x] 404. photo chooser: Check dark theme contrast. (passing audit: sampled visible text contrast in dark theme: .lens-file-button)
 - [x] 405. photo chooser: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #lensFile)
@@ -427,10 +427,10 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 414. camera preview: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascCamera)
 - [x] 415. camera preview: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascCamera)
 - [x] 416. camera preview: Test empty and populated states. (lens audit run 1: camera preview is initially absent and populated after simulated permission)
-- [ ] 417. camera preview: Test rapid repeated interaction.
+- [x] 417. camera preview: Test rapid repeated interaction. (Lens audit run 6: rapid camera taps start one permission request; clearing stops late stream)
 - [x] 418. camera preview: Check offline or unavailable-service behavior where applicable. (lens audit run 1: camera permission failure provides local photo fallback)
 - [x] 419. camera preview: Verify privacy and medical wording. (lens audit run 1: camera preview asks for package without patient details)
-- [ ] 420. camera preview: Add or extend regression coverage.
+- [x] 420. camera preview: Add or extend regression coverage. (Lens audit run 6: permission, single-flight and late stream cancellation)
 - [ ] 421. capture: Refine visual hierarchy and spacing.
 - [x] 422. capture: Verify accessible names and keyboard focus. (lens audit run 1: capture control has readable name and receives keyboard focus)
 - [x] 423. capture: Check 320px and large-text layout. (lens audit run 1: capture control fits 320px with large reading size)
@@ -438,49 +438,49 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 425. capture: Verify reduced-motion behavior. (lens audit run 1: capture control has no running motion under reduced-motion preference)
 - [x] 426. capture: Test empty and populated states. (lens audit run 1: capture creates a local image and removes live preview)
 - [x] 427. capture: Test rapid repeated interaction. (lens audit run 1: second camera capture replaces previous image and hides stale preview)
-- [ ] 428. capture: Check offline or unavailable-service behavior where applicable.
+- [x] 428. capture: Check offline or unavailable-service behavior where applicable. (Lens audit run 6: local camera capture works in simulated browser without a network)
 - [x] 429. capture: Verify privacy and medical wording. (lens audit run 1: capture instructions explicitly state local image handling)
-- [ ] 430. capture: Add or extend regression coverage.
-- [ ] 431. contrast: Refine visual hierarchy and spacing.
-- [ ] 432. contrast: Verify accessible names and keyboard focus.
-- [ ] 433. contrast: Check 320px and large-text layout.
-- [ ] 434. contrast: Check dark theme contrast.
-- [ ] 435. contrast: Verify reduced-motion behavior.
-- [ ] 436. contrast: Test empty and populated states.
+- [x] 430. capture: Add or extend regression coverage. (Lens audit run 6: capture, replacement and offline regression)
+- [x] 431. contrast: Refine visual hierarchy and spacing. (Lens audit run 6: grouped local tool has padded surface and 44px action: #ascEnhance)
+- [x] 432. contrast: Verify accessible names and keyboard focus. (Lens audit run 6: local tool has visible label and keyboard focus: #ascEnhance)
+- [x] 433. contrast: Check 320px and large-text layout. (Lens audit run 6: local tool fits 320px and large text: #ascEnhance)
+- [x] 434. contrast: Check dark theme contrast. (Lens audit run 6: dark local tool foreground and solid background contrast: #ascEnhance)
+- [x] 435. contrast: Verify reduced-motion behavior. (Lens audit run 6: local tool respects reduced motion: #ascEnhance)
+- [x] 436. contrast: Test empty and populated states. (Lens audit run 6: contrast is disabled without a photo and available after capture)
 - [x] 437. contrast: Test rapid repeated interaction. (audit run 6: contrast toggle is reversible and resets on replacement)
-- [ ] 438. contrast: Check offline or unavailable-service behavior where applicable.
-- [ ] 439. contrast: Verify privacy and medical wording.
+- [x] 438. contrast: Check offline or unavailable-service behavior where applicable. (Lens audit run 6: offline image contrast remains a reversible local operation)
+- [x] 439. contrast: Verify privacy and medical wording. (Lens audit run 6: contrast wording limits changes to visual appearance)
 - [ ] 440. contrast: Add or extend regression coverage.
-- [ ] 441. zoom: Refine visual hierarchy and spacing.
-- [ ] 442. zoom: Verify accessible names and keyboard focus.
-- [ ] 443. zoom: Check 320px and large-text layout.
-- [ ] 444. zoom: Check dark theme contrast.
-- [ ] 445. zoom: Verify reduced-motion behavior.
-- [ ] 446. zoom: Test empty and populated states.
+- [x] 441. zoom: Refine visual hierarchy and spacing. (Lens audit run 6: grouped local tool has padded surface and 44px action: #ascZoom)
+- [x] 442. zoom: Verify accessible names and keyboard focus. (Lens audit run 6: local tool has visible label and keyboard focus: #ascZoom)
+- [x] 443. zoom: Check 320px and large-text layout. (Lens audit run 6: local tool fits 320px and large text: #ascZoom)
+- [x] 444. zoom: Check dark theme contrast. (Lens audit run 6: dark local tool foreground and solid background contrast: #ascZoom)
+- [x] 445. zoom: Verify reduced-motion behavior. (Lens audit run 6: local tool respects reduced motion: #ascZoom)
+- [x] 446. zoom: Test empty and populated states. (Lens audit run 6: zoom resets and becomes available on a new local photo)
 - [x] 447. zoom: Test rapid repeated interaction. (audit run 6: zoom toggle is reversible)
-- [ ] 448. zoom: Check offline or unavailable-service behavior where applicable.
-- [ ] 449. zoom: Verify privacy and medical wording.
+- [x] 448. zoom: Check offline or unavailable-service behavior where applicable. (Lens audit run 6: offline zoom remains a reversible local operation)
+- [x] 449. zoom: Verify privacy and medical wording. (Lens audit run 6: zoom wording limits changes to visual appearance)
 - [x] 450. zoom: Add or extend regression coverage. (CI 59: browser: zoom disabled before a photo)
-- [ ] 451. OCR: Refine visual hierarchy and spacing.
-- [ ] 452. OCR: Verify accessible names and keyboard focus.
-- [ ] 453. OCR: Check 320px and large-text layout.
-- [ ] 454. OCR: Check dark theme contrast.
-- [ ] 455. OCR: Verify reduced-motion behavior.
+- [x] 451. OCR: Refine visual hierarchy and spacing. (Lens audit run 6: grouped local tool has padded surface and 44px action: #ascOCR)
+- [x] 452. OCR: Verify accessible names and keyboard focus. (Lens audit run 6: local tool has visible label and keyboard focus: #ascOCR)
+- [x] 453. OCR: Check 320px and large-text layout. (Lens audit run 6: local tool fits 320px and large text: #ascOCR)
+- [x] 454. OCR: Check dark theme contrast. (Lens audit run 6: dark local tool foreground and solid background contrast: #ascOCR)
+- [x] 455. OCR: Verify reduced-motion behavior. (Lens audit run 6: local tool respects reduced motion: #ascOCR)
 - [x] 456. OCR: Test empty and populated states. (lens audit run 1: simulated OCR fills printed details after capture)
-- [ ] 457. OCR: Test rapid repeated interaction.
-- [ ] 458. OCR: Check offline or unavailable-service behavior where applicable.
+- [x] 457. OCR: Test rapid repeated interaction. (Lens audit run 6: rapid OCR clicks invoke one recognizer and clearing invalidates stale results)
+- [x] 458. OCR: Check offline or unavailable-service behavior where applicable. (Lens audit run 6: unavailable local OCR produces manual text fallback while offline)
 - [x] 459. OCR: Verify privacy and medical wording. (lens audit run 1: OCR results require manual review rather than automatic identification)
-- [ ] 460. OCR: Add or extend regression coverage.
-- [ ] 461. barcode: Refine visual hierarchy and spacing.
-- [ ] 462. barcode: Verify accessible names and keyboard focus.
-- [ ] 463. barcode: Check 320px and large-text layout.
-- [ ] 464. barcode: Check dark theme contrast.
-- [ ] 465. barcode: Verify reduced-motion behavior.
+- [x] 460. OCR: Add or extend regression coverage. (Lens audit run 6: OCR results, stale cancellation and unavailable fallback)
+- [x] 461. barcode: Refine visual hierarchy and spacing. (Lens audit run 6: grouped local tool has padded surface and 44px action: #lensBarcode)
+- [x] 462. barcode: Verify accessible names and keyboard focus. (Lens audit run 6: local tool has visible label and keyboard focus: #lensBarcode)
+- [x] 463. barcode: Check 320px and large-text layout. (Lens audit run 6: local tool fits 320px and large text: #lensBarcode)
+- [x] 464. barcode: Check dark theme contrast. (Lens audit run 6: dark local tool foreground and solid background contrast: #lensBarcode)
+- [x] 465. barcode: Verify reduced-motion behavior. (Lens audit run 6: local tool respects reduced motion: #lensBarcode)
 - [x] 466. barcode: Test empty and populated states. (lens audit run 1: simulated barcode returns text, not inferred product identity)
-- [ ] 467. barcode: Test rapid repeated interaction.
-- [ ] 468. barcode: Check offline or unavailable-service behavior where applicable.
+- [x] 467. barcode: Test rapid repeated interaction. (Lens audit run 6: rapid barcode taps start one recognition and clear prevents stale result)
+- [x] 468. barcode: Check offline or unavailable-service behavior where applicable. (Lens audit run 6: unavailable local barcode recognition provides safe fallback while offline)
 - [x] 469. barcode: Verify privacy and medical wording. (lens audit run 1: barcode output explicitly denies verification)
-- [ ] 470. barcode: Add or extend regression coverage.
+- [x] 470. barcode: Add or extend regression coverage. (Lens audit run 6: barcode results, repeated clicks and fallback)
 - [x] 471. printed text: Refine visual hierarchy and spacing. (composition audit run 7: printed detail entry has a separate contextual surface)
 - [x] 472. printed text: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascPackageText)
 - [x] 473. printed text: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascPackageText)
@@ -501,16 +501,16 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 488. name search: Check offline or unavailable-service behavior where applicable.
 - [x] 489. name search: Verify privacy and medical wording. (lens audit run 1: manual medicine search asks for the printed name and confirmation)
 - [x] 490. name search: Add or extend regression coverage. (CI 59: browser: package name search)
-- [ ] 491. camera cleanup: Refine visual hierarchy and spacing.
-- [ ] 492. camera cleanup: Verify accessible names and keyboard focus.
-- [ ] 493. camera cleanup: Check 320px and large-text layout.
-- [ ] 494. camera cleanup: Check dark theme contrast.
-- [ ] 495. camera cleanup: Verify reduced-motion behavior.
+- [x] 491. camera cleanup: Refine visual hierarchy and spacing. (Lens audit run 6: grouped local tool has padded surface and 44px action: #ascClearPhoto)
+- [x] 492. camera cleanup: Verify accessible names and keyboard focus. (Lens audit run 6: local tool has visible label and keyboard focus: #ascClearPhoto)
+- [x] 493. camera cleanup: Check 320px and large-text layout. (Lens audit run 6: local tool fits 320px and large text: #ascClearPhoto)
+- [x] 494. camera cleanup: Check dark theme contrast. (Lens audit run 6: dark local tool foreground and solid background contrast: #ascClearPhoto)
+- [x] 495. camera cleanup: Verify reduced-motion behavior. (Lens audit run 6: local tool respects reduced motion: #ascClearPhoto)
 - [x] 496. camera cleanup: Test empty and populated states. (audit run 6: closing lens removes image source and disables image tools)
-- [ ] 497. camera cleanup: Test rapid repeated interaction.
-- [ ] 498. camera cleanup: Check offline or unavailable-service behavior where applicable.
-- [ ] 499. camera cleanup: Verify privacy and medical wording.
-- [ ] 500. camera cleanup: Add or extend regression coverage.
+- [x] 497. camera cleanup: Test rapid repeated interaction. (Lens audit run 6: repeated clear and capture releases prior image and resets local tools)
+- [x] 498. camera cleanup: Check offline or unavailable-service behavior where applicable. (Lens audit run 6: offline cleanup removes local image and text without connectivity)
+- [x] 499. camera cleanup: Verify privacy and medical wording. (Lens audit run 6: clear control removes photo and extracted text with explicit confirmation)
+- [x] 500. camera cleanup: Add or extend regression coverage. (Lens audit run 6: clear/reopen, offline cleanup and stale result regression)
 
 ## Appearance
 - [ ] 501. light theme: Refine visual hierarchy and spacing.

@@ -1,8 +1,7 @@
 # Elysium release progress
 
-- Formal checklist: 700/1000 (70.0%); 300 open.
-- Builds 80–84 passed. Build 83 verified 14 update scenarios including real worker activation and cached restart. https://github.com/SekuDev/nainom-web/actions/runs/49323117099
-- State audit run 9 passed 128/128 scenarios, including live reduced-motion changes, first-launch wording, dialog focus and offline dialog access. 18 additional scope-matched checks recorded, including new contrast/layout/dialog regression coverage. https://github.com/SekuDev/nainom-web/actions/runs/49323850577
-- Security run 9 and Lens run 5 passed. Builds 85–86 pending at evidence recording.
-- First-launch live motion preference test passed but ID 607 remains open because rapid repeated startup interaction is not established by that test.
-- User reports written agency approval; documents and scope not inspected. Remaining quality and physical-device requirements are open; no regulatory/clinical/security conclusion inferred.
+- Formal checklist: 746/1000 (74.6%); 254 open.
+- Main builds 85–87 passed. Lens and network audit run 6 passed all 60 scenarios; 46 scope-matched checks newly recorded. https://github.com/SekuDev/nainom-web/actions/runs/49326305819
+- Security audit run 10 passed. Dedicated guide audit and builds 88–89 pending at this recording.
+- Added local camera/recognition cancellation, clear photo/text, accessible controls, and official label search/reader refinements. Browser media and recognition fixtures test app lifecycle, not physical-device recognition accuracy.
+- User reports written agency approval; documents and scope have not been inspected. No clinical/regulatory/security conclusion inferred. Remaining scope-specific and physical-device verification open.
