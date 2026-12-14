@@ -197,7 +197,7 @@ initOnline({getPreferences:()=>({theme:state.theme,motion:state.motion}),applyPr
 
 import {initGuide} from './guide.mjs';
 initGuide({addSample:name=>{navigate('cabinet');editor();const f=$('#medForm');f.elements.name.value=('Example: '+name).slice(0,80);f.elements.dose.value='';f.elements.time.value='';f.elements.dose.focus()}});
-document.querySelectorAll('[data-close-sheet]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.closeSheet==='backupSheet'&&backupBusy)return;document.getElementById(b.dataset.closeSheet).close()}));
+document.querySelectorAll('[data-close-sheet]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.closeSheet==='backupSheet'&&backupBusy||b.dataset.closeSheet==='ascSecurity'&&vaultBusy)return;document.getElementById(b.dataset.closeSheet).close()}));
 
 // Optional calendar and filters; preserve the primary daily workflow.
 $('#openScheduleTools').addEventListener('click',()=>{const tools=$('#scheduleTools'),b=$('#openScheduleTools');tools.hidden=!tools.hidden;b.setAttribute('aria-expanded',String(!tools.hidden));if(tools.hidden&&filter!=='all'){filter='all';today()}});
