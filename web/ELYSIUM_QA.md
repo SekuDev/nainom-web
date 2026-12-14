@@ -88,3 +88,6 @@ Audit run 7 passed 427/429; 42 new matching checklist entries recorded (593/1000
 
 ## Recovery, export and schedule versions
 Builds 73/74 passed, quality audit 429/429, state audit 43/43 and security retest passed. Recorded 3 matched entries (total 596/1000). Added single-flight retry, explicit recovery headings, guarded stale local and encrypted exports, rapid-export throttling, and bounded version chain with recurrence and link-limit disclosure. Added unit and browser checks; no new checks counted without CI.
+
+## Linked schedule history and recovery state coverage
+Added browser tests for compact/large text, keyboard focus, reduced motion, repeated history opening, cached offline reload, simulated quota failures, successful retry, and repeated recovery without overwriting unreadable bytes. Main medicine and journal entry actions now refuse mutation when the saved workspace is conflicted or unreadable. Pending CI.
