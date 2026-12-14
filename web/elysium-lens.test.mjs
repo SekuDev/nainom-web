@@ -75,6 +75,25 @@ try{
  await check(498,'offline cleanup removes local image and text without connectivity',async()=>{await l('#ascClearPhoto').click();assert.equal(await l('#lensPhoto').getAttribute('src'),null);assert.equal(await l('#ascPackageText').inputValue(),'');assert.equal(await l('#ascOCR').isDisabled(),true)});
  await c.setOffline(false);await closeLens();
 
+
+ await openLens();
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/a2QAAAAASUVORK5CYII=','base64');
+ const choose=async name=>{await l('#lensFile').setInputFiles({name,mimeType:'image/png',buffer:png});await p.waitForFunction(()=>{const im=document.querySelector('#lensPhoto');return !im.hidden&&im.complete&&im.naturalWidth>0})};
+ await check(407,'repeated local file selection replaces the displayed object URL',async()=>{await choose('one.png');const first=await l('#lensPhoto').getAttribute('src');await choose('two.png');assert.notEqual(await l('#lensPhoto').getAttribute('src'),first)});
+ await check(408,'valid local photo selection works offline',async()=>{await c.setOffline(true);await choose('offline.png');assert.equal(await p.evaluate(()=>navigator.onLine),false);assert.ok((await l('#lensPhoto').getAttribute('src')).startsWith('blob:'));await c.setOffline(false)});
+ await check(409,'photo chooser scope excludes patient names and automatic verification',async()=>assert.match(await txt('#lensSheet .lens-privacy'),/without patient names or prescription details.*Images stay on this device.*cannot verify/));
+ await check(410,'invalid file type is rejected without retaining a prior photo',async()=>{await l('#lensFile').setInputFiles({name:'wrong.txt',mimeType:'text/plain',buffer:Buffer.from('test')});assert.equal(await l('#lensPhoto').isVisible(),false);assert.match(await txt('#lensStatus'),/Choose a JPEG, PNG or WebP photo/)});
+ await camera();
+ await check(421,'capture action is a separate full-height padded control',async()=>{assert.ok((await l('#ascCapture').boundingBox()).height>=44);assert.ok(await l('#ascCapture').evaluate(e=>parseFloat(getComputedStyle(e).paddingTop)>=10))});
+ await check(424,'dark capture control has readable solid foreground/background',async()=>{const v=await l('#ascCapture').evaluate(e=>[getComputedStyle(e).color,getComputedStyle(e).backgroundColor]);const a=lum(v[0]),b=lum(v[1]);assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5)});
+ await capture();
+ await check(440,'contrast resets after replacing or clearing the selected image',async()=>{await l('#ascEnhance').click();assert.equal(await l('#ascEnhance').getAttribute('aria-pressed'),'true');await choose('reset.png');assert.equal(await l('#ascEnhance').getAttribute('aria-pressed'),'false');await l('#ascClearPhoto').click();assert.equal(await l('#ascEnhance').isDisabled(),true)});
+ await check(477,'repeated printed text parsing remains stable without duplicate results',async()=>{await l('#ascPackageText').fill('SAMPLE 500 mg');await l('#ascParsePackage').click();const first=await txt('#ascCandidates');assert.match(first,/500 mg/);for(let i=0;i<3;i++){await l('#ascParsePackage').click();assert.equal(await txt('#ascCandidates'),first)}});
+ await check(480,'printed text parser replaces earlier output when input changes',async()=>{await l('#ascPackageText').fill('SAMPLE 250 mg');await l('#ascParsePackage').click();assert.match(await txt('#ascCandidates'),/250 mg/);assert.doesNotMatch(await txt('#ascCandidates'),/500 mg/)});
+ await check(486,'manual name search distinguishes empty and populated input',async()=>{await l('#lensName').fill('');await l('#lensSearch').click();assert.match(await txt('#lensStatus'),/Enter the printed medicine name/);await l('#lensName').fill('Aspirin');await l('#lensSearch').click();await l('#lensSheet').waitFor({state:'hidden'});assert.equal(await l('#guideQuery').inputValue(),'Aspirin');assert.match(await txt('#guideList'),/Aspirin/)});
+ await check(487,'repeated name searches reopen cleanly and replace browse query',async()=>{for(const name of ['Alendronate','Aspirin']){await openLens();await l('#lensName').fill(name);await l('#lensSearch').click();await l('#lensSheet').waitFor({state:'hidden'});assert.equal(await l('#guideQuery').inputValue(),name);assert.match(await txt('#guideList'),new RegExp(name))}});
+ await check(488,'manual name search remains local while offline',async()=>{await c.setOffline(true);await openLens();await l('#lensName').fill('Aspirin');await l('#lensSearch').click();await l('#lensSheet').waitFor({state:'hidden'});assert.equal(await l('#guideQuery').inputValue(),'Aspirin');assert.match(await txt('#guideList'),/Aspirin/);await c.setOffline(false)});
+
  assert.deepEqual(errors,[]);
 }catch(e){console.error('ELYSIUM_LENS_ERROR',e.stack||e);process.exitCode=1}
 finally{await mkdir('artifacts',{recursive:true});await writeFile('artifacts/elysium-lens.json',JSON.stringify({results,errors},null,2));console.log('ELYSIUM_LENS_RESULTS '+JSON.stringify(results));await browser.close()}

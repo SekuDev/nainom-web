@@ -474,3 +474,13 @@ body[data-theme=night] #dock .nav[aria-current=page]{color:var(--ink);outline:1p
 /* Compact animation segment must not overflow its padded grid track. */
 .ely-appearance-group .setting-segment[aria-label=Animations]{min-width:0;max-width:100%;box-sizing:border-box}
 .ely-appearance-group .setting-segment[aria-label=Animations] button{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;line-height:1.25}
+
+/* Final interaction audit: solid, readable version and recovery surfaces. */
+.ely-version-list .asc-row{background:var(--paper);color:var(--ink)}
+.ely-version-list .asc-row[data-version=selected]{background:var(--paper);color:var(--ink)}
+#ascCapture:not([hidden]){background:#4c48b5;color:#fff;min-height:44px;padding:10px 14px;border-radius:13px}
+#heat{gap:6px;padding:8px;border:1px solid var(--edge);border-radius:14px}
+#ascDiagnosticList .asc-row,#ascBookmarks .asc-row{padding:14px;border:1px solid var(--edge);border-radius:12px}
+#verifySheet .care-steps{display:grid;gap:10px;padding-left:24px}
+#questionList .care-check{padding:12px;min-height:44px}
+#glossarySheet .care-term{margin-block:8px;padding:12px;border:1px solid var(--edge);border-radius:12px}
