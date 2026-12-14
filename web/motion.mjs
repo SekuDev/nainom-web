@@ -11,7 +11,7 @@ export function routeMotion(target,heading,wash,direction=1){
  const add=(el,frames,opts)=>{const animation=play(el,frames,opts);if(animation)animations.push(animation)};
  // Measure the layout before any transform, then animate the surface as a whole.
  const r=wash?target.getBoundingClientRect():null;
- add(target,[{opacity:.36,transform:'translate3d('+((direction<0?-1:1)*12)+'px,12px,0)'},{opacity:.86,transform:'translate3d(0,3px,0)',offset:.43},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:FLOW_TIMING.surface,easing:ease});
+ add(target,[{opacity:.68,transform:'translate3d('+((direction<0?-1:1)*9)+'px,7px,0)'},{opacity:.96,transform:'translate3d(0,1px,0)',offset:.43},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:FLOW_TIMING.surface,easing:ease});
  add(heading,[{opacity:.26,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:FLOW_TIMING.heading,easing:ease});
  if(wash&&r){const top=Math.max(0,r.top),bottom=Math.min(innerHeight,r.bottom),left=Math.max(0,r.left),right=Math.min(innerWidth,r.right);
  if(right>left&&bottom>top){Object.assign(wash.style,{left:left+'px',top:top+'px',width:(right-left)+'px',height:(bottom-top)+'px'});
