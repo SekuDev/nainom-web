@@ -859,15 +859,15 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 838. update activation: Check offline or unavailable-service behavior where applicable.
 - [ ] 839. update activation: Verify privacy and medical wording.
 - [x] 840. update activation: Add or extend regression coverage. (CI 59: update: activation and saved data persistence)
-- [ ] 841. recovery page: Refine visual hierarchy and spacing.
-- [ ] 842. recovery page: Verify accessible names and keyboard focus.
-- [ ] 843. recovery page: Check 320px and large-text layout.
-- [ ] 844. recovery page: Check dark theme contrast.
-- [ ] 845. recovery page: Verify reduced-motion behavior.
+- [x] 841. recovery page: Refine visual hierarchy and spacing. (repair state audit run 7: repair page separates recovery guidance from the primary action)
+- [x] 842. recovery page: Verify accessible names and keyboard focus. (repair state audit run 7: repair and return actions have keyboard focus and visible names)
+- [x] 843. recovery page: Check 320px and large-text layout. (repair state audit run 7: repair page fits compact viewport and enlarged text)
+- [x] 844. recovery page: Check dark theme contrast. (repair state audit run 7: repair page dark mode uses readable solid text and backgrounds)
+- [x] 845. recovery page: Verify reduced-motion behavior. (repair state audit run 7: repair page has no running animations under reduced motion)
 - [ ] 846. recovery page: Test empty and populated states.
-- [ ] 847. recovery page: Test rapid repeated interaction.
-- [ ] 848. recovery page: Check offline or unavailable-service behavior where applicable.
-- [ ] 849. recovery page: Verify privacy and medical wording.
+- [x] 847. recovery page: Test rapid repeated interaction. (repair state audit run 7: repeated repair requests are single-flight and preserve unrelated caches)
+- [x] 848. recovery page: Check offline or unavailable-service behavior where applicable. (repair state audit run 7: offline repair leaves existing app caches and saved records untouched)
+- [x] 849. recovery page: Verify privacy and medical wording. (repair state audit run 7: repair wording explains saved records and connection requirements)
 - [x] 850. recovery page: Add or extend regression coverage. (CI 59: browser: startup recovery)
 - [ ] 851. network failure: Refine visual hierarchy and spacing.
 - [ ] 852. network failure: Verify accessible names and keyboard focus.

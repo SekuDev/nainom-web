@@ -106,3 +106,6 @@ Reworked standalone repair page with responsive light/dark surfaces, visible key
 
 ## Navigation verification
 State audit run 6 passed 91/91, including 21 new matched route and keyboard checks. Verified checklist: 648/1000. Build 78 and security audit run 8 passed. Repair and update guard results pending. No approval status inferred from user-reported papers.
+
+## Repair page verification
+State audit run 7 passed all 99 scenarios, including the eight newly scoped repair checks: keyboard focus, compact layout, dark contrast, reduced motion, clear wording, offline cache preservation, and single-flight repair. Recorded 8 additional verified checklist entries (656/1000). Main builds 80 and 81 pending.
