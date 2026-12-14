@@ -103,3 +103,6 @@ State audit run 5 passed 70/70 and security run 7 passed 18/18. Recorded 9 new m
 
 ## Recovery page connection guard
 Reworked standalone repair page with responsive light/dark surfaces, visible keyboard focus and explicit local-data limits. It refuses offline repair and requires a fresh same-origin recovery response before unregistering the worker or deleting Nainom caches; other cache names and local records are untouched. Update activation also refuses reload while deletion/retry or storage issues are active. Added targeted compact, contrast, reduced-motion, offline and repeated-request tests. CI pending.
+
+## Navigation verification
+State audit run 6 passed 91/91, including 21 new matched route and keyboard checks. Verified checklist: 648/1000. Build 78 and security audit run 8 passed. Repair and update guard results pending. No approval status inferred from user-reported papers.

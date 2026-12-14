@@ -1,6 +1,7 @@
 # Elysium release progress
 
-- Formal checklist: 627/1000 (62.7%); 373 open.
-- State audit run 5: 70/70 passed. Security audit run 7: 18/18 passed, including real encrypted exports and offline restoration. 9 new scope-matched entries recorded. https://github.com/SekuDev/nainom-web/actions/runs/49321290122
-- Builds 76 and 77 passed. New keyboard navigation/route focus improvements and offline navigation tests committed; CI pending.
-- User reports written agency approval; the documents and their scope have not been inspected. No clinical or regulatory approval is inferred. Remaining quality and physical-device checks are open.
+- Formal checklist: 648/1000 (64.8%); 352 open.
+- Builds 76–78 passed. State audit run 6 passed 91/91 scenarios, including 21 newly recorded navigation checks. https://github.com/SekuDev/nainom-web/actions/runs/49321733039
+- Security audit run 8 passed. Offline encrypted export and restoration, local deletion, and keyboard navigation verified.
+- New standalone repair-page connection protection and update reload guards committed; state audit run 7 and main builds 79–80 pending.
+- User reports written agency approval; documents and scope not inspected. No regulatory/clinical/security approval inferred. Physical-device and other scope-specific requirements remain open.

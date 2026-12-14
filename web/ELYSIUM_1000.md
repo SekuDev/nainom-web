@@ -626,33 +626,33 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 609. startup: Verify privacy and medical wording.
 - [x] 610. startup: Add or extend regression coverage. (verified CI 58)
 - [ ] 611. route entry: Refine visual hierarchy and spacing.
-- [ ] 612. route entry: Verify accessible names and keyboard focus.
+- [x] 612. route entry: Verify accessible names and keyboard focus. (navigation state audit run 6: route entry moves focus from disappearing content to heading)
 - [ ] 613. route entry: Check 320px and large-text layout.
 - [ ] 614. route entry: Check dark theme contrast.
-- [ ] 615. route entry: Verify reduced-motion behavior.
+- [x] 615. route entry: Verify reduced-motion behavior. (navigation state audit run 6: route entry is motion-free when reduced motion is requested)
 - [ ] 616. route entry: Test empty and populated states.
-- [ ] 617. route entry: Test rapid repeated interaction.
-- [ ] 618. route entry: Check offline or unavailable-service behavior where applicable.
+- [x] 617. route entry: Test rapid repeated interaction. (navigation state audit run 6: repeated route entry keeps only the requested content visible)
+- [x] 618. route entry: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: cached offline route entry displays recorded local schedule)
 - [ ] 619. route entry: Verify privacy and medical wording.
 - [x] 620. route entry: Add or extend regression coverage. (verified CI 52)
 - [ ] 621. route exit: Refine visual hierarchy and spacing.
-- [ ] 622. route exit: Verify accessible names and keyboard focus.
+- [x] 622. route exit: Verify accessible names and keyboard focus. (navigation state audit run 6: route exit hides old content and retains keyboard navigation access)
 - [ ] 623. route exit: Check 320px and large-text layout.
 - [ ] 624. route exit: Check dark theme contrast.
-- [ ] 625. route exit: Verify reduced-motion behavior.
+- [x] 625. route exit: Verify reduced-motion behavior. (navigation state audit run 6: route exit is immediate and leaves no outgoing animation in reduced motion)
 - [ ] 626. route exit: Test empty and populated states.
-- [ ] 627. route exit: Test rapid repeated interaction.
-- [ ] 628. route exit: Check offline or unavailable-service behavior where applicable.
+- [x] 627. route exit: Test rapid repeated interaction. (navigation state audit run 6: rapid route exit never leaves a hidden view selected)
+- [x] 628. route exit: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: offline route exit preserves record history)
 - [ ] 629. route exit: Verify privacy and medical wording.
 - [x] 630. route exit: Add or extend regression coverage. (verified CI 52)
 - [ ] 631. heading: Refine visual hierarchy and spacing.
-- [ ] 632. heading: Verify accessible names and keyboard focus.
-- [ ] 633. heading: Check 320px and large-text layout.
+- [x] 632. heading: Verify accessible names and keyboard focus. (navigation state audit run 6: skip link and heading establish a keyboard entry into the main content)
+- [x] 633. heading: Check 320px and large-text layout. (navigation state audit run 6: each route heading fits compact large-text display)
 - [ ] 634. heading: Check dark theme contrast.
-- [ ] 635. heading: Verify reduced-motion behavior.
+- [x] 635. heading: Verify reduced-motion behavior. (navigation state audit run 6: heading changes have no running animation under reduced motion)
 - [ ] 636. heading: Test empty and populated states.
-- [ ] 637. heading: Test rapid repeated interaction.
-- [ ] 638. heading: Check offline or unavailable-service behavior where applicable.
+- [x] 637. heading: Test rapid repeated interaction. (navigation state audit run 6: heading remains synchronized across rapid route changes)
+- [x] 638. heading: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: heading updates correctly when offline)
 - [ ] 639. heading: Verify privacy and medical wording.
 - [x] 640. heading: Add or extend regression coverage. (verified CI 52)
 - [ ] 641. surface wash: Refine visual hierarchy and spacing.
@@ -666,13 +666,13 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 649. surface wash: Verify privacy and medical wording.
 - [x] 650. surface wash: Add or extend regression coverage. (CI 59: browser: luminous overlay absent)
 - [ ] 651. dock lens: Refine visual hierarchy and spacing.
-- [ ] 652. dock lens: Verify accessible names and keyboard focus.
-- [ ] 653. dock lens: Check 320px and large-text layout.
+- [x] 652. dock lens: Verify accessible names and keyboard focus. (navigation state audit run 6: dock actions have readable labels and each receives focus)
+- [x] 653. dock lens: Check 320px and large-text layout. (navigation state audit run 6: dock remains inside the compact viewport with large reading size)
 - [ ] 654. dock lens: Check dark theme contrast.
-- [ ] 655. dock lens: Verify reduced-motion behavior.
+- [x] 655. dock lens: Verify reduced-motion behavior. (navigation state audit run 6: dock indicator has no running animation in reduced motion)
 - [ ] 656. dock lens: Test empty and populated states.
-- [ ] 657. dock lens: Test rapid repeated interaction.
-- [ ] 658. dock lens: Check offline or unavailable-service behavior where applicable.
+- [x] 657. dock lens: Test rapid repeated interaction. (navigation state audit run 6: dock active indicator stays aligned after repeated route switches)
+- [x] 658. dock lens: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: offline dock route switches retain one active action)
 - [ ] 659. dock lens: Verify privacy and medical wording.
 - [x] 660. dock lens: Add or extend regression coverage. (CI 59: browser: dock lens alignment)
 - [ ] 661. dialog entry: Refine visual hierarchy and spacing.
@@ -706,13 +706,13 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 689. reduced motion: Verify privacy and medical wording.
 - [x] 690. reduced motion: Add or extend regression coverage. (verified CI 52)
 - [ ] 691. rapid navigation: Refine visual hierarchy and spacing.
-- [ ] 692. rapid navigation: Verify accessible names and keyboard focus.
+- [x] 692. rapid navigation: Verify accessible names and keyboard focus. (navigation state audit run 6: keyboard navigation remains usable after rapid route switches)
 - [ ] 693. rapid navigation: Check 320px and large-text layout.
 - [ ] 694. rapid navigation: Check dark theme contrast.
 - [x] 695. rapid navigation: Verify reduced-motion behavior. (audit run 2: rapid navigation under reduced-motion preference)
 - [ ] 696. rapid navigation: Test empty and populated states.
-- [ ] 697. rapid navigation: Test rapid repeated interaction.
-- [ ] 698. rapid navigation: Check offline or unavailable-service behavior where applicable.
+- [x] 697. rapid navigation: Test rapid repeated interaction. (navigation state audit run 6: interleaved rapid route clicks and history navigation settle correctly)
+- [x] 698. rapid navigation: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: rapid navigation remains functional after cached offline reload)
 - [ ] 699. rapid navigation: Verify privacy and medical wording.
 - [x] 700. rapid navigation: Add or extend regression coverage. (verified CI 52)
 
