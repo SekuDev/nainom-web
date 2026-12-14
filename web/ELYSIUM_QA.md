@@ -142,3 +142,6 @@ Improved lock and unlock presentation, busy state, passphrase input focus, clear
 
 ## Daily record and stock history quality
 Added named focusable summaries, separated empty-state and history surfaces, explicit medical scope wording, and single submission guards for stock save/remove. Expanded state tests with real empty/populated workspaces, offline restart, compact/dark empty schedule, repeated route/filter interactions and repeated stock form submissions. CI pending.
+
+## CareVault verification
+Security audit run 11 passed all 45 scenarios. Recorded 29 precisely matched entries (811/1000). Real browser encryption and offline rotation/locking tested; concealment uses simulated document visibility and does not establish OS preview protection.

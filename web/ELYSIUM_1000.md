@@ -727,36 +727,36 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 708. vault setup: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #vaultSetup)
 - [x] 709. vault setup: Verify privacy and medical wording. (audit run 2: #vaultSetup explicitly states not independently audited)
 - [x] 710. vault setup: Add or extend regression coverage. (CI 59: browser: vault consent and creation)
-- [ ] 711. unlock: Refine visual hierarchy and spacing.
-- [ ] 712. unlock: Verify accessible names and keyboard focus.
-- [ ] 713. unlock: Check 320px and large-text layout.
-- [ ] 714. unlock: Check dark theme contrast.
-- [ ] 715. unlock: Verify reduced-motion behavior.
-- [ ] 716. unlock: Test empty and populated states.
+- [x] 711. unlock: Refine visual hierarchy and spacing. (security audit run 11: unlock screen separates lock status from passphrase form)
+- [x] 712. unlock: Verify accessible names and keyboard focus. (security audit run 11: unlock input has readable label and keyboard focus)
+- [x] 713. unlock: Check 320px and large-text layout. (security audit run 11: unlock screen fits compact viewport with large font)
+- [x] 714. unlock: Check dark theme contrast. (security audit run 11: dark lock screen has readable text on its solid background)
+- [x] 715. unlock: Verify reduced-motion behavior. (security audit run 11: lock screen has no running reduced-motion animations)
+- [x] 716. unlock: Test empty and populated states. (security audit run 11: unlock supports both previously tested populated and now empty workspace)
 - [x] 717. unlock: Test rapid repeated interaction. (security audit run 1: repeated incorrect unlock attempts preserve ciphertext; rotated passphrase unlocks)
-- [ ] 718. unlock: Check offline or unavailable-service behavior where applicable.
-- [ ] 719. unlock: Verify privacy and medical wording.
+- [x] 718. unlock: Check offline or unavailable-service behavior where applicable. (security audit run 11: offline unlock decrypts local workspace without account or connection)
+- [x] 719. unlock: Verify privacy and medical wording. (security audit run 11: unlock wording states local passphrase and recovery limitation)
 - [x] 720. unlock: Add or extend regression coverage. (CI 59: browser: vault unlock)
-- [ ] 721. lock: Refine visual hierarchy and spacing.
-- [ ] 722. lock: Verify accessible names and keyboard focus.
-- [ ] 723. lock: Check 320px and large-text layout.
-- [ ] 724. lock: Check dark theme contrast.
-- [ ] 725. lock: Verify reduced-motion behavior.
+- [x] 721. lock: Refine visual hierarchy and spacing. (security audit run 11: manual lock action has distinct padded setting surface)
+- [x] 722. lock: Verify accessible names and keyboard focus. (security audit run 11: manual lock action is named and keyboard focusable)
+- [x] 723. lock: Check 320px and large-text layout. (security audit run 11: manual lock setting fits compact and large text)
+- [x] 724. lock: Check dark theme contrast. (security audit run 11: dark manual lock action has readable solid foreground and background)
+- [x] 725. lock: Verify reduced-motion behavior. (security audit run 11: lock control has no running reduced-motion animations)
 - [x] 726. lock: Test empty and populated states. (CI 59–61: browser: wrong and correct vault passphrase)
 - [x] 727. lock: Test rapid repeated interaction. (security audit run 1: repeated lock and unlock cycles keep original schedules)
-- [ ] 728. lock: Check offline or unavailable-service behavior where applicable.
+- [x] 728. lock: Check offline or unavailable-service behavior where applicable. (security audit run 11: offline lock reloads cached app into encrypted lock screen)
 - [x] 729. lock: Verify privacy and medical wording. (security audit run 1: locked screen removes visible workspace and states recovery limitation)
 - [x] 730. lock: Add or extend regression coverage. (CI 59: browser: vault lock)
-- [ ] 731. passphrase change: Refine visual hierarchy and spacing.
-- [ ] 732. passphrase change: Verify accessible names and keyboard focus.
-- [ ] 733. passphrase change: Check 320px and large-text layout.
-- [ ] 734. passphrase change: Check dark theme contrast.
-- [ ] 735. passphrase change: Verify reduced-motion behavior.
-- [ ] 736. passphrase change: Test empty and populated states.
+- [x] 731. passphrase change: Refine visual hierarchy and spacing. (security audit run 11: passphrase rotation form groups inputs and full-height action)
+- [x] 732. passphrase change: Verify accessible names and keyboard focus. (security audit run 11: rotation fields have explicit names and keyboard focus)
+- [x] 733. passphrase change: Check 320px and large-text layout. (security audit run 11: rotation form fits 320px and large text)
+- [x] 734. passphrase change: Check dark theme contrast. (security audit run 11: dark rotation input uses readable foreground/background contrast)
+- [x] 735. passphrase change: Verify reduced-motion behavior. (security audit run 11: rotation form respects reduced motion)
+- [x] 736. passphrase change: Test empty and populated states. (security audit run 11: rotation supports empty encrypted workspace without restoring or creating records)
 - [x] 737. passphrase change: Test rapid repeated interaction. (security audit run 1: repeated rotation attempts cannot replace a successful rotated vault with stale passphrase)
-- [ ] 738. passphrase change: Check offline or unavailable-service behavior where applicable.
+- [x] 738. passphrase change: Check offline or unavailable-service behavior where applicable. (security audit run 11: offline rotation preserves empty local workspace)
 - [x] 739. passphrase change: Verify privacy and medical wording. (security audit run 1: passphrase change describes local protection and backup requirement)
-- [ ] 740. passphrase change: Add or extend regression coverage.
+- [x] 740. passphrase change: Add or extend regression coverage. (security audit run 11: rotation mismatch, repeated attempt, empty workspace and offline regression)
 - [x] 741. encrypted export: Refine visual hierarchy and spacing. (composition audit run 7: encrypted export action has a distinct full-height button)
 - [x] 742. encrypted export: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #backupPass)
 - [x] 743. encrypted export: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #backupPass)
@@ -797,16 +797,16 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 778. clear records: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings [data-do=reset])
 - [x] 779. clear records: Verify privacy and medical wording. (passing offline/deletion audit: deletion disclosure covers irreversible local removal and independent copies)
 - [x] 780. clear records: Add or extend regression coverage. (CI 59: browser: clear records before restore)
-- [ ] 781. background concealment: Refine visual hierarchy and spacing.
-- [ ] 782. background concealment: Verify accessible names and keyboard focus.
-- [ ] 783. background concealment: Check 320px and large-text layout.
-- [ ] 784. background concealment: Check dark theme contrast.
-- [ ] 785. background concealment: Verify reduced-motion behavior.
+- [x] 781. background concealment: Refine visual hierarchy and spacing. (security audit run 11: concealment presents a distinct neutral privacy surface)
+- [x] 782. background concealment: Verify accessible names and keyboard focus. (security audit run 11: concealment exposes a status to accessibility tree without interactive controls)
+- [x] 783. background concealment: Check 320px and large-text layout. (security audit run 11: concealment surface fits compact viewport and large text)
+- [x] 784. background concealment: Check dark theme contrast. (security audit run 11: concealment status uses high-contrast solid colors)
+- [x] 785. background concealment: Verify reduced-motion behavior. (security audit run 11: concealment avoids animation under reduced motion)
 - [x] 786. background concealment: Test empty and populated states. (CI 59–61: browser: populated records deleted before restore)
-- [ ] 787. background concealment: Test rapid repeated interaction.
+- [x] 787. background concealment: Test rapid repeated interaction. (security audit run 11: repeated visibility transitions conceal and restore without changing saved bytes)
 - [x] 788. background concealment: Check offline or unavailable-service behavior where applicable. (security audit run 1: local concealment remains available without a network connection)
 - [x] 789. background concealment: Verify privacy and medical wording. (security audit run 1: concealment is explicitly described as best effort)
-- [ ] 790. background concealment: Add or extend regression coverage.
+- [x] 790. background concealment: Add or extend regression coverage. (security audit run 11: concealment status and repeated visibility regression)
 - [ ] 791. storage recovery: Refine visual hierarchy and spacing.
 - [x] 792. storage recovery: Verify accessible names and keyboard focus. (state audit run 4: unreadable recovery offers keyboard accessible reload)
 - [x] 793. storage recovery: Check 320px and large-text layout. (state audit run 4: unreadable recovery fits 320px with large reading size)
