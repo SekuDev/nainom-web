@@ -493,3 +493,40 @@ body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:
 #vaultSetupForm #enableVault{min-height:44px}
 #ascHealth .sheet-head{padding-bottom:10px;border-bottom:1px solid var(--edge);margin-bottom:12px}
 #storageNotice .ely-record-note{padding:9px 10px;border:1px solid var(--edge);border-radius:10px}
+
+/* Care polish */
+#explore #smartOfflineGuide,#cabinet #smartSafetyReview,#settings #smartSecurityStatus{grid-column:1/-1;justify-self:stretch;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:grid;gap:12px;padding:16px;border-radius:23px;align-content:start}
+.smart-care-panel :is(h3,p,small){margin:0;min-width:0;overflow-wrap:anywhere}
+.smart-care-panel p,.smart-care-panel small,#smartMedicinePreview p,#smartMedicinePreview small{line-height:1.5;color:var(--soft)}
+#smartOfflineGuide>input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid var(--edge);border-radius:15px;background:var(--paper);color:var(--ink);font:inherit}
+#smartOfflineGuide .smart-medicine-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+#smartOfflineGuide .smart-medicine-list button,#smartMedicinePreview>button{min-width:0;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:10px 12px;border-radius:14px;background:var(--paper);color:var(--ink);border:1px solid var(--edge)}
+#smartOfflineGuide .smart-medicine-list button[aria-pressed=true]{border:2px solid var(--accent);background:var(--stage)}
+#smartOfflineGuide .smart-guide-detail:empty{display:none}
+.smart-guide-detail,#smartMedicinePreview,#smartSafetyReview>div,#smartSecurityStatus>div{display:grid;gap:10px;min-width:0}
+#smartMedicinePreview[hidden]{display:none!important}
+:is(#smartMedicinePreview,#smartOfflineGuide,#smartSafetyReview) .label-section{min-width:0;max-width:100%;display:grid;gap:7px;overflow-wrap:anywhere;padding:14px;border-radius:15px}
+#smartMedicinePreview>button{width:100%}
+#smartMedicinePreview :is(h3,p,small){margin:0}
+#today .home-summary .statline{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:12px;margin:0;align-items:stretch}
+#today .home-summary .statline>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:10px 5px;min-height:76px;box-sizing:border-box;border:1px solid #dce7ff40;border-radius:14px}
+#today .home-summary .statline .micro{font-size:clamp(10px,2.7vw,13px);line-height:1.25;letter-spacing:0;text-transform:none;min-height:2.5em;display:grid;place-items:center}
+#today .home-summary .statline strong{font-size:clamp(23px,6vw,34px);line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+#today .home-summary .instrument-copy strong{font-size:clamp(23px,7vw,42px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#today .home-summary .instrument-copy span{font-size:9px;letter-spacing:0}
+#today .home-schedule-head{margin-top:12px}
+#today .home-actions{margin:10px 0 14px}
+#careConfirm{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 36px);overflow:auto;padding:22px;border-radius:25px;background:var(--paper);color:var(--ink);border:1px solid var(--edge);box-shadow:0 24px 90px #0a173b55}
+#careConfirm[open]{display:grid;gap:12px}
+#careConfirm::backdrop{background:#101a35a6}
+#careConfirm h2,#careConfirm p{margin:0;overflow-wrap:anywhere}
+#careConfirm h2{font-size:clamp(22px,6vw,28px);line-height:1.2}
+#careConfirmSubject{font-weight:700;color:var(--ink);padding:10px 12px;border-radius:13px;background:var(--stage)}
+#careConfirmBody{font-size:14px;line-height:1.6;color:var(--soft)}
+.care-confirm-symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;color:#854815;background:#f8e4c7}
+.care-confirm-symbol svg{width:25px;height:25px}
+.care-confirm-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.care-confirm-actions button{min-height:48px;padding:10px 8px;white-space:normal;overflow-wrap:anywhere;border-radius:14px}
+#careConfirmAccept{background:#944716;color:white;border:1px solid #944716}
+.care-danger-action{color:var(--ink);border-style:dashed}
+@media(max-width:350px){#smartOfflineGuide .smart-medicine-list{grid-template-columns:1fr}#careConfirm{padding:16px}.care-confirm-actions{grid-template-columns:1fr}#today .home-summary .statline>div{padding:8px 3px}}
