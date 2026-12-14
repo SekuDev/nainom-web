@@ -7,3 +7,5 @@ Follow-up: correct full expiry candidates, custom calendar and clock alongside n
 Added categorized example care notes, linked schedule version view, selective encrypted exports, saved-label metadata comparison, backup and passphrase activity, and lightweight device-adaptive light sweep. See ASCENSION_100.md for exact feature statuses.
 
 Final experience refinement: explicit custom day intervals (1–90 days), origin-linked medicine dialog transitions, accent-aware glass material, original illustrated English/Filipino tutorials, Kap local feature search and measured synchronous-render diagnostics. Existing native controls, accessible motion options and core safeguards retained. New recurrence and care-note browser tests added.
+
+Care agenda: a local dashboard and paginated review of upcoming/past appointment, refill, expiry and example care-task dates. Temporary session-only hiding for one hour; no changes to schedule, no background delivery or medication alarm. Tests cover due-date selection and hide/reveal. Baseline run 49261650911 passed; this follow-up requires CI.

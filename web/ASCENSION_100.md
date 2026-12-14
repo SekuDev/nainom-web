@@ -53,11 +53,11 @@ Statuses: I = implemented in source in Ascension; E = existing foundation; P = p
 ## ReminderCore
 41. Permission center — I
 42. Connected push — G
-43. Snooze — G
+43. Snooze — P (session-only care agenda hiding; no background notification snooze)
 44. Reminder sounds — P
-45. Refill notifications — G
-46. Expiry notifications — G
-47. Appointment notifications — G
+45. Refill notifications — P (in-app due-date agenda; no background delivery)
+46. Expiry notifications — P (in-app due-date agenda; no background delivery)
+47. Appointment notifications — P (in-app due-date agenda; no background delivery)
 48. Delivery history — G
 49. Calendar integration — I
 50. Reminder diagnostics — P

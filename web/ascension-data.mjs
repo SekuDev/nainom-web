@@ -1,4 +1,4 @@
-import {dayNumber,schedule,shift} from './engine.mjs';
+import {dayNumber,schedule,shift,stockDates,scheduleEnded} from './engine.mjs';
 export const shortcuts=['medicine','note','lens','planner','health','family','library','security'];
 export const freshAscension=()=>({version:1,layout:'focus',shortcuts:['medicine','lens','planner','health'],palette:'indigo',contrast:false,lockMinutes:5,privacy:true,appointments:[],measurements:[],expenses:[],profiles:[],bookmarks:[],stockHistory:[],careNotes:[],lastBackup:null,lastVerified:null,lastRotation:null});
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.getPrototypeOf(o)===Object.prototype;
@@ -15,3 +15,13 @@ export function packageCandidates(text){const t=String(text).slice(0,4000);retur
 export function featureMatches(q,entries){const stop=new Set(['how','do','i','can','where','is','the','a','my','find','open','show','me','to','please']);const words=String(q).toLowerCase().trim().split(/[^a-z0-9]+/).filter(w=>w&&!stop.has(w));return entries.filter(x=>words.every(w=>(x.title+' '+(x.keywords||'')).toLowerCase().includes(w))).slice(0,24)}
 export function calendarFile(meds,start,days=7,includeNames=false){if(!date(start)||!Number.isInteger(days)||days<1||days>14)throw Error('Invalid date range');const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nainom//Local calendar export//EN','CALSCALE:GREGORIAN'];let count=0;for(let i=0;i<days;i++){const day=shift(start,i);if(!day)break;for(const slot of schedule(meds,day)){if(++count>1000)throw Error('Too many events; choose fewer schedules');lines.push('BEGIN:VEVENT','UID:'+esc(slot.id+'-'+day+'@nainom.local'),'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z'),'DTSTART:'+day.replace(/-/g,'')+'T'+slot.time.replace(':','')+'00','SUMMARY:'+esc(includeNames?slot.name:'Scheduled routine'),'DESCRIPTION:User-entered schedule. Confirm local time and notification settings.','END:VEVENT')}}lines.push('END:VCALENDAR');return {text:lines.join('\r\n')+'\r\n',count}}
 export const money=c=>'₱'+(c/100).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+// An in-app planning queue only: no background delivery, dose alarms or clinical prioritization.
+export function careAgenda(workspace,today,now=Date.now(),snoozes={}){
+ if(!Number.isFinite(dayNumber(today))||!Number.isFinite(now))return [];
+ const x=workspace.ascension,items=[],end=shift(today,7);
+ for(const a of x.appointments)if(!a.done&&a.day<=end)items.push({key:'appointment:'+a.id+':'+a.day,title:a.title,day:a.day,kind:'Appointment',detail:a.time});
+ for(const m of workspace.meds)if(!scheduleEnded(m,today))for(const s of stockDates(m.stock,today))if(s.status!=='planned')items.push({key:'stock:'+m.id+':'+s.kind+':'+s.date,title:m.name,day:s.date,kind:s.kind==='refill'?'Refill date':'Expiry date',detail:''});
+ for(const p of x.profiles)for(const t of p.tasks)if(!t.done&&t.day<=end)items.push({key:'task:'+p.id+':'+t.id+':'+t.day,title:t.title,day:t.day,kind:'Local care task',detail:p.name});
+ return items.filter(i=>!(Number.isFinite(snoozes[i.key])&&snoozes[i.key]>now)).sort((a,b)=>a.day.localeCompare(b.day)||a.kind.localeCompare(b.kind)||a.title.localeCompare(b.title));
+}
