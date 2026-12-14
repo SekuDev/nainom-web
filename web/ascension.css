@@ -644,3 +644,22 @@ body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:
 #nextDoseRisk[hidden]{display:none!important}
 #nextDoseRisk:not([hidden]){font-size:12px;line-height:1.4;overflow-wrap:anywhere;white-space:normal}
 .combo-medicine-card label{min-width:0}.combo-medicine-card input{width:100%;min-width:0}
+
+/* Clear action-led combination review, with no green safety clearance. */
+.combination-verdict,.combination-pair-card{--risk-tone:#64748b;display:grid;gap:7px;min-width:0;overflow-wrap:anywhere;border:1px solid var(--edge);border-left:4px solid var(--risk-tone);border-radius:16px;background:var(--paper);padding:13px}
+.combination-verdict[data-level=avoid],.combination-pair-card[data-level=avoid]{--risk-tone:#b94d50}
+.combination-verdict[data-level=duplicate],.combination-pair-card[data-level=duplicate]{--risk-tone:#b47742}
+.combination-verdict[data-level=review],.combination-pair-card[data-level=review]{--risk-tone:#aa7a39}
+.combination-verdict[data-level=timing],.combination-pair-card[data-level=timing]{--risk-tone:#597eae}
+.combination-verdict{background:color-mix(in srgb,var(--paper) 94%,var(--risk-tone));margin:0 0 10px}
+.combination-verdict h3,.combination-pair-card h4{font-size:16px;line-height:1.35;margin:0;color:var(--ink)}
+.combination-verdict p,.combination-pair-card p{font-size:13px;line-height:1.55;margin:0;color:var(--ink)}
+.combination-status{font-size:12px;line-height:1.4;font-weight:750;color:var(--ink);background:color-mix(in srgb,var(--paper) 86%,var(--risk-tone));border:1px solid color-mix(in srgb,var(--edge) 60%,var(--risk-tone));border-radius:9px;padding:5px 8px;justify-self:start}
+.combination-reason{font-size:12px;line-height:1.4;color:var(--soft)}
+.combination-pair-card a{display:inline-flex;align-items:center;min-height:44px;font-size:12px;color:var(--accent)}
+.combination-pairs{display:grid;gap:8px;min-width:0;margin:12px 0}
+.combination-pairs h3{margin:0;font-size:15px}.combination-unknown{font-size:13px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;overflow-wrap:anywhere}
+.combination-amount-details{padding:12px;border:1px solid var(--edge);border-radius:15px;min-width:0;background:var(--paper)}
+.combination-amount-details summary{cursor:pointer;min-height:44px;font-weight:650;line-height:1.5}
+.combination-amount-details h4{margin:10px 0 6px}
+.combination-scope{display:block;line-height:1.5;margin-top:10px;color:var(--soft)}
