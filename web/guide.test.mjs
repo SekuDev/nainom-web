@@ -24,3 +24,16 @@ test('dose checks reject unsupported input forms instead of estimating volume or
 
 test('combination report distinguishes avoid, duplicate, review, timing and unknown pairs',()=>{const check=(...names)=>combinationReport(names.map(name=>({name})));assert.equal(check('Cetirizine','Loratadine').level,'avoid');assert.equal(check('Ibuprofen','Naproxen').level,'avoid');assert.equal(check('Clopidogrel','Omeprazole').level,'avoid');assert.equal(check('Clopidogrel','Aspirin').level,'review');assert.equal(check('Iron','Levothyroxine').level,'timing');assert.equal(check('Paracetamol','Acetaminophen').level,'duplicate');assert.equal(check('Paracetamol','Amoxicillin').level,'unchecked');assert.equal(check('Unknown','Amoxicillin').unknownNames[0],'Unknown');assert.equal(check('Cetirizine','Loratadine','Unknown').pairs.length,3);assert.equal(check('Cetirizine','Loratadine','Unknown').counts.unchecked,2);assert.equal(check('Cetirizine','Loratadine','Unknown').pairs[0].level,'avoid');assert.ok(check('Clopidogrel','Aspirin').pairs[0].action.includes('do not stop'))});
 test('dose warning cannot be hidden by an unchecked pair or missing amount',()=>{const r=combinationReport([{name:'Cetirizine',dose:'6 tablets'},{name:'Unknown'}]);assert.equal(r.level,'avoid');assert.equal(r.hasDoseConcern,true);assert.equal(r.doses[1].level,'incomplete');assert.equal(r.pairs[0].level,'unchecked');assert.equal(combinationReport([{name:'Iron'},{name:'Levothyroxine'}]).hasDoseConcern,false)});
+
+test('levocetirizine recognition and overlapping antihistamine warnings',()=>{
+ assert.equal(identifyMedicine('Xyzal').id,'levocetirizine');
+ assert.equal(identifyMedicine('Levocetirizine dihydrochloride').id,'levocetirizine');
+ const r=combinationReport([{name:'Cetirizine',dose:'6'},{name:'Levocetirizine',dose:'8'}]);
+ assert.equal(r.level,'avoid');assert.equal(r.counts.avoid,1);assert.equal(r.unknownNames.length,0);
+ assert.ok(r.doses.every(d=>d.level==='review'));
+ assert.equal(reviewDose('Levocetirizine','8 x 5 mg').level,'exceeds');
+ assert.equal(reviewDose('Levocetirizine','1 tablet').level,'incomplete');
+ assert.equal(combinationReport([{name:'Loratadine'},{name:'Levocetirizine'}]).level,'avoid');
+ assert.equal(reviewCombinedAmounts([{name:'Xyzal',dose:'5 mg'},{name:'Levocetirizine',dose:'5 mg'}]).length,1);
+ assert.equal(screenMedicines([{name:'Cetirizine',id:'a'},{name:'Levocetirizine',id:'b'}],'2026-12-15').alerts[0].level,'avoid');
+});
