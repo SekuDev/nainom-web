@@ -585,3 +585,5 @@ body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:
 .care-key-row:last-child .care-key:last-child{flex:2;background:var(--accent);color:white}
 .care-key:active{transform:translateY(1px);background:var(--stage);box-shadow:none}
 @media(prefers-reduced-motion:reduce){.care-key{transition:none;transform:none!important}}
+
+.care-key-row .care-key:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.smart-combo-fields>.care-keyboard-toggle{margin-top:-4px}.smart-profile-dialog .smart-info-card a{font-size:13px;color:var(--accent);min-height:32px;display:inline-flex;align-items:center}
