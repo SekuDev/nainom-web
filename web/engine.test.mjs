@@ -22,3 +22,6 @@ test('day rollover follows today and preserves historical selection',()=>{assert
 import {doseTimes,hasScheduleRecords,supplyOverview} from './engine.mjs';
 test('multiple times preserve legacy primary key and separate recorded slots',()=>{const med={...m,interval:1,extraTimes:['06:00','20:00'],until:m.start};assert.equal(validate(med),true);assert.deepEqual(schedule([med],m.start).map(x=>x.id),['sample@06:00','sample','sample@20:00']);assert.equal(progress([med],{[logKey(m.start,'sample@20:00')]:{id:'sample@20:00'}},m.start).taken,1);assert.equal(hasScheduleRecords({one:{id:'sample@20:00'}},'sample'),true);assert.equal(schedule([med],shift(m.start,1)).length,0);assert.equal(validate({...med,extraTimes:['08:00']}),false);assert.equal(validate({...med,until:'2026-12-12'}),false)});
 test('supply overview shows due dates, not treatment advice',()=>{assert.equal(supplyOverview([{...m,stock:{remaining:2,threshold:5,refill:'2026-12-15'}}],'2026-12-14').length,1)});
+
+import {scheduleEnded} from './engine.mjs';
+test('planned end and one-time completion affect cabinet and stock status',()=>{assert.equal(scheduleEnded({...m,once:true},m.start),false);assert.equal(scheduleEnded({...m,once:true},shift(m.start,1)),true);assert.equal(scheduleEnded({...m,until:m.start},m.start),false);assert.equal(scheduleEnded({...m,until:m.start},shift(m.start,1)),true)});

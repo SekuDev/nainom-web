@@ -137,3 +137,5 @@ Public guidance: source verification, label selection, network failure, accessib
 
 ## Foundation batch 1
 Implemented in source, pending CI/device review: multiple daily times (same user-entered amount, independent record slots), inclusive last scheduled date, upcoming supply dates, larger reading mode, encrypted passphrase backup and restore to an empty local workspace, local package-photo inspection plus manual medicine-name lookup. Live storage remains unencrypted. No automated recognition, personal health vault, sharing, public registration or reliable push notifications claimed.
+
+Foundation follow-up: planned end and one-time completion are reflected in cabinet and supply lists; local native barcode reading only where supported (no lookup mapping, no medicine identification); printable generic appointment checklist and Kap navigation for supply/accessibility. UI backup download, wrong passphrase, empty restore and overwrite guard tests added.

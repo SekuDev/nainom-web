@@ -19,4 +19,5 @@ export function stockDates(s,today){if(!validStock(s)||!Number.isFinite(dayNumbe
 
 export function rollDate(selected,previousToday,currentToday){return selected===previousToday?currentToday:selected}
 
-export function supplyOverview(meds,today){return meds.filter(m=>(!m.end||m.end>today)&&(!m.until||m.until>=today)).flatMap(m=>stockDates(m.stock,today).filter(d=>d.status!=='planned').map(d=>({...d,name:m.name,id:m.id}))).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8)}
+export function scheduleEnded(m,day){return !!(m.end&&m.end<=day||m.until&&m.until<day||m.once&&m.start<day)}
+export function supplyOverview(meds,today){return meds.filter(m=>!scheduleEnded(m,today)).flatMap(m=>stockDates(m.stock,today).filter(d=>d.status!=='planned').map(d=>({...d,name:m.name,id:m.id}))).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8)}
