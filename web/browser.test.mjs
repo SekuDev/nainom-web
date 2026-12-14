@@ -18,7 +18,12 @@ try {
    assert.deepEqual(await page.locator('.view:not([hidden])').evaluateAll(v=>v.map(x=>x.id)),[id]);
    assert.equal(await page.locator(nav+' [aria-current=page]').getAttribute('data-nav'),id);assert.equal(await page.locator('body').getAttribute('data-route'),id);if(width<=850)await page.waitForFunction(()=>{const a=document.querySelector('#dock .nav.active').getBoundingClientRect(),b=document.querySelector('.dock-lens').getBoundingClientRect();return Math.abs(a.x-b.x)<1.5&&Math.abs(a.width-b.width)<1.5});
    assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow in '+id+' at '+width);
-   if(['cabinet','records','explore','settings'].includes(id))await page.screenshot({path:'artifacts/atelier-'+id+'-'+width+'.png',fullPage:true,animations:'disabled'});
+   if(id==='today'){assert.ok(await page.locator('.home-schedule-head').evaluate(el=>el.getBoundingClientRect().top<document.querySelector('.asc-toolhead').getBoundingClientRect().top));assert.equal(await page.locator('#ascQuick [data-tool=medicine]').count(),0)}
+   if(id==='cabinet'){assert.ok(await page.locator('#ascGroupFilter').evaluate(el=>getComputedStyle(el).appearance==='none'));assert.ok(await page.locator('#ascGroupFilter').evaluate(el=>el.getBoundingClientRect().height>=44))}
+   if(id==='records'){assert.ok(await page.locator('#records .asc-care-hub').evaluate(el=>el.getBoundingClientRect().top<document.querySelector('.journal-week').getBoundingClientRect().top))}
+   if(id==='explore'&&width===390){assert.equal(await page.locator('#guideList .medicine-row').count(),12);await page.locator('#guideMore').click();assert.equal(await page.locator('#guideList .medicine-row').count(),24);await page.locator('#guideQuery').fill('');await page.locator('#guideQuery').dispatchEvent('input');assert.equal(await page.locator('#guideList .medicine-row').count(),12)}
+   if(id==='settings')assert.equal(await page.locator('#settings .setting-row:not(:has(.setting-icon))').count(),0);
+   if(['cabinet','records','explore','settings','today'].includes(id))await page.screenshot({path:'artifacts/atelier-'+id+'-'+width+'.png',fullPage:true,animations:'disabled'});
   }
   await page.goBack();await page.locator('#explore').waitFor();await page.goForward();await page.locator('#today').waitFor();
   if(width===390){

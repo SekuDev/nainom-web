@@ -15,3 +15,6 @@ Refinement: selectable print summaries with category counts and bounded date ran
 Planner refinement: paginated appointment, refill, expense and stock history lists load 40 entries initially and reveal all saved entries on demand; preserve recent selectable report and health-journal changes. 125-expense browser regression added. Pending CI.
 
 Package follow-up: individual package reference records, explicit lot, expiry and counted units, editing and removal, encrypted workspace/backup validation, preservation across schedule revisions, independent stock counter. Added persistence and schema tests. No clinical or sharing gates lifted.
+
+## Screenshot-led Atelier refinement
+Reviewed ten owner-provided Android screenshots: repeated dark headers, identical tiles, native collection selector, low schedule visibility, empty states and long settings. Compact editorial header, prioritized schedule and journal shortcuts, lighter differentiated tool tiles, custom-styled native collection filter, compact empty states, unified settings glyphs, bounded medicine browse with no nested scroll, explicit unencrypted export label. Existing data model, medical/privacy restrictions, navigation IDs and motion system remain unchanged. Automated layout checks at 320/390/768/1280 and browse pagination added; physical device and deployment verification pending.
