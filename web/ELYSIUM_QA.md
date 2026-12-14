@@ -124,3 +124,6 @@ Main build 83 passed with all 14 explicit update scenarios. Recorded 13 matching
 
 ## MotionCore milestone verification
 State audit run 9 passed 128/128. Recorded 18 additional precisely matched checks including contrast, dashboard and dialog regression coverage. Total 700/1000. The first-launch reduced-motion switch is verified but was not used to close startup rapid-interaction ID 607. Build 84 passed; builds 85–86 pending.
+
+## Lens local workspace and request safety
+Added explicit clear-photo/text control, single-flight camera/OCR operations, stale-result invalidation, object URL cleanup, named file input and grouped controls. Expanded simulated browser media and recognition coverage with compact layout, focus, dark contrast, reduced motion, offline local operations, repeated requests and cleanup. No claim of physical-camera or recognition accuracy. CI pending.

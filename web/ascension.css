@@ -370,3 +370,13 @@ body[data-theme=night] .home-summary .statline>div{background:#142238d9;border-r
 #ascShortcutChoices input{flex-shrink:0;width:18px!important}
 #ascSaveDesign{min-height:46px}
 @media(max-width:360px){.apex-design-preview{padding:15px;grid-template-columns:minmax(0,1fr) 52px}.apex-preview-orb{width:48px;height:48px;border-width:5px}#ascShortcutChoices{grid-template-columns:1fr}}
+
+/* Local inspection workspace: grouped tools with stable visual states. */
+#lensSheet .asc-lens-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;border:1px solid var(--edge);border-radius:16px;background:var(--paper);gap:8px}
+#lensSheet .asc-lens-controls button{min-width:0;min-height:44px;padding:8px;white-space:normal;overflow-wrap:anywhere;color:var(--ink);background:var(--stage)}
+#lensSheet .asc-lens-controls button[aria-pressed=true]{border:2px solid var(--accent);color:var(--ink)}
+#lensSheet .asc-lens-controls button[hidden]{display:none}
+#lensSheet #ascClearPhoto{grid-column:1/-1}
+#lensSheet #lensBarcode:not([hidden]){min-height:44px;width:100%;padding:10px;border:1px solid var(--edge);border-radius:14px;background:var(--stage);color:var(--ink)}
+#lensSheet .ely-lens-note{font-size:12px;color:var(--soft);line-height:1.5;margin:9px 0}
+#lensSheet :is(#lensStatus,#ascLensStatus,#lensBarcodeResult):not(:empty){padding:10px 12px;border-radius:12px;background:var(--apex-surface);line-height:1.5;overflow-wrap:anywhere}
