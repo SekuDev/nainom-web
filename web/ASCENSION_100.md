@@ -94,7 +94,7 @@ Statuses: I = implemented in source in Ascension; E = existing foundation; P = p
 75. Shared appointments — G
 76. Family supply overview — G
 77. Care handover notes — P
-78. Printable medicine information card — P
+78. Printable medicine information card — P (selectable local summary; no sharing)
 79. Caregiver activity history — G
 80. Sharing controls — G
 
