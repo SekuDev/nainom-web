@@ -44,3 +44,6 @@ Builds 58 and 59 passed, including the care-summary correction and picker constr
 
 ## Report recurrence and evidence audit
 Added explicit recurrence labels, sorted time slots, future starts and exclusive version end dates to local example care summaries. Regression test added. Reviewed build 59 passing source assertions and recorded 50 additional regression-coverage entries with named evidence; this does not close other checks for these topics. Formal ledger: 69/1000. Added ELYSIUM_PROGRESS.md to distinguish verification from feature availability. New CI pending.
+
+## Professional copy and visual cleanup
+Removed decorative routine numbering and unnecessary guide prefixes; revised preview, cloud, schedule, privacy, report, and landing copy in plain language. The non-personal-data restriction, encryption status, clinical limits and unreliable background notifications remain explicit. No clinical/privacy gates changed. CI pending.
