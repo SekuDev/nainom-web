@@ -412,3 +412,20 @@ body.asc-privacy #ascPrivacyCurtain strong{font-size:clamp(32px,12vw,48px)}
 body.asc-privacy #ascPrivacyCurtain small{color:#d7e3f5;max-width:280px;line-height:1.5}
 @media(max-width:360px){#vaultLock{padding:14px}#vaultLock form,#vaultSetupForm,#ascRotateForm{padding:11px}}
 @media(prefers-reduced-motion:reduce){#vaultLock *,#ascPrivacyCurtain{animation:none!important;transition:none!important}}
+
+/* Daily record surfaces: legible empty states and keyboard access to summaries. */
+.ely-record-note{display:block;color:var(--soft);font-size:12px;line-height:1.5;margin:9px 0}
+.schedule-empty{padding:18px 14px;border:1px solid var(--edge);border-radius:18px;background:var(--paper);color:var(--ink);text-align:center}
+.schedule-empty p{line-height:1.5;color:var(--soft);margin:8px 0 12px}
+.schedule-empty button{min-height:44px}
+.schedule-empty .empty-mark{margin:0 auto 10px}
+#history .history,#notes .history{padding:12px;border:1px solid var(--edge);border-radius:14px;line-height:1.45;min-width:0}
+#history:focus-visible,#weekBars:focus-visible,#ascStockHistory:focus-visible,.home-summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+#ascStockHistory .asc-row{padding:14px;border-left:3px solid var(--accent)}
+#stockForm .formrow{padding:12px;border:1px solid var(--edge);border-radius:14px;gap:10px}
+#stockForm .formrow input{min-width:0;max-width:100%}
+#packageSheet #packageRows .asc-row{padding:14px;gap:8px}
+#cabinetList[aria-label="Ended medicine schedules"] .medicine-card{border-left:3px solid var(--edge)}
+.journal-controls{padding:12px;border:1px solid var(--edge);border-radius:15px;background:var(--paper)}
+#heat button{min-height:32px}
+@media(max-width:360px){#stockForm .formrow{grid-template-columns:1fr}}

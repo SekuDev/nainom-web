@@ -139,3 +139,6 @@ Dedicated guide audit run 1 passed all 32 scenarios. Recorded 36 precisely match
 
 ## CareVault controls and concealment
 Improved lock and unlock presentation, busy state, passphrase input focus, clear local-account wording, rotation backup disclosure and accessible concealment status. Refused locking during unresolved storage conflicts. Expanded real encrypted empty/populated, compact/dark, keyboard, offline rotation and visibility-transition tests. No independent audit or physical device preview guarantee. New CI pending.
+
+## Daily record and stock history quality
+Added named focusable summaries, separated empty-state and history surfaces, explicit medical scope wording, and single submission guards for stock save/remove. Expanded state tests with real empty/populated workspaces, offline restart, compact/dark empty schedule, repeated route/filter interactions and repeated stock form submissions. CI pending.
