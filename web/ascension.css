@@ -484,3 +484,12 @@ body[data-theme=night] #dock .nav[aria-current=page]{color:var(--ink);outline:1p
 #verifySheet .care-steps{display:grid;gap:10px;padding-left:24px}
 #questionList .care-check{padding:12px;min-height:44px}
 #glossarySheet .care-term{margin-block:8px;padding:12px;border:1px solid var(--edge);border-radius:12px}
+
+/* Final visual audit: bounded, opaque transition surfaces and legible status accents. */
+body[data-theme=night] .dock-lens{background:linear-gradient(150deg,#293950,#1d2b40);border:1px solid #91a8c8}
+body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:var(--ink);padding:5px 9px;border-radius:9px}
+#testSensory{min-height:44px;padding:10px 13px;border-radius:12px}
+#vaultSetupForm{border:1px solid var(--edge);border-radius:17px;background:var(--paper)}
+#vaultSetupForm #enableVault{min-height:44px}
+#ascHealth .sheet-head{padding-bottom:10px;border-bottom:1px solid var(--edge);margin-bottom:12px}
+#storageNotice .ely-record-note{padding:9px 10px;border:1px solid var(--edge);border-radius:10px}

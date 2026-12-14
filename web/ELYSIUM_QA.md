@@ -169,3 +169,6 @@ Added local-only search/filter descriptions, historical version scope, external 
 
 ## Final filter and Lens verification
 State audit 14 passed 261/261; Lens audit 9 passed 72/72. Build 101 passed. Recorded 33 additional matched entries (960/1000). Owner reports physical validation and notarized agency approval; documents not inspected.
+
+## Final motion and external-source verification batch
+Added explicit external-label offline fallback, cancellation scope, feedback limits and compact dark presentation refinements. Added browser checks for route entry/exit, replacement for removed wash, feedback, date contrast and startup states. Pending CI; not counted in advance.

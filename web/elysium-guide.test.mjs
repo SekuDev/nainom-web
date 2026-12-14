@@ -54,6 +54,13 @@ try{
  await check(367,'repeated saving official label stores one bookmark',async()=>{const b=l('#medicineDetails button').filter({hasText:'Save official label link'});await b.click();await b.click();await b.click();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('nainom.web.sample.v1')).ascension.bookmarks.length),1)});
  await closeLabel();
  await check(337,'repeated opening and closing reader resets find and section state',async()=>{await openLabel();await l('#apexLabelFind:enabled').waitFor();await l('#apexLabelFind').fill('Synthetic');await closeLabel();await openLabel();await l('#apexLabelFind:enabled').waitFor();assert.equal(await l('#apexLabelFind').inputValue(),'');assert.equal(await l('.label-section-nav').count(),1);await closeLabel()});
+
+ await check(869,'cancel scope discloses request already sent and does not imply medicine verification',async()=>{assert.equal(await l('#guideCancel').getAttribute('aria-describedby'),'elyCancelScope');assert.match(await tx('#elyCancelScope'),/cannot be recalled.*does not verify a medicine/)});
+ await check(868,'offline interruption cancels pending search and retains local browse',async()=>{await search('Alendronate','delay');await c.setOffline(true);await l('#guideCancel').click();await p.waitForTimeout(650);assert.match(await tx('#guideCount'),/Search cancelled/);assert.match(await tx('#guideList'),/Alendronate/);assert.doesNotMatch(await tx('#guideList'),/Sample source/);await c.setOffline(false)});
+ await search('Alendronate');await openLabel();await l('.label-section-nav').waitFor();
+ await check(358,'external label action explicitly handles offline and keeps reference available',async()=>{await c.setOffline(true);let opened=0;c.on('page',()=>opened++);await l('#fullLabel').click();assert.match(await tx('#elySourceScope'),/Offline. Reconnect.*original leaflet or a pharmacist/);assert.equal(opened,0);assert.match(await l('#fullLabel').getAttribute('href'),new RegExp(id));await c.setOffline(false)});
+ await closeLabel();
+
  assert.deepEqual(errors,[]);
 }catch(e){console.error('ELYSIUM_GUIDE_ERROR',e.stack||e);process.exitCode=1}
 finally{await mkdir('artifacts',{recursive:true});await writeFile('artifacts/elysium-guide.json',JSON.stringify({results,errors},null,2));console.log('ELYSIUM_GUIDE_RESULTS '+JSON.stringify(results));await browser.close()}
