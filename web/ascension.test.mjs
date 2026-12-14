@@ -5,3 +5,6 @@ test('package candidates remain text; calendar generic by default',()=>{const c=
 test('encrypted backup includes extension while legacy remains valid',async()=>{const x=freshAscension();x.expenses.push({id:'a',day:'2026-12-14',title:'Example',centavos:100});const d={meds:[],logs:{},notes:[],ascension:x};const p='example test passphrase';assert.deepEqual(await decryptBackup(await encryptBackup(d,p),p),d)});
 
 test('expiry candidates never truncate a four digit year',()=>{for(const [printed,expected] of [['EXP 12/2028','12/2028'],['EXP 2028-12','2028-12'],['EXP 31/12/2028','31/12/2028'],['EXP DEC 2028','DEC 2028']])assert.deepEqual(packageCandidates(printed).expiry,[expected])});
+
+import {readAscension} from './ascension-data.mjs';
+test('earlier Ascension extensions migrate optional care notes safely',()=>{const x=freshAscension();delete x.careNotes;delete x.lastRotation;delete x.lastVerified;const migrated=readAscension(x);assert.deepEqual(migrated.careNotes,[]);migrated.careNotes.push({id:'a',kind:'allergy',text:'Example only',day:'2026-12-14'});assert.ok(validateAscension(migrated));assert.equal(featureMatches('where is my refill planner',[{title:'Care planner',keywords:'refill'}]).length,1)});
