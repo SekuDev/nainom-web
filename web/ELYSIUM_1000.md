@@ -69,7 +69,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 64. quick actions: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascQuick)
 - [x] 65. quick actions: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascQuick)
 - [x] 66. quick actions: Test empty and populated states. (CI 59–61: engine: date-scoped logs, empty and populated records)
-- [ ] 67. quick actions: Test rapid repeated interaction.
+- [x] 67. quick actions: Test rapid repeated interaction. (state audit run 11: repeated quick-action openings preserve one dialog and its data)
 - [x] 68. quick actions: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascQuick)
 - [x] 69. quick actions: Verify privacy and medical wording. (audit run 5 completed subcheck: quick actions open local care tools with non-clinical scope)
 - [x] 70. quick actions: Add or extend regression coverage. (CI 59: browser: quick tile duplication and health tool)
@@ -81,7 +81,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 76. care agenda: Test empty and populated states. (state audit run 1: agenda summary distinguishes empty workspace and populated care dates)
 - [x] 77. care agenda: Test rapid repeated interaction. (state audit run 1: agenda repeated reopening preserves dates and resets category filters)
 - [x] 78. care agenda: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: .asc-agenda-link)
-- [ ] 79. care agenda: Verify privacy and medical wording.
+- [x] 79. care agenda: Verify privacy and medical wording. (state audit run 11: care agenda explicitly states local dates do not modify medicine schedules)
 - [x] 80. care agenda: Add or extend regression coverage. (CI 59: ascension: local care agenda and hiding)
 - [x] 81. empty schedule: Refine visual hierarchy and spacing. (state audit run 10: empty schedule has distinct padded surface and full-height action)
 - [x] 82. empty schedule: Verify accessible names and keyboard focus. (state audit run 10: empty schedule has named group and focusable add action)
@@ -273,7 +273,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 264. care notes: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascCareNotes)
 - [x] 265. care notes: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascCareNotes)
 - [x] 266. care notes: Test empty and populated states. (CI 59–61: ascension: default empty measurements and populated correction)
-- [ ] 267. care notes: Test rapid repeated interaction.
+- [x] 267. care notes: Test rapid repeated interaction. (state audit run 11: repeated care-note submission stores one note)
 - [x] 268. care notes: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascCareNotes)
 - [x] 269. care notes: Verify privacy and medical wording. (audit run 2: #ascHealth explicitly states suspected effect does not establish)
 - [x] 270. care notes: Add or extend regression coverage. (verified CI 49)
@@ -306,7 +306,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 297. print report: Test rapid repeated interaction. (audit run 5 completed subcheck: report close and reopen resets optional categories)
 - [x] 298. print report: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascReportConfirm)
 - [x] 299. print report: Verify privacy and medical wording. (state audit run 1: printed care summary warns copies may leave local protection)
-- [ ] 300. print report: Add or extend regression coverage.
+- [x] 300. print report: Add or extend regression coverage. (state audit run 11: print report prevents duplicate output and removes temporary article after print)
 
 ## Explore
 - [x] 301. medicine directory: Refine visual hierarchy and spacing. (passing audit: medicine browse rows have a consistent reading rhythm)
@@ -926,10 +926,10 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 903. appointment form: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascAppointmentForm)
 - [x] 904. appointment form: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascAppointmentForm)
 - [x] 905. appointment form: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascAppointmentForm)
-- [ ] 906. appointment form: Test empty and populated states.
-- [ ] 907. appointment form: Test rapid repeated interaction.
+- [x] 906. appointment form: Test empty and populated states. (state audit run 11: appointment form initializes with valid date/time in empty and populated workspaces)
+- [x] 907. appointment form: Test rapid repeated interaction. (state audit run 11: repeated appointment submission creates exactly one record)
 - [x] 908. appointment form: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascAppointmentForm)
-- [ ] 909. appointment form: Verify privacy and medical wording.
+- [x] 909. appointment form: Verify privacy and medical wording. (state audit run 11: appointment form explicitly does not book visits or create reminders)
 - [x] 910. appointment form: Add or extend regression coverage. (verified CI 49)
 - [x] 911. expense form: Refine visual hierarchy and spacing. (composition audit run 7: expense form uses a padded panel and dedicated save action)
 - [x] 912. expense form: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascExpenseForm)
@@ -937,9 +937,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 914. expense form: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascExpenseForm)
 - [x] 915. expense form: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascExpenseForm)
 - [x] 916. expense form: Test empty and populated states. (CI 59–61: browser: empty appointment list then created and corrected appointment)
-- [ ] 917. expense form: Test rapid repeated interaction.
+- [x] 917. expense form: Test rapid repeated interaction. (state audit run 11: repeated expense submission creates exactly one record)
 - [x] 918. expense form: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascExpenseForm)
-- [ ] 919. expense form: Verify privacy and medical wording.
+- [x] 919. expense form: Verify privacy and medical wording. (state audit run 11: expense form distinguishes local records from payment or insurance claims)
 - [x] 920. expense form: Add or extend regression coverage. (verified CI 49)
 - [x] 921. calendar picker: Refine visual hierarchy and spacing. (composition audit run 7: calendar month navigation separated from date cells)
 - [x] 922. calendar picker: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascDatePicker)
@@ -947,27 +947,27 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 924. calendar picker: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascDatePicker)
 - [x] 925. calendar picker: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascDatePicker)
 - [x] 926. calendar picker: Test empty and populated states. (CI 59–61: browser: new expense and 125-entry pagination fixture)
-- [ ] 927. calendar picker: Test rapid repeated interaction.
+- [x] 927. calendar picker: Test rapid repeated interaction. (state audit run 11: repeated calendar apply dispatches one change and closes picker)
 - [x] 928. calendar picker: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascDatePicker)
-- [ ] 929. calendar picker: Verify privacy and medical wording.
+- [x] 929. calendar picker: Verify privacy and medical wording. (state audit run 11: calendar picker states that selection is not a dosing recommendation)
 - [x] 930. calendar picker: Add or extend regression coverage. (verified CI 59)
 - [x] 931. clock picker: Refine visual hierarchy and spacing. (composition audit run 7: clock value has a separate prominent reading surface)
 - [x] 932. clock picker: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascTimePicker)
 - [x] 933. clock picker: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascTimePicker)
 - [x] 934. clock picker: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascTimePicker)
 - [x] 935. clock picker: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascTimePicker)
-- [ ] 936. clock picker: Test empty and populated states.
-- [ ] 937. clock picker: Test rapid repeated interaction.
+- [x] 936. clock picker: Test empty and populated states. (state audit run 11: clock initializes independently of existing appointments)
+- [x] 937. clock picker: Test rapid repeated interaction. (state audit run 11: repeated clock apply dispatches one change and preserves chosen time)
 - [x] 938. clock picker: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascTimePicker)
-- [ ] 939. clock picker: Verify privacy and medical wording.
+- [x] 939. clock picker: Verify privacy and medical wording. (state audit run 11: clock picker explicitly records user-selected time without recommending dosing)
 - [x] 940. clock picker: Add or extend regression coverage. (verified CI 59)
 - [x] 941. measurement form: Refine visual hierarchy and spacing. (composition audit run 7: measurement entry retains a dedicated save action)
 - [x] 942. measurement form: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascHealthForm)
 - [x] 943. measurement form: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascHealthForm)
 - [x] 944. measurement form: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascHealthForm)
 - [x] 945. measurement form: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascHealthForm)
-- [ ] 946. measurement form: Test empty and populated states.
-- [ ] 947. measurement form: Test rapid repeated interaction.
+- [x] 946. measurement form: Test empty and populated states. (state audit run 11: measurement form supports empty and populated journals with default unit)
+- [x] 947. measurement form: Test rapid repeated interaction. (state audit run 11: repeated measurement submission records one entered value)
 - [x] 948. measurement form: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascHealthForm)
 - [x] 949. measurement form: Verify privacy and medical wording. (audit run 2: #ascHealth explicitly states does not interpret readings)
 - [x] 950. measurement form: Add or extend regression coverage. (verified CI 50)
@@ -977,7 +977,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 954. family workspace: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascProfileForm)
 - [x] 955. family workspace: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascProfileForm)
 - [x] 956. family workspace: Test empty and populated states. (CI 59–61: browser: measurement add, edit and cancel)
-- [ ] 957. family workspace: Test rapid repeated interaction.
+- [x] 957. family workspace: Test rapid repeated interaction. (state audit run 11: repeated family task submission creates one isolated task)
 - [x] 958. family workspace: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascProfileForm)
 - [x] 959. family workspace: Verify privacy and medical wording. (audit run 2: #ascFamily explicitly states Do not add personal health information)
 - [x] 960. family workspace: Add or extend regression coverage. (verified CI 54)
@@ -987,7 +987,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 964. agenda filter: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascReminder .ely-family-filter)
 - [x] 965. agenda filter: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascReminder .ely-family-filter)
 - [x] 966. agenda filter: Test empty and populated states. (CI 59–61: browser: empty and populated isolated profiles)
-- [ ] 967. agenda filter: Test rapid repeated interaction.
+- [x] 967. agenda filter: Test rapid repeated interaction. (state audit run 11: repeated agenda filters restore original list and selected categories)
 - [x] 968. agenda filter: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascReminder .ely-family-filter)
 - [x] 969. agenda filter: Verify privacy and medical wording. (audit run 2: #ascReminder explicitly states hiding an item does not change its date)
 - [x] 970. agenda filter: Add or extend regression coverage. (verified CI 55)
@@ -1001,16 +1001,16 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 978. calendar export: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #elyCalendarDays)
 - [x] 979. calendar export: Verify privacy and medical wording. (state audit run 1: calendar export is generic by default and discloses name-sharing risk)
 - [x] 980. calendar export: Add or extend regression coverage. (verified CI 51)
-- [ ] 981. notification test: Refine visual hierarchy and spacing.
+- [x] 981. notification test: Refine visual hierarchy and spacing. (state audit run 11: notification test uses separated full-height action)
 - [x] 982. notification test: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascTestNotification)
 - [x] 983. notification test: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascTestNotification)
 - [x] 984. notification test: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascTestNotification)
 - [x] 985. notification test: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascTestNotification)
 - [x] 986. notification test: Test empty and populated states. (CI 59–61: calendar unit tests: generic populated export and no eligible events)
 - [x] 987. notification test: Test rapid repeated interaction. (passing audit: rapid notification taps produce a single permission request and closing cancels stale delivery)
-- [ ] 988. notification test: Check offline or unavailable-service behavior where applicable.
+- [x] 988. notification test: Check offline or unavailable-service behavior where applicable. (state audit run 11: unavailable notification API offline gives explicit fallback without creating schedule)
 - [x] 989. notification test: Verify privacy and medical wording. (audit run 2: #ascReminder explicitly states Scheduled background push is not available)
-- [ ] 990. notification test: Add or extend regression coverage.
+- [x] 990. notification test: Add or extend regression coverage. (state audit runs 2 and 11: notification permission, duplicate-request, cancel and offline unavailable regression)
 - [x] 991. report selection: Refine visual hierarchy and spacing. (composition audit run 7: report selection separates each optional category)
 - [x] 992. report selection: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascReport fieldset)
 - [x] 993. report selection: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascReport fieldset)

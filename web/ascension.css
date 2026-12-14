@@ -435,3 +435,22 @@ body.asc-privacy #ascPrivacyCurtain small{color:#d7e3f5;max-width:280px;line-hei
 #ascTestNotification{min-height:44px;margin:8px 0 14px;padding:10px 14px}
 #ascDiagnosticList .asc-row{padding:13px;border-left:3px solid var(--edge)}
 #ascPicker .ely-form-note{margin-top:12px}
+
+/* Shared presentation: distinct accessible groups and stable header geometry. */
+.ely-appearance-group>.ely-form-note{margin:8px 0 12px}
+.ely-appearance-group .setting-segment,.foundation-access .setting-segment{padding:4px;gap:4px}
+.ely-appearance-group .setting-segment button,.foundation-access .setting-segment button{min-height:44px;padding:8px;white-space:normal;min-width:0}
+.ely-appearance-group .setting-segment button:focus-visible,.foundation-access .setting-segment button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#ascCustomize .apex-list-filter{padding:10px 12px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;margin:10px 0}
+#ascCustomize .apex-list-filter select{min-height:44px}
+.cinema-app-header .page-heading{display:grid;gap:5px;min-width:0}
+.cinema-app-header .page-heading #title{line-height:1.15;margin:0;overflow-wrap:anywhere;color:var(--ink)}
+.cinema-app-header .header-actions .round{border:1px solid var(--edge);background:var(--paper);color:var(--ink)}
+.cinema-app-header .header-actions .round svg,#dock .nav svg{width:22px;height:22px;flex-shrink:0}
+#dock .nav{gap:4px}
+body[data-theme=night] #dock .nav{color:var(--ink)}
+body[data-theme=night] #dock .nav[aria-current=page]{color:var(--ink);outline:1px solid var(--edge);outline-offset:-2px}
+#appIntro .intro-stage{flex-shrink:0;max-width:calc(100vw - 40px)}
+#appIntro .ely-dedication{margin:8px 0 0;color:#e1e8fa}
+#appIntro .launch-line{margin-top:18px}
+@media(max-width:380px){.ely-appearance-group .setting-row{flex-wrap:wrap}.ely-appearance-group .setting-control{flex:1 1 100%;min-width:0}.ely-appearance-group .setting-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
