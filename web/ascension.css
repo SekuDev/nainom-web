@@ -395,3 +395,20 @@ body[data-theme=night] .home-summary .statline>div{background:#142238d9;border-r
 #verifySheet .care-steps{padding:14px 14px 14px 32px;background:var(--paper);border:1px solid var(--edge);border-radius:16px}
 #questionsSheet .care-check{margin:7px 0;padding:12px;border:1px solid var(--edge);border-radius:13px}
 #glossarySheet .care-term{margin:7px 0;padding:12px;border:1px solid var(--edge);border-radius:13px}
+
+/* CareVault: separate the lock, recovery and passphrase controls from ordinary care tools. */
+#vaultLock{padding:20px;max-width:min(440px,calc(100vw - 24px));background:var(--paper);color:var(--ink)}
+#vaultLock h2{line-height:1.2;margin:12px 0;overflow-wrap:anywhere}
+#vaultLock p,#vaultLock small{line-height:1.5;color:var(--soft)}
+#vaultLock .ely-vault-status{padding:10px 13px;border:1px solid var(--edge);border-radius:13px;background:var(--stage);color:var(--ink);font-weight:650}
+#vaultLock form,#vaultSetupForm,#ascRotateForm{padding:14px;border:1px solid var(--edge);border-radius:17px;background:var(--paper);gap:12px}
+#vaultLock input,#vaultSetupForm input:not([type=checkbox]),#ascRotateForm input{min-width:0;max-width:100%;color:var(--ink);background:var(--paper)}
+#vaultLock :is(input,button),#enableVault,#ascRotate,#lockVault{min-height:44px}
+#vaultDetail{padding:14px;border:1px solid var(--edge);border-left:3px solid var(--accent);border-radius:15px}
+.ely-lock-note,.ely-rotate-note{display:block;line-height:1.5;color:var(--soft);margin:8px 0}
+#vaultLock :is(input,button):focus-visible,#ascRotateForm :is(input,button):focus-visible,#lockVault:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.asc-privacy #ascPrivacyCurtain{padding:24px;text-align:center;box-sizing:border-box;overflow-wrap:anywhere}
+body.asc-privacy #ascPrivacyCurtain strong{font-size:clamp(32px,12vw,48px)}
+body.asc-privacy #ascPrivacyCurtain small{color:#d7e3f5;max-width:280px;line-height:1.5}
+@media(max-width:360px){#vaultLock{padding:14px}#vaultLock form,#vaultSetupForm,#ascRotateForm{padding:11px}}
+@media(prefers-reduced-motion:reduce){#vaultLock *,#ascPrivacyCurtain{animation:none!important;transition:none!important}}

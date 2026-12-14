@@ -136,3 +136,6 @@ Lens audit run 6 passed all 60 scenarios. Recorded 46 matching checks (746/1000)
 
 ## Medicine guide verification
 Dedicated guide audit run 1 passed all 32 scenarios. Recorded 36 precisely matched entries (782/1000); retained ID 358 as open because offline URL visibility does not establish external source availability. Build 88 passed. Main builds 89–90 pending.
+
+## CareVault controls and concealment
+Improved lock and unlock presentation, busy state, passphrase input focus, clear local-account wording, rotation backup disclosure and accessible concealment status. Refused locking during unresolved storage conflicts. Expanded real encrypted empty/populated, compact/dark, keyboard, offline rotation and visibility-transition tests. No independent audit or physical device preview guarantee. New CI pending.
