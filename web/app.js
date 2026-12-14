@@ -3,7 +3,7 @@ import {motionAllowed,animateSafe,routeMotion,feedbackMotion,initVisualMotion,ca
 import {dayKey,shift,logKey,schedule,validate,progress,validStock,stockLevel,weeklyRecords,repeatLabel,upcomingDates,stockDates,rollDate,dayNumber,doseTimes,hasScheduleRecords,supplyOverview,scheduleEnded,progressForSlots,recordedDays} from './engine.mjs';
 import {encryptBackup,decryptBackup,validateBackup,canAppendRecord} from './backup.mjs';
 import {isVault,createVault,unlockVault,sealVault} from './vault.mjs';
-import {freshAscension,readAscension,validPackageEntries,cabinetMatches} from './ascension-data.mjs';
+import {freshAscension,readAscension,validPackageEntries,cabinetMatches,validateSafetyProfile} from './ascension-data.mjs';
 import {initAscension} from './ascension.mjs';
 let ascensionUI=null,medicineIntelligence=null;const localMetrics={lastRenderMs:null,renderCount:0};
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
@@ -209,7 +209,7 @@ initOnline({getPreferences:()=>({theme:state.theme,motion:state.motion}),applyPr
 import {initGuide} from './guide.mjs';
 import {initMedicineIntelligence,identifyMedicine,reviewDose} from './medicine-intelligence.mjs';
 initGuide({identify:identifyMedicine,openOffline:name=>medicineIntelligence?.openProfile(name),addSample:name=>{navigate('cabinet');editor();const f=$('#medForm');f.elements.name.value=('Example: '+name).slice(0,80);f.elements.dose.value='';f.elements.time.value='';f.elements.dose.focus()}});
-medicineIntelligence=initMedicineIntelligence({getRecords:()=>state.meds,openEditor:name=>{navigate('cabinet');editor();const f=$('#medForm');f.elements.name.value=name;f.elements.dose.value='';f.elements.time.value='';medicineIntelligence?.refreshEditor();f.elements.dose.focus()},today:dayKey,isLocked:()=>!!vaultEnvelope&&!vaultSession||storageIssue==='unreadable'||storageIssue==='conflict',getSecurity:()=>({encrypted:!!vaultEnvelope,backup:state.ascension.lastBackup,verified:state.ascension.lastVerified,rotation:state.ascension.lastRotation})});
+medicineIntelligence=initMedicineIntelligence({getRecords:()=>state.meds,getLogs:()=>state.logs,getSafetyProfile:()=>state.ascension.safetyProfile,saveSafetyProfile:async p=>{if(!mayChangeCare()||!validateSafetyProfile(p))return false;state.ascension.safetyProfile=p;const ok=await save();render();return ok},openEditor:name=>{navigate('cabinet');editor();const f=$('#medForm');f.elements.name.value=name;f.elements.dose.value='';f.elements.time.value='';medicineIntelligence?.refreshEditor();f.elements.dose.focus()},today:dayKey,isLocked:()=>!!vaultEnvelope&&!vaultSession||storageIssue==='unreadable'||storageIssue==='conflict',getSecurity:()=>({encrypted:!!vaultEnvelope,backup:state.ascension.lastBackup,verified:state.ascension.lastVerified,rotation:state.ascension.lastRotation})});
 document.querySelectorAll('[data-close-sheet]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.closeSheet==='backupSheet'&&backupBusy||b.dataset.closeSheet==='ascSecurity'&&vaultBusy)return;document.getElementById(b.dataset.closeSheet).close()}));
 
 // Optional calendar and filters; preserve the primary daily workflow.
