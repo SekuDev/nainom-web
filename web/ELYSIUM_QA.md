@@ -109,3 +109,6 @@ State audit run 6 passed 91/91, including 21 new matched route and keyboard chec
 
 ## Repair page verification
 State audit run 7 passed all 99 scenarios, including the eight newly scoped repair checks: keyboard focus, compact layout, dark contrast, reduced motion, clear wording, offline cache preservation, and single-flight repair. Recorded 8 additional verified checklist entries (656/1000). Main builds 80 and 81 pending.
+
+## UpdateCore reliability
+Improved update controls, focus restoration, busy announcements, compact reading surfaces and wording distinguishing app updates from medical instructions. Extended real worker update test with offline checks, repeated requests, action focus, 320px layout, dark contrast, reduced motion, single activation, and cached new-release verification. New CI pending; no additional checks recorded.

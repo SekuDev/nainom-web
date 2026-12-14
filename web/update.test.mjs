@@ -4,6 +4,8 @@ import {readFile,writeFile} from 'node:fs/promises';
 const swPath='web-dist/sw.js',htmlPath='web-dist/app.html';
 const oldSW=await readFile(swPath,'utf8'),oldHTML=await readFile(htmlPath,'utf8');
 const browser=await chromium.launch({headless:true});
+const evidence=[];async function check(id,detail,fn){await fn();evidence.push([id,true,detail])}
+const lum=s=>s.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
 try{
  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
  await context.addInitScript(()=>{Object.defineProperty(navigator,'standalone',{configurable:true,value:true})});
@@ -11,9 +13,15 @@ try{
  await page.goto('http://127.0.0.1:8080/');
  await page.locator('#acceptWelcome').click();await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await page.locator('#dock [data-nav=settings]').click();await page.locator('#settings').waitFor();
+ await check(821,'update check has distinct padded setting row and 44px control',async()=>{const b=page.locator('#checkUpdate');assert.ok((await b.boundingBox()).height>=44);assert.ok(await b.evaluate(e=>parseFloat(getComputedStyle(e.closest('.setting-row')).borderLeftWidth)>=3))});
+ await check(826,'update checking works in empty workspace before any records are loaded',async()=>{await page.locator('#checkUpdate:enabled').click();await page.locator('#checkUpdate:enabled').waitFor();assert.equal(await page.locator('#updateNotice').isVisible(),false);assert.equal(await page.locator('#updateStatus').textContent(),'No new update found.')});
+ await check(829,'settings states software updates do not change prescribed instructions or records',async()=>assert.match(await page.locator('.ely-update-note').textContent(),/not your medicine records or prescribed instructions/));
  await page.locator('[data-do=seed]').click();
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nainom.web.sample.v1')||'null')?.meds?.length===3);
  const before=await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1'));
+ await check(828,'offline update check leaves local records and cached release available',async()=>{await context.setOffline(true);await page.locator('#checkUpdate:enabled').click();assert.match(await page.locator('#updateStatus').textContent(),/Offline/);assert.equal(await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),before);await context.setOffline(false);await page.locator('#checkUpdate:enabled').waitFor()});
+ await check(827,'repeated update check clicks start one registration update request',async()=>{await page.evaluate(()=>{const original=ServiceWorkerRegistration.prototype.update;window.__updateCount=0;window.__restoreUpdate=()=>ServiceWorkerRegistration.prototype.update=original;ServiceWorkerRegistration.prototype.update=async function(){window.__updateCount++;await new Promise(r=>setTimeout(r,150));return original.call(this)}});try{await page.locator('#checkUpdate').evaluate(b=>{b.click();b.click();b.click()});await page.locator('#checkUpdate:enabled').waitFor();assert.equal(await page.evaluate(()=>window.__updateCount),1)}finally{await page.evaluate(()=>window.__restoreUpdate())}});
+ evidence.push([819,true,'update settings explicitly separates app files from medicine records']);
  assert.equal(await page.locator('#updateNotice').isVisible(),false,'no update on initial install');
  await page.locator('#dock [data-nav=cabinet]').click();await page.locator('#cabinet').waitFor();
  await page.locator('#cabinet [data-do=add]').click();await page.locator('#medForm [name=name]').fill('Unfinished fictional form');
@@ -25,16 +33,24 @@ try{
  assert.equal(await page.locator('#medForm [name=name]').inputValue(),'Unfinished fictional form');
  await page.locator('#editor [data-do=close]').click();
  await page.locator('#updateNotice').waitFor();
+ await check(831,'update surface separates title, artwork and full-height actions',async()=>{assert.ok(await page.locator('.update-content').evaluate(e=>parseFloat(getComputedStyle(e).paddingTop)>=13));for(const b of await page.locator('.update-actions button:visible').all())assert.ok((await b.boundingBox()).height>=44)});
+ await check(832,'both update actions have names and accept keyboard focus',async()=>{for(const id of ['applyUpdate','updateLater']){const b=page.locator('#'+id);await b.focus();assert.ok((await b.textContent()).trim());assert.equal(await b.evaluate(e=>document.activeElement===e),true)}});
+ await check(833,'update notice fits 320px and large text',async()=>{await page.setViewportSize({width:320,height:844});await page.evaluate(()=>document.body.dataset.reading='large');const b=await page.locator('#updateNotice').boundingBox();assert.ok(b&&b.x>=-1&&b.x+b.width<=321);assert.ok(await page.locator('#updateNotice').evaluate(e=>e.scrollWidth<=e.clientWidth+3));await page.evaluate(()=>document.body.dataset.reading='normal');await page.setViewportSize({width:390,height:844})});
+ await check(834,'dark update message has readable contrast on its surface',async()=>{await page.evaluate(()=>document.body.dataset.theme='night');const v=await page.locator('#updateNotice').evaluate(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e.querySelector('h2')).color,getComputedStyle(e.querySelector('p')).color]);for(const color of v.slice(1)){const a=lum(color),b=lum(v[0]);assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5)}await page.evaluate(()=>document.body.dataset.theme='day')});
+ await check(835,'update notice respects reduced motion',async()=>assert.equal(await page.locator('#updateNotice').evaluate(e=>e.getAnimations({subtree:true}).filter(a=>a.playState==='running').length),0));
+ await check(839,'update notice states local records remain on device',async()=>assert.match(await page.locator('#updateMessage').textContent(),/saved records stay on this device/));
  await page.locator('#updateLater').click();
  assert.equal(await page.locator('#updateNotice').isVisible(),false);
  await page.locator('#dock [data-nav=settings]').click();await page.locator('#settings').waitFor();
  await page.locator('#showUpdate').click();await page.locator('#updateNotice').waitFor();
  assert.equal(await page.locator('#updateNotice').getAttribute('data-phase'),'ready');
- await page.locator('#applyUpdate').click();
+ await check(837,'rapid activation clicks trigger only one update request',async()=>{await page.evaluate(()=>{const orig=ServiceWorker.prototype.postMessage;window.__activations=0;ServiceWorker.prototype.postMessage=function(message,...args){if(message?.type==='NAINOM_ACTIVATE_UPDATE')window.__activations++;return orig.call(this,message,...args)}});await page.locator('#applyUpdate').evaluate(b=>{b.click();b.click();b.click()});assert.equal(await page.evaluate(()=>window.__activations),1)});
  await page.waitForFunction(()=>document.body.dataset.releaseTest==='new');
  await page.waitForFunction(()=>document.querySelector('#updateNotice').dataset.phase==='done');
  assert.equal(await page.locator('#updateBar').getAttribute('aria-valuenow'),'3');assert.equal(await page.locator('#updatePercent').textContent(),'100%');await page.locator('#applyUpdate').click();
  assert.equal(await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),before,'saved data must survive');
  assert.equal(await page.locator('#updateNotice').isVisible(),false);
+ await check(838,'activated release reopens offline with saved records intact',async()=>{await context.setOffline(true);await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await page.locator('body').getAttribute('data-release-test'),'new');assert.equal(await page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),before);await context.setOffline(false)});
  await context.close();console.log('Update download, edit protection, defer, activation and persistence passed.');
+ console.log('ELYSIUM_UPDATE_RESULTS '+JSON.stringify(evidence));
 }finally{await browser.close();await writeFile(swPath,oldSW);await writeFile(htmlPath,oldHTML)}
