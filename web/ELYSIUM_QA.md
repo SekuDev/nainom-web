@@ -67,3 +67,6 @@ The audit now samples actual screenshot backgrounds beneath visible text against
 
 ## Empty/populated state and durable offline checks
 Added a separate state audit using two independently validated browser fixtures, including empty and populated care screens, repeated interactions, transparent source/privacy wording, and actual offline creation and reload of local entries. Explicit dialog initialization prevents a late close event leaving stale edit state. No additional checks recorded before results.
+
+## 50% quality milestone
+Recorded 47 individually completed, scoped checks from audit run 5 and 37 new passes from state audit run 1 (40/40). Excluded IDs 89,116,126,267 from run 5 because their checks were insufficiently aligned; counted 126 only from independent empty/populated fixture evidence. Total 509/1000. Run 5 did not pass overall: a glossary assertion left its dialog open, preventing remaining tests. Added reliable native toggle waits and finally cleanup, corrected several check mappings, and further refined dark progress readability. Full latest CI pending. No release or clinical-readiness claim.

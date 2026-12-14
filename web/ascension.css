@@ -216,3 +216,8 @@ body[data-theme=night] .asc-sheet form label{color:#dce6f7}
 body[data-theme=night] .apex-date-rail .day:not(.selected){color:#eef3ff;background:#26354d}
 body[data-theme=night] .apex-date-rail .day span{color:#dce6fa}
 body[data-theme=night] #heat button:not(.marked){color:#d4def1;background:#26354d}
+
+/* Keep the dark progress instrument readable over its illuminated artwork. */
+body[data-theme=night] .home-summary .instrument{filter:none}
+body[data-theme=night] .home-summary .instrument-copy{background:#172743e6;border-radius:50%;box-shadow:0 0 12px #17274380;color:#fff}
+body[data-theme=night] .home-summary .statline>div{background:#142238d9;border-radius:10px;padding:5px 2px}

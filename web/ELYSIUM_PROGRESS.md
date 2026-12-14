@@ -1,7 +1,7 @@
 # Elysium release progress
 
-- Formal checklist: 425/1000 (42.5%); 575 open.
-- Target: 500/1000 (50%).
-- Audit run 4: 320/347 scoped checks passed; 103 additional passes recorded. https://github.com/SekuDev/nainom-web/actions/runs/49310983158
-- Dark-mode contrast refinements, dialog lifecycle guards and additional interaction checks committed; latest retest pending. Offline evidence concerns local surfaces available after actual cached reload, not clinical reliability or background reminder delivery.
-- Device testing and independent medical/security review remain necessary.
+- Formal checklist: 509/1000 (50.9%); 491 open.
+- User milestone: 500/1000 (50%) reached.
+- Audit run 4: 103 additional checks recorded. Audit run 5: 47 independently completed subchecks recorded, excluding four misaligned or insufficiently scoped checks; the run stopped after a glossary test failed to close its dialog, so the overall run did not pass. https://github.com/SekuDev/nainom-web/actions/runs/49312752173
+- State audit run 1: 40/40 passed, 37 newly recorded checks. https://github.com/SekuDev/nainom-web/actions/runs/49313229823
+- Latest fixes and full regression suite still require confirmation. The count measures scoped quality evidence, not clinical certification, finished feature percentage, or readiness for personal health records.
