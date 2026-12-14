@@ -1,0 +1,1023 @@
+# Elysium: 1,000-point improvement backlog
+
+Based on the Android recording and subsequent Apex changes. These are scoped improvement and verification tasks, not 1,000 shipped features. Each remains open until implementation and verification evidence exists. Some checks may be inapplicable and must be documented rather than counted as completed. No clinical or privacy gates are lifted.
+
+## Daily care
+- [ ] 1. greeting: Refine visual hierarchy and spacing.
+- [ ] 2. greeting: Verify accessible names and keyboard focus.
+- [ ] 3. greeting: Check 320px and large-text layout.
+- [ ] 4. greeting: Check dark theme contrast.
+- [ ] 5. greeting: Verify reduced-motion behavior.
+- [ ] 6. greeting: Test empty and populated states.
+- [ ] 7. greeting: Test rapid repeated interaction.
+- [ ] 8. greeting: Check offline or unavailable-service behavior where applicable.
+- [ ] 9. greeting: Verify privacy and medical wording.
+- [ ] 10. greeting: Add or extend regression coverage.
+- [ ] 11. progress instrument: Refine visual hierarchy and spacing.
+- [ ] 12. progress instrument: Verify accessible names and keyboard focus.
+- [ ] 13. progress instrument: Check 320px and large-text layout.
+- [ ] 14. progress instrument: Check dark theme contrast.
+- [ ] 15. progress instrument: Verify reduced-motion behavior.
+- [ ] 16. progress instrument: Test empty and populated states.
+- [ ] 17. progress instrument: Test rapid repeated interaction.
+- [ ] 18. progress instrument: Check offline or unavailable-service behavior where applicable.
+- [ ] 19. progress instrument: Verify privacy and medical wording.
+- [ ] 20. progress instrument: Add or extend regression coverage.
+- [ ] 21. date rail: Refine visual hierarchy and spacing.
+- [ ] 22. date rail: Verify accessible names and keyboard focus.
+- [ ] 23. date rail: Check 320px and large-text layout.
+- [ ] 24. date rail: Check dark theme contrast.
+- [ ] 25. date rail: Verify reduced-motion behavior.
+- [ ] 26. date rail: Test empty and populated states.
+- [ ] 27. date rail: Test rapid repeated interaction.
+- [ ] 28. date rail: Check offline or unavailable-service behavior where applicable.
+- [ ] 29. date rail: Verify privacy and medical wording.
+- [ ] 30. date rail: Add or extend regression coverage.
+- [ ] 31. schedule filter: Refine visual hierarchy and spacing.
+- [ ] 32. schedule filter: Verify accessible names and keyboard focus.
+- [ ] 33. schedule filter: Check 320px and large-text layout.
+- [ ] 34. schedule filter: Check dark theme contrast.
+- [ ] 35. schedule filter: Verify reduced-motion behavior.
+- [ ] 36. schedule filter: Test empty and populated states.
+- [ ] 37. schedule filter: Test rapid repeated interaction.
+- [ ] 38. schedule filter: Check offline or unavailable-service behavior where applicable.
+- [ ] 39. schedule filter: Verify privacy and medical wording.
+- [ ] 40. schedule filter: Add or extend regression coverage.
+- [ ] 41. next dose: Refine visual hierarchy and spacing.
+- [ ] 42. next dose: Verify accessible names and keyboard focus.
+- [ ] 43. next dose: Check 320px and large-text layout.
+- [ ] 44. next dose: Check dark theme contrast.
+- [ ] 45. next dose: Verify reduced-motion behavior.
+- [ ] 46. next dose: Test empty and populated states.
+- [ ] 47. next dose: Test rapid repeated interaction.
+- [ ] 48. next dose: Check offline or unavailable-service behavior where applicable.
+- [ ] 49. next dose: Verify privacy and medical wording.
+- [ ] 50. next dose: Add or extend regression coverage.
+- [ ] 51. dose history: Refine visual hierarchy and spacing.
+- [ ] 52. dose history: Verify accessible names and keyboard focus.
+- [ ] 53. dose history: Check 320px and large-text layout.
+- [ ] 54. dose history: Check dark theme contrast.
+- [ ] 55. dose history: Verify reduced-motion behavior.
+- [ ] 56. dose history: Test empty and populated states.
+- [ ] 57. dose history: Test rapid repeated interaction.
+- [ ] 58. dose history: Check offline or unavailable-service behavior where applicable.
+- [ ] 59. dose history: Verify privacy and medical wording.
+- [ ] 60. dose history: Add or extend regression coverage.
+- [ ] 61. quick actions: Refine visual hierarchy and spacing.
+- [ ] 62. quick actions: Verify accessible names and keyboard focus.
+- [ ] 63. quick actions: Check 320px and large-text layout.
+- [ ] 64. quick actions: Check dark theme contrast.
+- [ ] 65. quick actions: Verify reduced-motion behavior.
+- [ ] 66. quick actions: Test empty and populated states.
+- [ ] 67. quick actions: Test rapid repeated interaction.
+- [ ] 68. quick actions: Check offline or unavailable-service behavior where applicable.
+- [ ] 69. quick actions: Verify privacy and medical wording.
+- [ ] 70. quick actions: Add or extend regression coverage.
+- [ ] 71. care agenda: Refine visual hierarchy and spacing.
+- [ ] 72. care agenda: Verify accessible names and keyboard focus.
+- [ ] 73. care agenda: Check 320px and large-text layout.
+- [ ] 74. care agenda: Check dark theme contrast.
+- [ ] 75. care agenda: Verify reduced-motion behavior.
+- [ ] 76. care agenda: Test empty and populated states.
+- [ ] 77. care agenda: Test rapid repeated interaction.
+- [ ] 78. care agenda: Check offline or unavailable-service behavior where applicable.
+- [ ] 79. care agenda: Verify privacy and medical wording.
+- [ ] 80. care agenda: Add or extend regression coverage.
+- [ ] 81. empty schedule: Refine visual hierarchy and spacing.
+- [ ] 82. empty schedule: Verify accessible names and keyboard focus.
+- [ ] 83. empty schedule: Check 320px and large-text layout.
+- [ ] 84. empty schedule: Check dark theme contrast.
+- [ ] 85. empty schedule: Verify reduced-motion behavior.
+- [ ] 86. empty schedule: Test empty and populated states.
+- [ ] 87. empty schedule: Test rapid repeated interaction.
+- [ ] 88. empty schedule: Check offline or unavailable-service behavior where applicable.
+- [ ] 89. empty schedule: Verify privacy and medical wording.
+- [ ] 90. empty schedule: Add or extend regression coverage.
+- [ ] 91. supply dates: Refine visual hierarchy and spacing.
+- [ ] 92. supply dates: Verify accessible names and keyboard focus.
+- [ ] 93. supply dates: Check 320px and large-text layout.
+- [ ] 94. supply dates: Check dark theme contrast.
+- [ ] 95. supply dates: Verify reduced-motion behavior.
+- [ ] 96. supply dates: Test empty and populated states.
+- [ ] 97. supply dates: Test rapid repeated interaction.
+- [ ] 98. supply dates: Check offline or unavailable-service behavior where applicable.
+- [ ] 99. supply dates: Verify privacy and medical wording.
+- [ ] 100. supply dates: Add or extend regression coverage.
+
+## Medicine cabinet
+- [ ] 101. search: Refine visual hierarchy and spacing.
+- [ ] 102. search: Verify accessible names and keyboard focus.
+- [ ] 103. search: Check 320px and large-text layout.
+- [ ] 104. search: Check dark theme contrast.
+- [ ] 105. search: Verify reduced-motion behavior.
+- [ ] 106. search: Test empty and populated states.
+- [ ] 107. search: Test rapid repeated interaction.
+- [ ] 108. search: Check offline or unavailable-service behavior where applicable.
+- [ ] 109. search: Verify privacy and medical wording.
+- [ ] 110. search: Add or extend regression coverage.
+- [ ] 111. collection filter: Refine visual hierarchy and spacing.
+- [ ] 112. collection filter: Verify accessible names and keyboard focus.
+- [ ] 113. collection filter: Check 320px and large-text layout.
+- [ ] 114. collection filter: Check dark theme contrast.
+- [ ] 115. collection filter: Verify reduced-motion behavior.
+- [ ] 116. collection filter: Test empty and populated states.
+- [ ] 117. collection filter: Test rapid repeated interaction.
+- [ ] 118. collection filter: Check offline or unavailable-service behavior where applicable.
+- [ ] 119. collection filter: Verify privacy and medical wording.
+- [ ] 120. collection filter: Add or extend regression coverage.
+- [ ] 121. active list: Refine visual hierarchy and spacing.
+- [ ] 122. active list: Verify accessible names and keyboard focus.
+- [ ] 123. active list: Check 320px and large-text layout.
+- [ ] 124. active list: Check dark theme contrast.
+- [ ] 125. active list: Verify reduced-motion behavior.
+- [ ] 126. active list: Test empty and populated states.
+- [ ] 127. active list: Test rapid repeated interaction.
+- [ ] 128. active list: Check offline or unavailable-service behavior where applicable.
+- [ ] 129. active list: Verify privacy and medical wording.
+- [ ] 130. active list: Add or extend regression coverage.
+- [ ] 131. low stock: Refine visual hierarchy and spacing.
+- [ ] 132. low stock: Verify accessible names and keyboard focus.
+- [ ] 133. low stock: Check 320px and large-text layout.
+- [ ] 134. low stock: Check dark theme contrast.
+- [ ] 135. low stock: Verify reduced-motion behavior.
+- [ ] 136. low stock: Test empty and populated states.
+- [ ] 137. low stock: Test rapid repeated interaction.
+- [ ] 138. low stock: Check offline or unavailable-service behavior where applicable.
+- [ ] 139. low stock: Verify privacy and medical wording.
+- [ ] 140. low stock: Add or extend regression coverage.
+- [ ] 141. ended list: Refine visual hierarchy and spacing.
+- [ ] 142. ended list: Verify accessible names and keyboard focus.
+- [ ] 143. ended list: Check 320px and large-text layout.
+- [ ] 144. ended list: Check dark theme contrast.
+- [ ] 145. ended list: Verify reduced-motion behavior.
+- [ ] 146. ended list: Test empty and populated states.
+- [ ] 147. ended list: Test rapid repeated interaction.
+- [ ] 148. ended list: Check offline or unavailable-service behavior where applicable.
+- [ ] 149. ended list: Verify privacy and medical wording.
+- [ ] 150. ended list: Add or extend regression coverage.
+- [ ] 151. package records: Refine visual hierarchy and spacing.
+- [ ] 152. package records: Verify accessible names and keyboard focus.
+- [ ] 153. package records: Check 320px and large-text layout.
+- [ ] 154. package records: Check dark theme contrast.
+- [ ] 155. package records: Verify reduced-motion behavior.
+- [ ] 156. package records: Test empty and populated states.
+- [ ] 157. package records: Test rapid repeated interaction.
+- [ ] 158. package records: Check offline or unavailable-service behavior where applicable.
+- [ ] 159. package records: Verify privacy and medical wording.
+- [ ] 160. package records: Add or extend regression coverage.
+- [ ] 161. stock history: Refine visual hierarchy and spacing.
+- [ ] 162. stock history: Verify accessible names and keyboard focus.
+- [ ] 163. stock history: Check 320px and large-text layout.
+- [ ] 164. stock history: Check dark theme contrast.
+- [ ] 165. stock history: Verify reduced-motion behavior.
+- [ ] 166. stock history: Test empty and populated states.
+- [ ] 167. stock history: Test rapid repeated interaction.
+- [ ] 168. stock history: Check offline or unavailable-service behavior where applicable.
+- [ ] 169. stock history: Verify privacy and medical wording.
+- [ ] 170. stock history: Add or extend regression coverage.
+- [ ] 171. refill dates: Refine visual hierarchy and spacing.
+- [ ] 172. refill dates: Verify accessible names and keyboard focus.
+- [ ] 173. refill dates: Check 320px and large-text layout.
+- [ ] 174. refill dates: Check dark theme contrast.
+- [ ] 175. refill dates: Verify reduced-motion behavior.
+- [ ] 176. refill dates: Test empty and populated states.
+- [ ] 177. refill dates: Test rapid repeated interaction.
+- [ ] 178. refill dates: Check offline or unavailable-service behavior where applicable.
+- [ ] 179. refill dates: Verify privacy and medical wording.
+- [ ] 180. refill dates: Add or extend regression coverage.
+- [ ] 181. expiry dates: Refine visual hierarchy and spacing.
+- [ ] 182. expiry dates: Verify accessible names and keyboard focus.
+- [ ] 183. expiry dates: Check 320px and large-text layout.
+- [ ] 184. expiry dates: Check dark theme contrast.
+- [ ] 185. expiry dates: Verify reduced-motion behavior.
+- [ ] 186. expiry dates: Test empty and populated states.
+- [ ] 187. expiry dates: Test rapid repeated interaction.
+- [ ] 188. expiry dates: Check offline or unavailable-service behavior where applicable.
+- [ ] 189. expiry dates: Verify privacy and medical wording.
+- [ ] 190. expiry dates: Add or extend regression coverage.
+- [ ] 191. schedule versions: Refine visual hierarchy and spacing.
+- [ ] 192. schedule versions: Verify accessible names and keyboard focus.
+- [ ] 193. schedule versions: Check 320px and large-text layout.
+- [ ] 194. schedule versions: Check dark theme contrast.
+- [ ] 195. schedule versions: Verify reduced-motion behavior.
+- [ ] 196. schedule versions: Test empty and populated states.
+- [ ] 197. schedule versions: Test rapid repeated interaction.
+- [ ] 198. schedule versions: Check offline or unavailable-service behavior where applicable.
+- [ ] 199. schedule versions: Verify privacy and medical wording.
+- [ ] 200. schedule versions: Add or extend regression coverage.
+
+## Journal
+- [ ] 201. weekly chart: Refine visual hierarchy and spacing.
+- [ ] 202. weekly chart: Verify accessible names and keyboard focus.
+- [ ] 203. weekly chart: Check 320px and large-text layout.
+- [ ] 204. weekly chart: Check dark theme contrast.
+- [ ] 205. weekly chart: Verify reduced-motion behavior.
+- [ ] 206. weekly chart: Test empty and populated states.
+- [ ] 207. weekly chart: Test rapid repeated interaction.
+- [ ] 208. weekly chart: Check offline or unavailable-service behavior where applicable.
+- [ ] 209. weekly chart: Verify privacy and medical wording.
+- [ ] 210. weekly chart: Add or extend regression coverage.
+- [ ] 211. history heatmap: Refine visual hierarchy and spacing.
+- [ ] 212. history heatmap: Verify accessible names and keyboard focus.
+- [ ] 213. history heatmap: Check 320px and large-text layout.
+- [ ] 214. history heatmap: Check dark theme contrast.
+- [ ] 215. history heatmap: Verify reduced-motion behavior.
+- [ ] 216. history heatmap: Test empty and populated states.
+- [ ] 217. history heatmap: Test rapid repeated interaction.
+- [ ] 218. history heatmap: Check offline or unavailable-service behavior where applicable.
+- [ ] 219. history heatmap: Verify privacy and medical wording.
+- [ ] 220. history heatmap: Add or extend regression coverage.
+- [ ] 221. notes: Refine visual hierarchy and spacing.
+- [ ] 222. notes: Verify accessible names and keyboard focus.
+- [ ] 223. notes: Check 320px and large-text layout.
+- [ ] 224. notes: Check dark theme contrast.
+- [ ] 225. notes: Verify reduced-motion behavior.
+- [ ] 226. notes: Test empty and populated states.
+- [ ] 227. notes: Test rapid repeated interaction.
+- [ ] 228. notes: Check offline or unavailable-service behavior where applicable.
+- [ ] 229. notes: Verify privacy and medical wording.
+- [ ] 230. notes: Add or extend regression coverage.
+- [ ] 231. record search: Refine visual hierarchy and spacing.
+- [ ] 232. record search: Verify accessible names and keyboard focus.
+- [ ] 233. record search: Check 320px and large-text layout.
+- [ ] 234. record search: Check dark theme contrast.
+- [ ] 235. record search: Verify reduced-motion behavior.
+- [ ] 236. record search: Test empty and populated states.
+- [ ] 237. record search: Test rapid repeated interaction.
+- [ ] 238. record search: Check offline or unavailable-service behavior where applicable.
+- [ ] 239. record search: Verify privacy and medical wording.
+- [ ] 240. record search: Add or extend regression coverage.
+- [ ] 241. period filter: Refine visual hierarchy and spacing.
+- [ ] 242. period filter: Verify accessible names and keyboard focus.
+- [ ] 243. period filter: Check 320px and large-text layout.
+- [ ] 244. period filter: Check dark theme contrast.
+- [ ] 245. period filter: Verify reduced-motion behavior.
+- [ ] 246. period filter: Test empty and populated states.
+- [ ] 247. period filter: Test rapid repeated interaction.
+- [ ] 248. period filter: Check offline or unavailable-service behavior where applicable.
+- [ ] 249. period filter: Verify privacy and medical wording.
+- [ ] 250. period filter: Add or extend regression coverage.
+- [ ] 251. health measurements: Refine visual hierarchy and spacing.
+- [ ] 252. health measurements: Verify accessible names and keyboard focus.
+- [ ] 253. health measurements: Check 320px and large-text layout.
+- [ ] 254. health measurements: Check dark theme contrast.
+- [ ] 255. health measurements: Verify reduced-motion behavior.
+- [ ] 256. health measurements: Test empty and populated states.
+- [ ] 257. health measurements: Test rapid repeated interaction.
+- [ ] 258. health measurements: Check offline or unavailable-service behavior where applicable.
+- [ ] 259. health measurements: Verify privacy and medical wording.
+- [ ] 260. health measurements: Add or extend regression coverage.
+- [ ] 261. care notes: Refine visual hierarchy and spacing.
+- [ ] 262. care notes: Verify accessible names and keyboard focus.
+- [ ] 263. care notes: Check 320px and large-text layout.
+- [ ] 264. care notes: Check dark theme contrast.
+- [ ] 265. care notes: Verify reduced-motion behavior.
+- [ ] 266. care notes: Test empty and populated states.
+- [ ] 267. care notes: Test rapid repeated interaction.
+- [ ] 268. care notes: Check offline or unavailable-service behavior where applicable.
+- [ ] 269. care notes: Verify privacy and medical wording.
+- [ ] 270. care notes: Add or extend regression coverage.
+- [ ] 271. family tasks: Refine visual hierarchy and spacing.
+- [ ] 272. family tasks: Verify accessible names and keyboard focus.
+- [ ] 273. family tasks: Check 320px and large-text layout.
+- [ ] 274. family tasks: Check dark theme contrast.
+- [ ] 275. family tasks: Verify reduced-motion behavior.
+- [ ] 276. family tasks: Test empty and populated states.
+- [ ] 277. family tasks: Test rapid repeated interaction.
+- [ ] 278. family tasks: Check offline or unavailable-service behavior where applicable.
+- [ ] 279. family tasks: Verify privacy and medical wording.
+- [ ] 280. family tasks: Add or extend regression coverage.
+- [ ] 281. care planner: Refine visual hierarchy and spacing.
+- [ ] 282. care planner: Verify accessible names and keyboard focus.
+- [ ] 283. care planner: Check 320px and large-text layout.
+- [ ] 284. care planner: Check dark theme contrast.
+- [ ] 285. care planner: Verify reduced-motion behavior.
+- [ ] 286. care planner: Test empty and populated states.
+- [ ] 287. care planner: Test rapid repeated interaction.
+- [ ] 288. care planner: Check offline or unavailable-service behavior where applicable.
+- [ ] 289. care planner: Verify privacy and medical wording.
+- [ ] 290. care planner: Add or extend regression coverage.
+- [ ] 291. print report: Refine visual hierarchy and spacing.
+- [ ] 292. print report: Verify accessible names and keyboard focus.
+- [ ] 293. print report: Check 320px and large-text layout.
+- [ ] 294. print report: Check dark theme contrast.
+- [ ] 295. print report: Verify reduced-motion behavior.
+- [ ] 296. print report: Test empty and populated states.
+- [ ] 297. print report: Test rapid repeated interaction.
+- [ ] 298. print report: Check offline or unavailable-service behavior where applicable.
+- [ ] 299. print report: Verify privacy and medical wording.
+- [ ] 300. print report: Add or extend regression coverage.
+
+## Explore
+- [ ] 301. medicine directory: Refine visual hierarchy and spacing.
+- [ ] 302. medicine directory: Verify accessible names and keyboard focus.
+- [ ] 303. medicine directory: Check 320px and large-text layout.
+- [ ] 304. medicine directory: Check dark theme contrast.
+- [ ] 305. medicine directory: Verify reduced-motion behavior.
+- [ ] 306. medicine directory: Test empty and populated states.
+- [ ] 307. medicine directory: Test rapid repeated interaction.
+- [ ] 308. medicine directory: Check offline or unavailable-service behavior where applicable.
+- [ ] 309. medicine directory: Verify privacy and medical wording.
+- [ ] 310. medicine directory: Add or extend regression coverage.
+- [ ] 311. letter filter: Refine visual hierarchy and spacing.
+- [ ] 312. letter filter: Verify accessible names and keyboard focus.
+- [ ] 313. letter filter: Check 320px and large-text layout.
+- [ ] 314. letter filter: Check dark theme contrast.
+- [ ] 315. letter filter: Verify reduced-motion behavior.
+- [ ] 316. letter filter: Test empty and populated states.
+- [ ] 317. letter filter: Test rapid repeated interaction.
+- [ ] 318. letter filter: Check offline or unavailable-service behavior where applicable.
+- [ ] 319. letter filter: Verify privacy and medical wording.
+- [ ] 320. letter filter: Add or extend regression coverage.
+- [ ] 321. official search: Refine visual hierarchy and spacing.
+- [ ] 322. official search: Verify accessible names and keyboard focus.
+- [ ] 323. official search: Check 320px and large-text layout.
+- [ ] 324. official search: Check dark theme contrast.
+- [ ] 325. official search: Verify reduced-motion behavior.
+- [ ] 326. official search: Test empty and populated states.
+- [ ] 327. official search: Test rapid repeated interaction.
+- [ ] 328. official search: Check offline or unavailable-service behavior where applicable.
+- [ ] 329. official search: Verify privacy and medical wording.
+- [ ] 330. official search: Add or extend regression coverage.
+- [ ] 331. label reader: Refine visual hierarchy and spacing.
+- [ ] 332. label reader: Verify accessible names and keyboard focus.
+- [ ] 333. label reader: Check 320px and large-text layout.
+- [ ] 334. label reader: Check dark theme contrast.
+- [ ] 335. label reader: Verify reduced-motion behavior.
+- [ ] 336. label reader: Test empty and populated states.
+- [ ] 337. label reader: Test rapid repeated interaction.
+- [ ] 338. label reader: Check offline or unavailable-service behavior where applicable.
+- [ ] 339. label reader: Verify privacy and medical wording.
+- [ ] 340. label reader: Add or extend regression coverage.
+- [ ] 341. section navigation: Refine visual hierarchy and spacing.
+- [ ] 342. section navigation: Verify accessible names and keyboard focus.
+- [ ] 343. section navigation: Check 320px and large-text layout.
+- [ ] 344. section navigation: Check dark theme contrast.
+- [ ] 345. section navigation: Verify reduced-motion behavior.
+- [ ] 346. section navigation: Test empty and populated states.
+- [ ] 347. section navigation: Test rapid repeated interaction.
+- [ ] 348. section navigation: Check offline or unavailable-service behavior where applicable.
+- [ ] 349. section navigation: Verify privacy and medical wording.
+- [ ] 350. section navigation: Add or extend regression coverage.
+- [ ] 351. source link: Refine visual hierarchy and spacing.
+- [ ] 352. source link: Verify accessible names and keyboard focus.
+- [ ] 353. source link: Check 320px and large-text layout.
+- [ ] 354. source link: Check dark theme contrast.
+- [ ] 355. source link: Verify reduced-motion behavior.
+- [ ] 356. source link: Test empty and populated states.
+- [ ] 357. source link: Test rapid repeated interaction.
+- [ ] 358. source link: Check offline or unavailable-service behavior where applicable.
+- [ ] 359. source link: Verify privacy and medical wording.
+- [ ] 360. source link: Add or extend regression coverage.
+- [ ] 361. bookmarks: Refine visual hierarchy and spacing.
+- [ ] 362. bookmarks: Verify accessible names and keyboard focus.
+- [ ] 363. bookmarks: Check 320px and large-text layout.
+- [ ] 364. bookmarks: Check dark theme contrast.
+- [ ] 365. bookmarks: Verify reduced-motion behavior.
+- [ ] 366. bookmarks: Test empty and populated states.
+- [ ] 367. bookmarks: Test rapid repeated interaction.
+- [ ] 368. bookmarks: Check offline or unavailable-service behavior where applicable.
+- [ ] 369. bookmarks: Verify privacy and medical wording.
+- [ ] 370. bookmarks: Add or extend regression coverage.
+- [ ] 371. Philippine registry: Refine visual hierarchy and spacing.
+- [ ] 372. Philippine registry: Verify accessible names and keyboard focus.
+- [ ] 373. Philippine registry: Check 320px and large-text layout.
+- [ ] 374. Philippine registry: Check dark theme contrast.
+- [ ] 375. Philippine registry: Verify reduced-motion behavior.
+- [ ] 376. Philippine registry: Test empty and populated states.
+- [ ] 377. Philippine registry: Test rapid repeated interaction.
+- [ ] 378. Philippine registry: Check offline or unavailable-service behavior where applicable.
+- [ ] 379. Philippine registry: Verify privacy and medical wording.
+- [ ] 380. Philippine registry: Add or extend regression coverage.
+- [ ] 381. visit questions: Refine visual hierarchy and spacing.
+- [ ] 382. visit questions: Verify accessible names and keyboard focus.
+- [ ] 383. visit questions: Check 320px and large-text layout.
+- [ ] 384. visit questions: Check dark theme contrast.
+- [ ] 385. visit questions: Verify reduced-motion behavior.
+- [ ] 386. visit questions: Test empty and populated states.
+- [ ] 387. visit questions: Test rapid repeated interaction.
+- [ ] 388. visit questions: Check offline or unavailable-service behavior where applicable.
+- [ ] 389. visit questions: Verify privacy and medical wording.
+- [ ] 390. visit questions: Add or extend regression coverage.
+- [ ] 391. glossary: Refine visual hierarchy and spacing.
+- [ ] 392. glossary: Verify accessible names and keyboard focus.
+- [ ] 393. glossary: Check 320px and large-text layout.
+- [ ] 394. glossary: Check dark theme contrast.
+- [ ] 395. glossary: Verify reduced-motion behavior.
+- [ ] 396. glossary: Test empty and populated states.
+- [ ] 397. glossary: Test rapid repeated interaction.
+- [ ] 398. glossary: Check offline or unavailable-service behavior where applicable.
+- [ ] 399. glossary: Verify privacy and medical wording.
+- [ ] 400. glossary: Add or extend regression coverage.
+
+## Medicine Lens
+- [ ] 401. photo chooser: Refine visual hierarchy and spacing.
+- [ ] 402. photo chooser: Verify accessible names and keyboard focus.
+- [ ] 403. photo chooser: Check 320px and large-text layout.
+- [ ] 404. photo chooser: Check dark theme contrast.
+- [ ] 405. photo chooser: Verify reduced-motion behavior.
+- [ ] 406. photo chooser: Test empty and populated states.
+- [ ] 407. photo chooser: Test rapid repeated interaction.
+- [ ] 408. photo chooser: Check offline or unavailable-service behavior where applicable.
+- [ ] 409. photo chooser: Verify privacy and medical wording.
+- [ ] 410. photo chooser: Add or extend regression coverage.
+- [ ] 411. camera preview: Refine visual hierarchy and spacing.
+- [ ] 412. camera preview: Verify accessible names and keyboard focus.
+- [ ] 413. camera preview: Check 320px and large-text layout.
+- [ ] 414. camera preview: Check dark theme contrast.
+- [ ] 415. camera preview: Verify reduced-motion behavior.
+- [ ] 416. camera preview: Test empty and populated states.
+- [ ] 417. camera preview: Test rapid repeated interaction.
+- [ ] 418. camera preview: Check offline or unavailable-service behavior where applicable.
+- [ ] 419. camera preview: Verify privacy and medical wording.
+- [ ] 420. camera preview: Add or extend regression coverage.
+- [ ] 421. capture: Refine visual hierarchy and spacing.
+- [ ] 422. capture: Verify accessible names and keyboard focus.
+- [ ] 423. capture: Check 320px and large-text layout.
+- [ ] 424. capture: Check dark theme contrast.
+- [ ] 425. capture: Verify reduced-motion behavior.
+- [ ] 426. capture: Test empty and populated states.
+- [ ] 427. capture: Test rapid repeated interaction.
+- [ ] 428. capture: Check offline or unavailable-service behavior where applicable.
+- [ ] 429. capture: Verify privacy and medical wording.
+- [ ] 430. capture: Add or extend regression coverage.
+- [ ] 431. contrast: Refine visual hierarchy and spacing.
+- [ ] 432. contrast: Verify accessible names and keyboard focus.
+- [ ] 433. contrast: Check 320px and large-text layout.
+- [ ] 434. contrast: Check dark theme contrast.
+- [ ] 435. contrast: Verify reduced-motion behavior.
+- [ ] 436. contrast: Test empty and populated states.
+- [ ] 437. contrast: Test rapid repeated interaction.
+- [ ] 438. contrast: Check offline or unavailable-service behavior where applicable.
+- [ ] 439. contrast: Verify privacy and medical wording.
+- [ ] 440. contrast: Add or extend regression coverage.
+- [ ] 441. zoom: Refine visual hierarchy and spacing.
+- [ ] 442. zoom: Verify accessible names and keyboard focus.
+- [ ] 443. zoom: Check 320px and large-text layout.
+- [ ] 444. zoom: Check dark theme contrast.
+- [ ] 445. zoom: Verify reduced-motion behavior.
+- [ ] 446. zoom: Test empty and populated states.
+- [ ] 447. zoom: Test rapid repeated interaction.
+- [ ] 448. zoom: Check offline or unavailable-service behavior where applicable.
+- [ ] 449. zoom: Verify privacy and medical wording.
+- [ ] 450. zoom: Add or extend regression coverage.
+- [ ] 451. OCR: Refine visual hierarchy and spacing.
+- [ ] 452. OCR: Verify accessible names and keyboard focus.
+- [ ] 453. OCR: Check 320px and large-text layout.
+- [ ] 454. OCR: Check dark theme contrast.
+- [ ] 455. OCR: Verify reduced-motion behavior.
+- [ ] 456. OCR: Test empty and populated states.
+- [ ] 457. OCR: Test rapid repeated interaction.
+- [ ] 458. OCR: Check offline or unavailable-service behavior where applicable.
+- [ ] 459. OCR: Verify privacy and medical wording.
+- [ ] 460. OCR: Add or extend regression coverage.
+- [ ] 461. barcode: Refine visual hierarchy and spacing.
+- [ ] 462. barcode: Verify accessible names and keyboard focus.
+- [ ] 463. barcode: Check 320px and large-text layout.
+- [ ] 464. barcode: Check dark theme contrast.
+- [ ] 465. barcode: Verify reduced-motion behavior.
+- [ ] 466. barcode: Test empty and populated states.
+- [ ] 467. barcode: Test rapid repeated interaction.
+- [ ] 468. barcode: Check offline or unavailable-service behavior where applicable.
+- [ ] 469. barcode: Verify privacy and medical wording.
+- [ ] 470. barcode: Add or extend regression coverage.
+- [ ] 471. printed text: Refine visual hierarchy and spacing.
+- [ ] 472. printed text: Verify accessible names and keyboard focus.
+- [ ] 473. printed text: Check 320px and large-text layout.
+- [ ] 474. printed text: Check dark theme contrast.
+- [ ] 475. printed text: Verify reduced-motion behavior.
+- [ ] 476. printed text: Test empty and populated states.
+- [ ] 477. printed text: Test rapid repeated interaction.
+- [ ] 478. printed text: Check offline or unavailable-service behavior where applicable.
+- [ ] 479. printed text: Verify privacy and medical wording.
+- [ ] 480. printed text: Add or extend regression coverage.
+- [ ] 481. name search: Refine visual hierarchy and spacing.
+- [ ] 482. name search: Verify accessible names and keyboard focus.
+- [ ] 483. name search: Check 320px and large-text layout.
+- [ ] 484. name search: Check dark theme contrast.
+- [ ] 485. name search: Verify reduced-motion behavior.
+- [ ] 486. name search: Test empty and populated states.
+- [ ] 487. name search: Test rapid repeated interaction.
+- [ ] 488. name search: Check offline or unavailable-service behavior where applicable.
+- [ ] 489. name search: Verify privacy and medical wording.
+- [ ] 490. name search: Add or extend regression coverage.
+- [ ] 491. camera cleanup: Refine visual hierarchy and spacing.
+- [ ] 492. camera cleanup: Verify accessible names and keyboard focus.
+- [ ] 493. camera cleanup: Check 320px and large-text layout.
+- [ ] 494. camera cleanup: Check dark theme contrast.
+- [ ] 495. camera cleanup: Verify reduced-motion behavior.
+- [ ] 496. camera cleanup: Test empty and populated states.
+- [ ] 497. camera cleanup: Test rapid repeated interaction.
+- [ ] 498. camera cleanup: Check offline or unavailable-service behavior where applicable.
+- [ ] 499. camera cleanup: Verify privacy and medical wording.
+- [ ] 500. camera cleanup: Add or extend regression coverage.
+
+## Appearance
+- [ ] 501. light theme: Refine visual hierarchy and spacing.
+- [ ] 502. light theme: Verify accessible names and keyboard focus.
+- [ ] 503. light theme: Check 320px and large-text layout.
+- [ ] 504. light theme: Check dark theme contrast.
+- [ ] 505. light theme: Verify reduced-motion behavior.
+- [ ] 506. light theme: Test empty and populated states.
+- [ ] 507. light theme: Test rapid repeated interaction.
+- [ ] 508. light theme: Check offline or unavailable-service behavior where applicable.
+- [ ] 509. light theme: Verify privacy and medical wording.
+- [ ] 510. light theme: Add or extend regression coverage.
+- [ ] 511. dark theme: Refine visual hierarchy and spacing.
+- [ ] 512. dark theme: Verify accessible names and keyboard focus.
+- [ ] 513. dark theme: Check 320px and large-text layout.
+- [ ] 514. dark theme: Check dark theme contrast.
+- [ ] 515. dark theme: Verify reduced-motion behavior.
+- [ ] 516. dark theme: Test empty and populated states.
+- [ ] 517. dark theme: Test rapid repeated interaction.
+- [ ] 518. dark theme: Check offline or unavailable-service behavior where applicable.
+- [ ] 519. dark theme: Verify privacy and medical wording.
+- [ ] 520. dark theme: Add or extend regression coverage.
+- [ ] 521. palette: Refine visual hierarchy and spacing.
+- [ ] 522. palette: Verify accessible names and keyboard focus.
+- [ ] 523. palette: Check 320px and large-text layout.
+- [ ] 524. palette: Check dark theme contrast.
+- [ ] 525. palette: Verify reduced-motion behavior.
+- [ ] 526. palette: Test empty and populated states.
+- [ ] 527. palette: Test rapid repeated interaction.
+- [ ] 528. palette: Check offline or unavailable-service behavior where applicable.
+- [ ] 529. palette: Verify privacy and medical wording.
+- [ ] 530. palette: Add or extend regression coverage.
+- [ ] 531. contrast: Refine visual hierarchy and spacing.
+- [ ] 532. contrast: Verify accessible names and keyboard focus.
+- [ ] 533. contrast: Check 320px and large-text layout.
+- [ ] 534. contrast: Check dark theme contrast.
+- [ ] 535. contrast: Verify reduced-motion behavior.
+- [ ] 536. contrast: Test empty and populated states.
+- [ ] 537. contrast: Test rapid repeated interaction.
+- [ ] 538. contrast: Check offline or unavailable-service behavior where applicable.
+- [ ] 539. contrast: Verify privacy and medical wording.
+- [ ] 540. contrast: Add or extend regression coverage.
+- [ ] 541. reading size: Refine visual hierarchy and spacing.
+- [ ] 542. reading size: Verify accessible names and keyboard focus.
+- [ ] 543. reading size: Check 320px and large-text layout.
+- [ ] 544. reading size: Check dark theme contrast.
+- [ ] 545. reading size: Verify reduced-motion behavior.
+- [ ] 546. reading size: Test empty and populated states.
+- [ ] 547. reading size: Test rapid repeated interaction.
+- [ ] 548. reading size: Check offline or unavailable-service behavior where applicable.
+- [ ] 549. reading size: Verify privacy and medical wording.
+- [ ] 550. reading size: Add or extend regression coverage.
+- [ ] 551. glass dock: Refine visual hierarchy and spacing.
+- [ ] 552. glass dock: Verify accessible names and keyboard focus.
+- [ ] 553. glass dock: Check 320px and large-text layout.
+- [ ] 554. glass dock: Check dark theme contrast.
+- [ ] 555. glass dock: Verify reduced-motion behavior.
+- [ ] 556. glass dock: Test empty and populated states.
+- [ ] 557. glass dock: Test rapid repeated interaction.
+- [ ] 558. glass dock: Check offline or unavailable-service behavior where applicable.
+- [ ] 559. glass dock: Verify privacy and medical wording.
+- [ ] 560. glass dock: Add or extend regression coverage.
+- [ ] 561. solid dock: Refine visual hierarchy and spacing.
+- [ ] 562. solid dock: Verify accessible names and keyboard focus.
+- [ ] 563. solid dock: Check 320px and large-text layout.
+- [ ] 564. solid dock: Check dark theme contrast.
+- [ ] 565. solid dock: Verify reduced-motion behavior.
+- [ ] 566. solid dock: Test empty and populated states.
+- [ ] 567. solid dock: Test rapid repeated interaction.
+- [ ] 568. solid dock: Check offline or unavailable-service behavior where applicable.
+- [ ] 569. solid dock: Verify privacy and medical wording.
+- [ ] 570. solid dock: Add or extend regression coverage.
+- [ ] 571. dashboard layout: Refine visual hierarchy and spacing.
+- [ ] 572. dashboard layout: Verify accessible names and keyboard focus.
+- [ ] 573. dashboard layout: Check 320px and large-text layout.
+- [ ] 574. dashboard layout: Check dark theme contrast.
+- [ ] 575. dashboard layout: Verify reduced-motion behavior.
+- [ ] 576. dashboard layout: Test empty and populated states.
+- [ ] 577. dashboard layout: Test rapid repeated interaction.
+- [ ] 578. dashboard layout: Check offline or unavailable-service behavior where applicable.
+- [ ] 579. dashboard layout: Verify privacy and medical wording.
+- [ ] 580. dashboard layout: Add or extend regression coverage.
+- [ ] 581. preview: Refine visual hierarchy and spacing.
+- [ ] 582. preview: Verify accessible names and keyboard focus.
+- [ ] 583. preview: Check 320px and large-text layout.
+- [ ] 584. preview: Check dark theme contrast.
+- [ ] 585. preview: Verify reduced-motion behavior.
+- [ ] 586. preview: Test empty and populated states.
+- [ ] 587. preview: Test rapid repeated interaction.
+- [ ] 588. preview: Check offline or unavailable-service behavior where applicable.
+- [ ] 589. preview: Verify privacy and medical wording.
+- [ ] 590. preview: Add or extend regression coverage.
+- [ ] 591. icons: Refine visual hierarchy and spacing.
+- [ ] 592. icons: Verify accessible names and keyboard focus.
+- [ ] 593. icons: Check 320px and large-text layout.
+- [ ] 594. icons: Check dark theme contrast.
+- [ ] 595. icons: Verify reduced-motion behavior.
+- [ ] 596. icons: Test empty and populated states.
+- [ ] 597. icons: Test rapid repeated interaction.
+- [ ] 598. icons: Check offline or unavailable-service behavior where applicable.
+- [ ] 599. icons: Verify privacy and medical wording.
+- [ ] 600. icons: Add or extend regression coverage.
+
+## Motion
+- [ ] 601. startup: Refine visual hierarchy and spacing.
+- [ ] 602. startup: Verify accessible names and keyboard focus.
+- [ ] 603. startup: Check 320px and large-text layout.
+- [ ] 604. startup: Check dark theme contrast.
+- [ ] 605. startup: Verify reduced-motion behavior.
+- [ ] 606. startup: Test empty and populated states.
+- [ ] 607. startup: Test rapid repeated interaction.
+- [ ] 608. startup: Check offline or unavailable-service behavior where applicable.
+- [ ] 609. startup: Verify privacy and medical wording.
+- [ ] 610. startup: Add or extend regression coverage.
+- [ ] 611. route entry: Refine visual hierarchy and spacing.
+- [ ] 612. route entry: Verify accessible names and keyboard focus.
+- [ ] 613. route entry: Check 320px and large-text layout.
+- [ ] 614. route entry: Check dark theme contrast.
+- [ ] 615. route entry: Verify reduced-motion behavior.
+- [ ] 616. route entry: Test empty and populated states.
+- [ ] 617. route entry: Test rapid repeated interaction.
+- [ ] 618. route entry: Check offline or unavailable-service behavior where applicable.
+- [ ] 619. route entry: Verify privacy and medical wording.
+- [ ] 620. route entry: Add or extend regression coverage.
+- [ ] 621. route exit: Refine visual hierarchy and spacing.
+- [ ] 622. route exit: Verify accessible names and keyboard focus.
+- [ ] 623. route exit: Check 320px and large-text layout.
+- [ ] 624. route exit: Check dark theme contrast.
+- [ ] 625. route exit: Verify reduced-motion behavior.
+- [ ] 626. route exit: Test empty and populated states.
+- [ ] 627. route exit: Test rapid repeated interaction.
+- [ ] 628. route exit: Check offline or unavailable-service behavior where applicable.
+- [ ] 629. route exit: Verify privacy and medical wording.
+- [ ] 630. route exit: Add or extend regression coverage.
+- [ ] 631. heading: Refine visual hierarchy and spacing.
+- [ ] 632. heading: Verify accessible names and keyboard focus.
+- [ ] 633. heading: Check 320px and large-text layout.
+- [ ] 634. heading: Check dark theme contrast.
+- [ ] 635. heading: Verify reduced-motion behavior.
+- [ ] 636. heading: Test empty and populated states.
+- [ ] 637. heading: Test rapid repeated interaction.
+- [ ] 638. heading: Check offline or unavailable-service behavior where applicable.
+- [ ] 639. heading: Verify privacy and medical wording.
+- [ ] 640. heading: Add or extend regression coverage.
+- [ ] 641. surface wash: Refine visual hierarchy and spacing.
+- [ ] 642. surface wash: Verify accessible names and keyboard focus.
+- [ ] 643. surface wash: Check 320px and large-text layout.
+- [ ] 644. surface wash: Check dark theme contrast.
+- [ ] 645. surface wash: Verify reduced-motion behavior.
+- [ ] 646. surface wash: Test empty and populated states.
+- [ ] 647. surface wash: Test rapid repeated interaction.
+- [ ] 648. surface wash: Check offline or unavailable-service behavior where applicable.
+- [ ] 649. surface wash: Verify privacy and medical wording.
+- [ ] 650. surface wash: Add or extend regression coverage.
+- [ ] 651. dock lens: Refine visual hierarchy and spacing.
+- [ ] 652. dock lens: Verify accessible names and keyboard focus.
+- [ ] 653. dock lens: Check 320px and large-text layout.
+- [ ] 654. dock lens: Check dark theme contrast.
+- [ ] 655. dock lens: Verify reduced-motion behavior.
+- [ ] 656. dock lens: Test empty and populated states.
+- [ ] 657. dock lens: Test rapid repeated interaction.
+- [ ] 658. dock lens: Check offline or unavailable-service behavior where applicable.
+- [ ] 659. dock lens: Verify privacy and medical wording.
+- [ ] 660. dock lens: Add or extend regression coverage.
+- [ ] 661. dialog entry: Refine visual hierarchy and spacing.
+- [ ] 662. dialog entry: Verify accessible names and keyboard focus.
+- [ ] 663. dialog entry: Check 320px and large-text layout.
+- [ ] 664. dialog entry: Check dark theme contrast.
+- [ ] 665. dialog entry: Verify reduced-motion behavior.
+- [ ] 666. dialog entry: Test empty and populated states.
+- [ ] 667. dialog entry: Test rapid repeated interaction.
+- [ ] 668. dialog entry: Check offline or unavailable-service behavior where applicable.
+- [ ] 669. dialog entry: Verify privacy and medical wording.
+- [ ] 670. dialog entry: Add or extend regression coverage.
+- [ ] 671. button feedback: Refine visual hierarchy and spacing.
+- [ ] 672. button feedback: Verify accessible names and keyboard focus.
+- [ ] 673. button feedback: Check 320px and large-text layout.
+- [ ] 674. button feedback: Check dark theme contrast.
+- [ ] 675. button feedback: Verify reduced-motion behavior.
+- [ ] 676. button feedback: Test empty and populated states.
+- [ ] 677. button feedback: Test rapid repeated interaction.
+- [ ] 678. button feedback: Check offline or unavailable-service behavior where applicable.
+- [ ] 679. button feedback: Verify privacy and medical wording.
+- [ ] 680. button feedback: Add or extend regression coverage.
+- [ ] 681. reduced motion: Refine visual hierarchy and spacing.
+- [ ] 682. reduced motion: Verify accessible names and keyboard focus.
+- [ ] 683. reduced motion: Check 320px and large-text layout.
+- [ ] 684. reduced motion: Check dark theme contrast.
+- [ ] 685. reduced motion: Verify reduced-motion behavior.
+- [ ] 686. reduced motion: Test empty and populated states.
+- [ ] 687. reduced motion: Test rapid repeated interaction.
+- [ ] 688. reduced motion: Check offline or unavailable-service behavior where applicable.
+- [ ] 689. reduced motion: Verify privacy and medical wording.
+- [ ] 690. reduced motion: Add or extend regression coverage.
+- [ ] 691. rapid navigation: Refine visual hierarchy and spacing.
+- [ ] 692. rapid navigation: Verify accessible names and keyboard focus.
+- [ ] 693. rapid navigation: Check 320px and large-text layout.
+- [ ] 694. rapid navigation: Check dark theme contrast.
+- [ ] 695. rapid navigation: Verify reduced-motion behavior.
+- [ ] 696. rapid navigation: Test empty and populated states.
+- [ ] 697. rapid navigation: Test rapid repeated interaction.
+- [ ] 698. rapid navigation: Check offline or unavailable-service behavior where applicable.
+- [ ] 699. rapid navigation: Verify privacy and medical wording.
+- [ ] 700. rapid navigation: Add or extend regression coverage.
+
+## Privacy
+- [ ] 701. vault setup: Refine visual hierarchy and spacing.
+- [ ] 702. vault setup: Verify accessible names and keyboard focus.
+- [ ] 703. vault setup: Check 320px and large-text layout.
+- [ ] 704. vault setup: Check dark theme contrast.
+- [ ] 705. vault setup: Verify reduced-motion behavior.
+- [ ] 706. vault setup: Test empty and populated states.
+- [ ] 707. vault setup: Test rapid repeated interaction.
+- [ ] 708. vault setup: Check offline or unavailable-service behavior where applicable.
+- [ ] 709. vault setup: Verify privacy and medical wording.
+- [ ] 710. vault setup: Add or extend regression coverage.
+- [ ] 711. unlock: Refine visual hierarchy and spacing.
+- [ ] 712. unlock: Verify accessible names and keyboard focus.
+- [ ] 713. unlock: Check 320px and large-text layout.
+- [ ] 714. unlock: Check dark theme contrast.
+- [ ] 715. unlock: Verify reduced-motion behavior.
+- [ ] 716. unlock: Test empty and populated states.
+- [ ] 717. unlock: Test rapid repeated interaction.
+- [ ] 718. unlock: Check offline or unavailable-service behavior where applicable.
+- [ ] 719. unlock: Verify privacy and medical wording.
+- [ ] 720. unlock: Add or extend regression coverage.
+- [ ] 721. lock: Refine visual hierarchy and spacing.
+- [ ] 722. lock: Verify accessible names and keyboard focus.
+- [ ] 723. lock: Check 320px and large-text layout.
+- [ ] 724. lock: Check dark theme contrast.
+- [ ] 725. lock: Verify reduced-motion behavior.
+- [ ] 726. lock: Test empty and populated states.
+- [ ] 727. lock: Test rapid repeated interaction.
+- [ ] 728. lock: Check offline or unavailable-service behavior where applicable.
+- [ ] 729. lock: Verify privacy and medical wording.
+- [ ] 730. lock: Add or extend regression coverage.
+- [ ] 731. passphrase change: Refine visual hierarchy and spacing.
+- [ ] 732. passphrase change: Verify accessible names and keyboard focus.
+- [ ] 733. passphrase change: Check 320px and large-text layout.
+- [ ] 734. passphrase change: Check dark theme contrast.
+- [ ] 735. passphrase change: Verify reduced-motion behavior.
+- [ ] 736. passphrase change: Test empty and populated states.
+- [ ] 737. passphrase change: Test rapid repeated interaction.
+- [ ] 738. passphrase change: Check offline or unavailable-service behavior where applicable.
+- [ ] 739. passphrase change: Verify privacy and medical wording.
+- [ ] 740. passphrase change: Add or extend regression coverage.
+- [ ] 741. encrypted export: Refine visual hierarchy and spacing.
+- [ ] 742. encrypted export: Verify accessible names and keyboard focus.
+- [ ] 743. encrypted export: Check 320px and large-text layout.
+- [ ] 744. encrypted export: Check dark theme contrast.
+- [ ] 745. encrypted export: Verify reduced-motion behavior.
+- [ ] 746. encrypted export: Test empty and populated states.
+- [ ] 747. encrypted export: Test rapid repeated interaction.
+- [ ] 748. encrypted export: Check offline or unavailable-service behavior where applicable.
+- [ ] 749. encrypted export: Verify privacy and medical wording.
+- [ ] 750. encrypted export: Add or extend regression coverage.
+- [ ] 751. restore: Refine visual hierarchy and spacing.
+- [ ] 752. restore: Verify accessible names and keyboard focus.
+- [ ] 753. restore: Check 320px and large-text layout.
+- [ ] 754. restore: Check dark theme contrast.
+- [ ] 755. restore: Verify reduced-motion behavior.
+- [ ] 756. restore: Test empty and populated states.
+- [ ] 757. restore: Test rapid repeated interaction.
+- [ ] 758. restore: Check offline or unavailable-service behavior where applicable.
+- [ ] 759. restore: Verify privacy and medical wording.
+- [ ] 760. restore: Add or extend regression coverage.
+- [ ] 761. local export: Refine visual hierarchy and spacing.
+- [ ] 762. local export: Verify accessible names and keyboard focus.
+- [ ] 763. local export: Check 320px and large-text layout.
+- [ ] 764. local export: Check dark theme contrast.
+- [ ] 765. local export: Verify reduced-motion behavior.
+- [ ] 766. local export: Test empty and populated states.
+- [ ] 767. local export: Test rapid repeated interaction.
+- [ ] 768. local export: Check offline or unavailable-service behavior where applicable.
+- [ ] 769. local export: Verify privacy and medical wording.
+- [ ] 770. local export: Add or extend regression coverage.
+- [ ] 771. clear records: Refine visual hierarchy and spacing.
+- [ ] 772. clear records: Verify accessible names and keyboard focus.
+- [ ] 773. clear records: Check 320px and large-text layout.
+- [ ] 774. clear records: Check dark theme contrast.
+- [ ] 775. clear records: Verify reduced-motion behavior.
+- [ ] 776. clear records: Test empty and populated states.
+- [ ] 777. clear records: Test rapid repeated interaction.
+- [ ] 778. clear records: Check offline or unavailable-service behavior where applicable.
+- [ ] 779. clear records: Verify privacy and medical wording.
+- [ ] 780. clear records: Add or extend regression coverage.
+- [ ] 781. background concealment: Refine visual hierarchy and spacing.
+- [ ] 782. background concealment: Verify accessible names and keyboard focus.
+- [ ] 783. background concealment: Check 320px and large-text layout.
+- [ ] 784. background concealment: Check dark theme contrast.
+- [ ] 785. background concealment: Verify reduced-motion behavior.
+- [ ] 786. background concealment: Test empty and populated states.
+- [ ] 787. background concealment: Test rapid repeated interaction.
+- [ ] 788. background concealment: Check offline or unavailable-service behavior where applicable.
+- [ ] 789. background concealment: Verify privacy and medical wording.
+- [ ] 790. background concealment: Add or extend regression coverage.
+- [ ] 791. storage recovery: Refine visual hierarchy and spacing.
+- [ ] 792. storage recovery: Verify accessible names and keyboard focus.
+- [ ] 793. storage recovery: Check 320px and large-text layout.
+- [ ] 794. storage recovery: Check dark theme contrast.
+- [ ] 795. storage recovery: Verify reduced-motion behavior.
+- [ ] 796. storage recovery: Test empty and populated states.
+- [ ] 797. storage recovery: Test rapid repeated interaction.
+- [ ] 798. storage recovery: Check offline or unavailable-service behavior where applicable.
+- [ ] 799. storage recovery: Verify privacy and medical wording.
+- [ ] 800. storage recovery: Add or extend regression coverage.
+
+## Reliability
+- [ ] 801. offline startup: Refine visual hierarchy and spacing.
+- [ ] 802. offline startup: Verify accessible names and keyboard focus.
+- [ ] 803. offline startup: Check 320px and large-text layout.
+- [ ] 804. offline startup: Check dark theme contrast.
+- [ ] 805. offline startup: Verify reduced-motion behavior.
+- [ ] 806. offline startup: Test empty and populated states.
+- [ ] 807. offline startup: Test rapid repeated interaction.
+- [ ] 808. offline startup: Check offline or unavailable-service behavior where applicable.
+- [ ] 809. offline startup: Verify privacy and medical wording.
+- [ ] 810. offline startup: Add or extend regression coverage.
+- [ ] 811. service worker: Refine visual hierarchy and spacing.
+- [ ] 812. service worker: Verify accessible names and keyboard focus.
+- [ ] 813. service worker: Check 320px and large-text layout.
+- [ ] 814. service worker: Check dark theme contrast.
+- [ ] 815. service worker: Verify reduced-motion behavior.
+- [ ] 816. service worker: Test empty and populated states.
+- [ ] 817. service worker: Test rapid repeated interaction.
+- [ ] 818. service worker: Check offline or unavailable-service behavior where applicable.
+- [ ] 819. service worker: Verify privacy and medical wording.
+- [ ] 820. service worker: Add or extend regression coverage.
+- [ ] 821. update check: Refine visual hierarchy and spacing.
+- [ ] 822. update check: Verify accessible names and keyboard focus.
+- [ ] 823. update check: Check 320px and large-text layout.
+- [ ] 824. update check: Check dark theme contrast.
+- [ ] 825. update check: Verify reduced-motion behavior.
+- [ ] 826. update check: Test empty and populated states.
+- [ ] 827. update check: Test rapid repeated interaction.
+- [ ] 828. update check: Check offline or unavailable-service behavior where applicable.
+- [ ] 829. update check: Verify privacy and medical wording.
+- [ ] 830. update check: Add or extend regression coverage.
+- [ ] 831. update activation: Refine visual hierarchy and spacing.
+- [ ] 832. update activation: Verify accessible names and keyboard focus.
+- [ ] 833. update activation: Check 320px and large-text layout.
+- [ ] 834. update activation: Check dark theme contrast.
+- [ ] 835. update activation: Verify reduced-motion behavior.
+- [ ] 836. update activation: Test empty and populated states.
+- [ ] 837. update activation: Test rapid repeated interaction.
+- [ ] 838. update activation: Check offline or unavailable-service behavior where applicable.
+- [ ] 839. update activation: Verify privacy and medical wording.
+- [ ] 840. update activation: Add or extend regression coverage.
+- [ ] 841. recovery page: Refine visual hierarchy and spacing.
+- [ ] 842. recovery page: Verify accessible names and keyboard focus.
+- [ ] 843. recovery page: Check 320px and large-text layout.
+- [ ] 844. recovery page: Check dark theme contrast.
+- [ ] 845. recovery page: Verify reduced-motion behavior.
+- [ ] 846. recovery page: Test empty and populated states.
+- [ ] 847. recovery page: Test rapid repeated interaction.
+- [ ] 848. recovery page: Check offline or unavailable-service behavior where applicable.
+- [ ] 849. recovery page: Verify privacy and medical wording.
+- [ ] 850. recovery page: Add or extend regression coverage.
+- [ ] 851. network failure: Refine visual hierarchy and spacing.
+- [ ] 852. network failure: Verify accessible names and keyboard focus.
+- [ ] 853. network failure: Check 320px and large-text layout.
+- [ ] 854. network failure: Check dark theme contrast.
+- [ ] 855. network failure: Verify reduced-motion behavior.
+- [ ] 856. network failure: Test empty and populated states.
+- [ ] 857. network failure: Test rapid repeated interaction.
+- [ ] 858. network failure: Check offline or unavailable-service behavior where applicable.
+- [ ] 859. network failure: Verify privacy and medical wording.
+- [ ] 860. network failure: Add or extend regression coverage.
+- [ ] 861. search cancellation: Refine visual hierarchy and spacing.
+- [ ] 862. search cancellation: Verify accessible names and keyboard focus.
+- [ ] 863. search cancellation: Check 320px and large-text layout.
+- [ ] 864. search cancellation: Check dark theme contrast.
+- [ ] 865. search cancellation: Verify reduced-motion behavior.
+- [ ] 866. search cancellation: Test empty and populated states.
+- [ ] 867. search cancellation: Test rapid repeated interaction.
+- [ ] 868. search cancellation: Check offline or unavailable-service behavior where applicable.
+- [ ] 869. search cancellation: Verify privacy and medical wording.
+- [ ] 870. search cancellation: Add or extend regression coverage.
+- [ ] 871. storage failure: Refine visual hierarchy and spacing.
+- [ ] 872. storage failure: Verify accessible names and keyboard focus.
+- [ ] 873. storage failure: Check 320px and large-text layout.
+- [ ] 874. storage failure: Check dark theme contrast.
+- [ ] 875. storage failure: Verify reduced-motion behavior.
+- [ ] 876. storage failure: Test empty and populated states.
+- [ ] 877. storage failure: Test rapid repeated interaction.
+- [ ] 878. storage failure: Check offline or unavailable-service behavior where applicable.
+- [ ] 879. storage failure: Verify privacy and medical wording.
+- [ ] 880. storage failure: Add or extend regression coverage.
+- [ ] 881. date rollover: Refine visual hierarchy and spacing.
+- [ ] 882. date rollover: Verify accessible names and keyboard focus.
+- [ ] 883. date rollover: Check 320px and large-text layout.
+- [ ] 884. date rollover: Check dark theme contrast.
+- [ ] 885. date rollover: Verify reduced-motion behavior.
+- [ ] 886. date rollover: Test empty and populated states.
+- [ ] 887. date rollover: Test rapid repeated interaction.
+- [ ] 888. date rollover: Check offline or unavailable-service behavior where applicable.
+- [ ] 889. date rollover: Verify privacy and medical wording.
+- [ ] 890. date rollover: Add or extend regression coverage.
+- [ ] 891. diagnostics: Refine visual hierarchy and spacing.
+- [ ] 892. diagnostics: Verify accessible names and keyboard focus.
+- [ ] 893. diagnostics: Check 320px and large-text layout.
+- [ ] 894. diagnostics: Check dark theme contrast.
+- [ ] 895. diagnostics: Verify reduced-motion behavior.
+- [ ] 896. diagnostics: Test empty and populated states.
+- [ ] 897. diagnostics: Test rapid repeated interaction.
+- [ ] 898. diagnostics: Check offline or unavailable-service behavior where applicable.
+- [ ] 899. diagnostics: Verify privacy and medical wording.
+- [ ] 900. diagnostics: Add or extend regression coverage.
+
+## Care tools
+- [ ] 901. appointment form: Refine visual hierarchy and spacing.
+- [ ] 902. appointment form: Verify accessible names and keyboard focus.
+- [ ] 903. appointment form: Check 320px and large-text layout.
+- [ ] 904. appointment form: Check dark theme contrast.
+- [ ] 905. appointment form: Verify reduced-motion behavior.
+- [ ] 906. appointment form: Test empty and populated states.
+- [ ] 907. appointment form: Test rapid repeated interaction.
+- [ ] 908. appointment form: Check offline or unavailable-service behavior where applicable.
+- [ ] 909. appointment form: Verify privacy and medical wording.
+- [ ] 910. appointment form: Add or extend regression coverage.
+- [ ] 911. expense form: Refine visual hierarchy and spacing.
+- [ ] 912. expense form: Verify accessible names and keyboard focus.
+- [ ] 913. expense form: Check 320px and large-text layout.
+- [ ] 914. expense form: Check dark theme contrast.
+- [ ] 915. expense form: Verify reduced-motion behavior.
+- [ ] 916. expense form: Test empty and populated states.
+- [ ] 917. expense form: Test rapid repeated interaction.
+- [ ] 918. expense form: Check offline or unavailable-service behavior where applicable.
+- [ ] 919. expense form: Verify privacy and medical wording.
+- [ ] 920. expense form: Add or extend regression coverage.
+- [ ] 921. calendar picker: Refine visual hierarchy and spacing.
+- [ ] 922. calendar picker: Verify accessible names and keyboard focus.
+- [ ] 923. calendar picker: Check 320px and large-text layout.
+- [ ] 924. calendar picker: Check dark theme contrast.
+- [ ] 925. calendar picker: Verify reduced-motion behavior.
+- [ ] 926. calendar picker: Test empty and populated states.
+- [ ] 927. calendar picker: Test rapid repeated interaction.
+- [ ] 928. calendar picker: Check offline or unavailable-service behavior where applicable.
+- [ ] 929. calendar picker: Verify privacy and medical wording.
+- [ ] 930. calendar picker: Add or extend regression coverage.
+- [ ] 931. clock picker: Refine visual hierarchy and spacing.
+- [ ] 932. clock picker: Verify accessible names and keyboard focus.
+- [ ] 933. clock picker: Check 320px and large-text layout.
+- [ ] 934. clock picker: Check dark theme contrast.
+- [ ] 935. clock picker: Verify reduced-motion behavior.
+- [ ] 936. clock picker: Test empty and populated states.
+- [ ] 937. clock picker: Test rapid repeated interaction.
+- [ ] 938. clock picker: Check offline or unavailable-service behavior where applicable.
+- [ ] 939. clock picker: Verify privacy and medical wording.
+- [ ] 940. clock picker: Add or extend regression coverage.
+- [ ] 941. measurement form: Refine visual hierarchy and spacing.
+- [ ] 942. measurement form: Verify accessible names and keyboard focus.
+- [ ] 943. measurement form: Check 320px and large-text layout.
+- [ ] 944. measurement form: Check dark theme contrast.
+- [ ] 945. measurement form: Verify reduced-motion behavior.
+- [ ] 946. measurement form: Test empty and populated states.
+- [ ] 947. measurement form: Test rapid repeated interaction.
+- [ ] 948. measurement form: Check offline or unavailable-service behavior where applicable.
+- [ ] 949. measurement form: Verify privacy and medical wording.
+- [ ] 950. measurement form: Add or extend regression coverage.
+- [ ] 951. family workspace: Refine visual hierarchy and spacing.
+- [ ] 952. family workspace: Verify accessible names and keyboard focus.
+- [ ] 953. family workspace: Check 320px and large-text layout.
+- [ ] 954. family workspace: Check dark theme contrast.
+- [ ] 955. family workspace: Verify reduced-motion behavior.
+- [ ] 956. family workspace: Test empty and populated states.
+- [ ] 957. family workspace: Test rapid repeated interaction.
+- [ ] 958. family workspace: Check offline or unavailable-service behavior where applicable.
+- [ ] 959. family workspace: Verify privacy and medical wording.
+- [ ] 960. family workspace: Add or extend regression coverage.
+- [ ] 961. agenda filter: Refine visual hierarchy and spacing.
+- [ ] 962. agenda filter: Verify accessible names and keyboard focus.
+- [ ] 963. agenda filter: Check 320px and large-text layout.
+- [ ] 964. agenda filter: Check dark theme contrast.
+- [ ] 965. agenda filter: Verify reduced-motion behavior.
+- [ ] 966. agenda filter: Test empty and populated states.
+- [ ] 967. agenda filter: Test rapid repeated interaction.
+- [ ] 968. agenda filter: Check offline or unavailable-service behavior where applicable.
+- [ ] 969. agenda filter: Verify privacy and medical wording.
+- [ ] 970. agenda filter: Add or extend regression coverage.
+- [ ] 971. calendar export: Refine visual hierarchy and spacing.
+- [ ] 972. calendar export: Verify accessible names and keyboard focus.
+- [ ] 973. calendar export: Check 320px and large-text layout.
+- [ ] 974. calendar export: Check dark theme contrast.
+- [ ] 975. calendar export: Verify reduced-motion behavior.
+- [ ] 976. calendar export: Test empty and populated states.
+- [ ] 977. calendar export: Test rapid repeated interaction.
+- [ ] 978. calendar export: Check offline or unavailable-service behavior where applicable.
+- [ ] 979. calendar export: Verify privacy and medical wording.
+- [ ] 980. calendar export: Add or extend regression coverage.
+- [ ] 981. notification test: Refine visual hierarchy and spacing.
+- [ ] 982. notification test: Verify accessible names and keyboard focus.
+- [ ] 983. notification test: Check 320px and large-text layout.
+- [ ] 984. notification test: Check dark theme contrast.
+- [ ] 985. notification test: Verify reduced-motion behavior.
+- [ ] 986. notification test: Test empty and populated states.
+- [ ] 987. notification test: Test rapid repeated interaction.
+- [ ] 988. notification test: Check offline or unavailable-service behavior where applicable.
+- [ ] 989. notification test: Verify privacy and medical wording.
+- [ ] 990. notification test: Add or extend regression coverage.
+- [ ] 991. report selection: Refine visual hierarchy and spacing.
+- [ ] 992. report selection: Verify accessible names and keyboard focus.
+- [ ] 993. report selection: Check 320px and large-text layout.
+- [ ] 994. report selection: Check dark theme contrast.
+- [ ] 995. report selection: Verify reduced-motion behavior.
+- [ ] 996. report selection: Test empty and populated states.
+- [ ] 997. report selection: Test rapid repeated interaction.
+- [ ] 998. report selection: Check offline or unavailable-service behavior where applicable.
+- [ ] 999. report selection: Verify privacy and medical wording.
+- [ ] 1000. report selection: Add or extend regression coverage.
