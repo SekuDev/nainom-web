@@ -23,3 +23,6 @@ Pinned the ambient gradient to the small viewport height so route length cannot 
 
 ## Family workspace refinement and verified motion
 Build 52 passed; user confirmed the reported transition flash is gone on their device. Added local practice-profile renaming, task correction with identity and completion preservation, status and text filters, chronological ordering, edit cancellation, and cross-profile isolation tests. Cancelled deletions no longer discard open edits. No real patient records, sharing, or clinical logic enabled. New CI pending.
+
+## Agenda discovery and personal startup dedication
+Added care-date category/date filters and counts, 1/3/7/14-day calendar export with event preview, and reset of optional name disclosure on reopen. Startup tagline replaced by the requested dedication and encoded signature. No scheduled background notifications or clinical recommendations added. Automated verification pending.
