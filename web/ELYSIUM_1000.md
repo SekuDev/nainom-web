@@ -195,16 +195,16 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 188. expiry dates: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #stockForm [name=expiry])
 - [x] 189. expiry dates: Verify privacy and medical wording. (audit run 5 completed subcheck: expiry dates are displayed distinctly from refill dates)
 - [x] 190. expiry dates: Add or extend regression coverage. (CI 59: engine: stock date validation)
-- [ ] 191. schedule versions: Refine visual hierarchy and spacing.
-- [ ] 192. schedule versions: Verify accessible names and keyboard focus.
-- [ ] 193. schedule versions: Check 320px and large-text layout.
+- [x] 191. schedule versions: Refine visual hierarchy and spacing. (state audit run 4: version history distinguishes selected and earlier schedule surfaces)
+- [x] 192. schedule versions: Verify accessible names and keyboard focus. (state audit run 4: version dialog close has accessible name and keyboard focus)
+- [x] 193. schedule versions: Check 320px and large-text layout. (state audit run 4: version history fits compact screen and large text)
 - [ ] 194. schedule versions: Check dark theme contrast.
-- [ ] 195. schedule versions: Verify reduced-motion behavior.
+- [x] 195. schedule versions: Verify reduced-motion behavior. (state audit run 4: version history respects reduced-motion preference)
 - [x] 196. schedule versions: Test empty and populated states. (CI 59–61: engine: invalid expiry and valid stock dates)
-- [ ] 197. schedule versions: Test rapid repeated interaction.
-- [ ] 198. schedule versions: Check offline or unavailable-service behavior where applicable.
+- [x] 197. schedule versions: Test rapid repeated interaction. (state audit run 4: repeatedly opening schedule history preserves linked count and order)
+- [x] 198. schedule versions: Check offline or unavailable-service behavior where applicable. (state audit run 4: linked versions remain available after offline cached reload)
 - [ ] 199. schedule versions: Verify privacy and medical wording.
-- [ ] 200. schedule versions: Add or extend regression coverage.
+- [x] 200. schedule versions: Add or extend regression coverage. (build 75 passed bounded version-chain unit regression covering missing, cyclic and capped links)
 
 ## Journal
 - [x] 201. weekly chart: Refine visual hierarchy and spacing. (composition audit run 7: weekly chart uses a padded reading surface)
@@ -783,10 +783,10 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 764. local export: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #exportRecords)
 - [x] 765. local export: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #exportRecords)
 - [x] 766. local export: Test empty and populated states. (CI 59–61: browser: wrong passphrase, empty state, then successful restore)
-- [ ] 767. local export: Test rapid repeated interaction.
+- [x] 767. local export: Test rapid repeated interaction. (state audit run 4: repeated local export actions are throttled and produce valid JSON)
 - [x] 768. local export: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #exportRecords)
-- [ ] 769. local export: Verify privacy and medical wording.
-- [ ] 770. local export: Add or extend regression coverage.
+- [x] 769. local export: Verify privacy and medical wording. (state audit run 4: unencrypted export visibly warns that the file is private)
+- [x] 770. local export: Add or extend regression coverage. (state audit run 4 passed newly added valid JSON export and repeated-action regression)
 - [ ] 771. clear records: Refine visual hierarchy and spacing.
 - [x] 772. clear records: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings [data-do=reset])
 - [x] 773. clear records: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings [data-do=reset])
@@ -808,12 +808,12 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 789. background concealment: Verify privacy and medical wording. (security audit run 1: concealment is explicitly described as best effort)
 - [ ] 790. background concealment: Add or extend regression coverage.
 - [ ] 791. storage recovery: Refine visual hierarchy and spacing.
-- [ ] 792. storage recovery: Verify accessible names and keyboard focus.
-- [ ] 793. storage recovery: Check 320px and large-text layout.
+- [x] 792. storage recovery: Verify accessible names and keyboard focus. (state audit run 4: unreadable recovery offers keyboard accessible reload)
+- [x] 793. storage recovery: Check 320px and large-text layout. (state audit run 4: unreadable recovery fits 320px with large reading size)
 - [ ] 794. storage recovery: Check dark theme contrast.
-- [ ] 795. storage recovery: Verify reduced-motion behavior.
-- [ ] 796. storage recovery: Test empty and populated states.
-- [ ] 797. storage recovery: Test rapid repeated interaction.
+- [x] 795. storage recovery: Verify reduced-motion behavior. (state audit run 4: unreadable recovery respects reduced motion)
+- [x] 796. storage recovery: Test empty and populated states. (state audit run 4: unreadable saved record recovery does not overwrite invalid stored data)
+- [x] 797. storage recovery: Test rapid repeated interaction. (state audit run 4: repeated reload of unreadable saved state keeps the original bytes)
 - [ ] 798. storage recovery: Check offline or unavailable-service behavior where applicable.
 - [ ] 799. storage recovery: Verify privacy and medical wording.
 - [x] 800. storage recovery: Add or extend regression coverage. (CI 59: browser: corrupt storage recovery)
@@ -889,14 +889,14 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 868. search cancellation: Check offline or unavailable-service behavior where applicable.
 - [ ] 869. search cancellation: Verify privacy and medical wording.
 - [ ] 870. search cancellation: Add or extend regression coverage.
-- [ ] 871. storage failure: Refine visual hierarchy and spacing.
-- [ ] 872. storage failure: Verify accessible names and keyboard focus.
-- [ ] 873. storage failure: Check 320px and large-text layout.
+- [x] 871. storage failure: Refine visual hierarchy and spacing. (state audit run 4: storage write notice has a clear heading and separated full-height actions)
+- [x] 872. storage failure: Verify accessible names and keyboard focus. (state audit run 4: recovery controls have visible names and keyboard focus)
+- [x] 873. storage failure: Check 320px and large-text layout. (state audit run 4: storage recovery panel fits 320px and large text)
 - [ ] 874. storage failure: Check dark theme contrast.
-- [ ] 875. storage failure: Verify reduced-motion behavior.
-- [ ] 876. storage failure: Test empty and populated states.
-- [ ] 877. storage failure: Test rapid repeated interaction.
-- [ ] 878. storage failure: Check offline or unavailable-service behavior where applicable.
+- [x] 875. storage failure: Verify reduced-motion behavior. (state audit run 4: storage recovery avoids animation under reduced-motion preference)
+- [x] 876. storage failure: Test empty and populated states. (state audit run 4: simulated storage quota failure preserves the last saved state and displays recovery)
+- [x] 877. storage failure: Test rapid repeated interaction. (state audit run 4: repeated failed retries preserve records, successful retry clears recovery)
+- [x] 878. storage failure: Check offline or unavailable-service behavior where applicable. (state audit run 4: successful local save retry works without a network connection)
 - [ ] 879. storage failure: Verify privacy and medical wording.
 - [x] 880. storage failure: Add or extend regression coverage. (CI 59: browser: storage failure and reload)
 - [ ] 881. date rollover: Refine visual hierarchy and spacing.

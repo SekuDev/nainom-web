@@ -91,3 +91,6 @@ Builds 73/74 passed, quality audit 429/429, state audit 43/43 and security retes
 
 ## Linked schedule history and recovery state coverage
 Added browser tests for compact/large text, keyboard focus, reduced motion, repeated history opening, cached offline reload, simulated quota failures, successful retry, and repeated recovery without overwriting unreadable bytes. Main medicine and journal entry actions now refuse mutation when the saved workspace is conflicted or unreadable. Pending CI.
+
+## Recovery milestone evidence
+State audit run 4 passed all 65 scenarios. Recorded 22 newly verified checklist items, total 618/1000. Included unit regression for bounded version chain (build 75) and browser regression coverage for local JSON exports. Left broader wording checks 199 and 799 open because their tests did not explicitly establish the full wording requirement. Build 76 pending.
