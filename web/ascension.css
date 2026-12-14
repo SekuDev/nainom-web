@@ -185,3 +185,18 @@ body,body[data-theme=night]{background-size:100% 100vh;background-size:100% 100s
 
 /* Remove decorative template numbering and recover the unused header space. */
 .home-summary{padding-top:22px}@media(max-width:380px){.home-summary{padding-top:19px}}
+
+/* Elysium compact-screen refinements: actual text stays inside decorated cards. */
+.asc-quick-tile :is(strong,small){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.asc-quick[data-tiles="3"] .asc-quick-tile:first-child small{box-sizing:border-box}
+.vault-sheet .vault-consent{min-width:0;max-width:100%;box-sizing:border-box}
+.vault-sheet .vault-consent input{width:auto;max-width:22px;flex:0 0 auto}
+.vault-sheet .vault-consent span{min-width:0;overflow-wrap:anywhere}
+#cabinetList:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:16px}
+@media(max-width:380px){
+ .settings-page .foundation-access .setting-row{flex-wrap:wrap}
+ .settings-page .foundation-access .setting-label{flex:1 1 65%}
+ .settings-page .foundation-access .setting-control{flex:1 1 100%;min-width:0;max-width:100%}
+ .settings-page .foundation-access .setting-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .settings-page .foundation-access .setting-segment button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+}

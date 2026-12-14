@@ -83,6 +83,7 @@ renderSupply()}
 function renderHeat(){const heat=$('#heat'),fragment=document.createDocumentFragment(),days=recordedDays(state.logs),now=dayKey();for(let i=-27;i<=0;i++){const d=shift(now,i),on=days.has(d),cell=node('button',on?'marked':'');cell.type='button';cell.title=d+(on?' · recorded':' · no record');cell.dataset.day=d;cell.setAttribute('aria-label',cell.title+'; view schedule');cell.textContent=String(Number(d.slice(-2)));cell.addEventListener('click',()=>{date=d;filter='all';navigate('today')});fragment.append(cell)}heat.replaceChildren(fragment)}
 function cabinet(){
  const el=$('#cabinetList'),q=$('#search').value.trim().toLowerCase(),now=dayKey(),activeMeds=state.meds.filter(m=>!scheduleEnded(m,now));
+ el.setAttribute('role','region');el.setAttribute('aria-label',cabinetFilter==='ended'?'Ended medicine schedules':cabinetFilter==='low'?'Low-stock medicine schedules':'Active medicine schedules');if(cabinetFilter==='ended')el.tabIndex=0;else el.removeAttribute('tabindex');
  const low=activeMeds.filter(m=>['low','empty'].includes(stockLevel(m.stock))).length;$('#cabinetSummary').textContent=activeMeds.length+' active schedule'+(activeMeds.length===1?'':'s')+(low?' · '+low+' low stock':'');
  const overview=$('#stockOverview');overview.hidden=low===0;overview.textContent=low?low+' medicine'+(low===1?' has':'s have')+' low or empty stock. Check your counted supply.':'';
  $$('[data-cabinet-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cabinetFilter===cabinetFilter)));

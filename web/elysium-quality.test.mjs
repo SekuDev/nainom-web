@@ -30,10 +30,17 @@ const layout=async scope=>{
    const s=getComputedStyle(e),b=e.getBoundingClientRect();
    if(!b.width||!b.height||s.visibility==='hidden'||e.closest('[hidden]'))continue;
    if(s.position==='absolute'&&s.opacity==='0')continue;
+   if(e.classList.contains('visually-hidden')&&b.width<=2&&b.height<=2&&s.clipPath!=='none')continue;
    let scroller=e.parentElement;
    while(scroller&&scroller!==el.parentElement&&!['scroll','auto'].includes(getComputedStyle(scroller).overflowX))scroller=scroller.parentElement;
    if((b.left< -1||b.right>innerWidth+1)&&(!scroller||scroller===el.parentElement))bad.push((e.id||e.tagName)+' crosses viewport');
-   if(e.matches('button,label,p,h2,h3,summary')&&e.clientWidth>0&&e.scrollWidth>e.clientWidth+3&&!['auto','scroll'].includes(s.overflowX))bad.push((e.id||e.tagName)+' horizontal clipping');
+   if(e.matches('button,label,p,h2,h3,summary')&&e.clientWidth>0&&e.scrollWidth>e.clientWidth+3&&!['auto','scroll'].includes(s.overflowX)){
+    if(e.classList.contains('asc-quick-tile')){
+     // The clipped decorative ::after can extend beyond the card. Check real text, not the ornament.
+     const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let node;
+     while(node=walker.nextNode()){if(!node.textContent.trim())continue;const range=document.createRange();range.selectNodeContents(node);for(const t of range.getClientRects())if(t.width&&(t.left<b.left-1||t.right>b.right+1))bad.push('shortcut text clipping');}
+    }else bad.push((e.id||e.tagName)+' horizontal clipping');
+   }
   }return bad.slice(0,6);
  });
  assert.deepEqual(problems,[]);
@@ -74,7 +81,7 @@ try{
  await page.goto('http://127.0.0.1:8080/app');await page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await page.locator('#startupRecovery').isVisible(),false);
  for(const mode of ['normal','large']){
   await nav('settings');await page.locator('#settings button[data-reading='+mode+']').click();assert.equal(await page.locator('body').getAttribute('data-reading'),mode);
-  await inspectAll([[500,'#settings button[data-theme=day]'],[510,'#settings button[data-theme=night]'],[540,'#settings button[data-reading=large]'],[550,'#settings button[data-glass=on]'],[560,'#settings button[data-glass=off]'],[820,'#checkUpdate'],[760,'#exportRecords'],[770,'#settings [data-do=reset]'],[680,'#settings button[data-motion=off]'],[670,'#testSensory']],mode);
+  await inspectAll([[500,'#settings button[data-theme=day]'],[510,'#settings button[data-theme=night]'],[540,'#settings button[data-reading=large]'],[550,'#settings button[data-glass=on]'],[560,'#settings button[data-glass=off]'],[820,'#checkUpdate',false],[760,'#exportRecords'],[770,'#settings [data-do=reset]'],[680,'#settings button[data-motion=off]'],[670,'#testSensory']],mode);
   await sheet('ascCustomize','#settings [data-asc-open=ascCustomize]',[[520,'#ascPalette'],[530,'#ascContrast'],[570,'#ascLayout'],[580,'#apexDesignPreview',false]],mode);
   await sheet('ascDiagnostics','#settings [data-asc-open=ascDiagnostics]',[[890,'#ascDiagnostics']],mode);
   await sheet('backupSheet','#openBackup',[[740,'#backupPass'],[750,'#backupRestore']],mode);
@@ -128,6 +135,14 @@ try{
  for(const [id,selector,needle] of copyChecks)await check(id,async()=>assert.ok((await page.locator(selector).textContent()).includes(needle)),selector+' explicitly states '+needle);
  await check(605,async()=>assert.equal(await page.locator('#appIntro').isVisible(),false),'startup bypasses animation under reduced motion');
  await nav('today');await page.evaluate(()=>{document.querySelector('#dock [data-nav=cabinet]').click();document.querySelector('#dock [data-nav=records]').click();document.querySelector('#dock [data-nav=settings]').click()});await check(695,async()=>{assert.equal(await page.locator('body').getAttribute('data-route'),'settings');assert.equal(await page.locator('body').getAttribute('data-route-pending'),null);assert.equal(await page.locator('#settings').evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length),0)},'rapid navigation under reduced-motion preference');
+ const updateContext=await browser.newContext({viewport:{width:320,height:844},reducedMotion:'reduce',serviceWorkers:'allow'});
+ try{
+  const updatePage=await updateContext.newPage();updatePage.setDefaultTimeout(10000);
+  await updateContext.addInitScript(()=>{Object.defineProperty(navigator,'standalone',{configurable:true,value:true});localStorage.setItem('nainom.practice.notice.v1','1')});
+  await updatePage.goto('http://127.0.0.1:8080/app');await updatePage.waitForFunction(()=>document.documentElement.dataset.appReady==='true');
+  await updatePage.locator('#dock [data-nav=settings]').click();await updatePage.locator('#checkUpdate:enabled').waitFor();
+  await check(822,()=>keyboard(updatePage.locator('#checkUpdate')),'named and focusable update check with service worker enabled');
+ }catch(e){record(822,false,String(e.message||e).slice(0,240))}finally{await updateContext.close()}
  assert.deepEqual(errors,[],'uncaught browser errors');
 }catch(e){console.error('ELYSIUM_HARNESS_ERROR',e.stack||e);process.exitCode=1}
 finally{
