@@ -615,14 +615,14 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 600. icons: Add or extend regression coverage. (CI 59: browser: settings icon presence)
 
 ## Motion
-- [ ] 601. startup: Refine visual hierarchy and spacing.
+- [x] 601. startup: Refine visual hierarchy and spacing. (State audit 13: startup failure presents distinct recovery panel instead of inactive shell.)
 - [x] 602. startup: Verify accessible names and keyboard focus. (state audit run 9: first-launch welcome exposes named keyboard actions)
-- [ ] 603. startup: Check 320px and large-text layout.
-- [ ] 604. startup: Check dark theme contrast.
+- [x] 603. startup: Check 320px and large-text layout. (State audit 13: startup recovery fits compact viewport with enlarged text.)
+- [x] 604. startup: Check dark theme contrast. (State audit 13: startup recovery has readable dark solid foreground/background.)
 - [x] 605. startup: Verify reduced-motion behavior. (audit run 2: startup bypasses animation under reduced motion)
 - [ ] 606. startup: Test empty and populated states.
-- [ ] 607. startup: Test rapid repeated interaction.
-- [ ] 608. startup: Check offline or unavailable-service behavior where applicable.
+- [x] 607. startup: Test rapid repeated interaction. (State audit 13: retrying failed module startup preserves saved records and one recovery surface.)
+- [x] 608. startup: Check offline or unavailable-service behavior where applicable. (State audit 13: cached startup reopens local records without network.)
 - [x] 609. startup: Verify privacy and medical wording. (state audit run 9: first-launch welcome preserves accurate medical and local encryption limits)
 - [x] 610. startup: Add or extend regression coverage. (verified CI 58)
 - [ ] 611. route entry: Refine visual hierarchy and spacing.
@@ -819,25 +819,25 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 800. storage recovery: Add or extend regression coverage. (CI 59: browser: corrupt storage recovery)
 
 ## Reliability
-- [ ] 801. offline startup: Refine visual hierarchy and spacing.
-- [ ] 802. offline startup: Verify accessible names and keyboard focus.
-- [ ] 803. offline startup: Check 320px and large-text layout.
-- [ ] 804. offline startup: Check dark theme contrast.
-- [ ] 805. offline startup: Verify reduced-motion behavior.
+- [x] 801. offline startup: Refine visual hierarchy and spacing. (State audit 13: offline startup preserves organized visible header and main view.)
+- [x] 802. offline startup: Verify accessible names and keyboard focus. (State audit 13: offline startup retains named keyboard navigation.)
+- [x] 803. offline startup: Check 320px and large-text layout. (State audit 13: offline startup header and dock fit compact large text.)
+- [x] 804. offline startup: Check dark theme contrast. (State audit 13: offline startup retains readable dark header icon controls.)
+- [x] 805. offline startup: Verify reduced-motion behavior. (State audit 13: offline startup respects reduced motion.)
 - [x] 806. offline startup: Test empty and populated states. (CI 59–61: browser: corrupt storage and recovery with newer local data)
-- [ ] 807. offline startup: Test rapid repeated interaction.
+- [x] 807. offline startup: Test rapid repeated interaction. (State audit 13: repeated offline startup leaves one visible view and no recovery error.)
 - [x] 808. offline startup: Check offline or unavailable-service behavior where applicable. (state audit run 1: offline startup opens populated workspace from cached app)
-- [ ] 809. offline startup: Verify privacy and medical wording.
+- [x] 809. offline startup: Verify privacy and medical wording. (State audit 13: cached app retains explicit local-only and reminder limitations.)
 - [x] 810. offline startup: Add or extend regression coverage. (CI 59–61: browser: service worker controlled offline restart)
-- [ ] 811. service worker: Refine visual hierarchy and spacing.
-- [ ] 812. service worker: Verify accessible names and keyboard focus.
-- [ ] 813. service worker: Check 320px and large-text layout.
-- [ ] 814. service worker: Check dark theme contrast.
-- [ ] 815. service worker: Verify reduced-motion behavior.
-- [ ] 816. service worker: Test empty and populated states.
-- [ ] 817. service worker: Test rapid repeated interaction.
-- [ ] 818. service worker: Check offline or unavailable-service behavior where applicable.
-- [ ] 819. service worker: Verify privacy and medical wording.
+- [x] 811. service worker: Refine visual hierarchy and spacing. (State audit 13: offline status has distinct padded surface and explicit state.)
+- [x] 812. service worker: Verify accessible names and keyboard focus. (State audit 13: worker status has a named region and live status text.)
+- [x] 813. service worker: Check 320px and large-text layout. (State audit 13: offline status fits compact large-text viewport.)
+- [x] 814. service worker: Check dark theme contrast. (State audit 13: dark offline status has readable solid foreground and background.)
+- [x] 815. service worker: Verify reduced-motion behavior. (State audit 13: offline worker status has no running reduced-motion animation.)
+- [x] 816. service worker: Test empty and populated states. (State audit 13: worker controls cached app in empty and populated workspaces.)
+- [x] 817. service worker: Test rapid repeated interaction. (State audit 13: repeated offline reload preserves one controlled release and records.)
+- [x] 818. service worker: Check offline or unavailable-service behavior where applicable. (State audit 13: controlled worker loads cached app offline while external network unavailable.)
+- [x] 819. service worker: Verify privacy and medical wording. (State audit 13: worker scope states cached app files separate from records and no background alarms.)
 - [x] 820. service worker: Add or extend regression coverage. (CI 59–61: browser: service worker controlled offline restart; update suite)
 - [x] 821. update check: Refine visual hierarchy and spacing. (build 83 update audit: update check has distinct padded setting row and 44px control)
 - [x] 822. update check: Verify accessible names and keyboard focus. (audit run 3: named and focusable update check with service worker enabled)
@@ -899,15 +899,15 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 878. storage failure: Check offline or unavailable-service behavior where applicable. (state audit run 4: successful local save retry works without a network connection)
 - [ ] 879. storage failure: Verify privacy and medical wording.
 - [x] 880. storage failure: Add or extend regression coverage. (CI 59: browser: storage failure and reload)
-- [ ] 881. date rollover: Refine visual hierarchy and spacing.
-- [ ] 882. date rollover: Verify accessible names and keyboard focus.
-- [ ] 883. date rollover: Check 320px and large-text layout.
+- [x] 881. date rollover: Refine visual hierarchy and spacing. (State audit 13: date rollover displays distinct date and return-to-today action.)
+- [x] 882. date rollover: Verify accessible names and keyboard focus. (State audit 13: historical return-to-today action has readable name and keyboard focus.)
+- [x] 883. date rollover: Check 320px and large-text layout. (State audit 13: rollover date and action fit compact large text.)
 - [ ] 884. date rollover: Check dark theme contrast.
-- [ ] 885. date rollover: Verify reduced-motion behavior.
+- [x] 885. date rollover: Verify reduced-motion behavior. (State audit 13: date rollover has no running reduced-motion animation on date label.)
 - [x] 886. date rollover: Test empty and populated states. (CI 59–61: browser: storage conflict and corrupt data preserved)
-- [ ] 887. date rollover: Test rapid repeated interaction.
-- [ ] 888. date rollover: Check offline or unavailable-service behavior where applicable.
-- [ ] 889. date rollover: Verify privacy and medical wording.
+- [x] 887. date rollover: Test rapid repeated interaction. (State audit 13: repeated date refresh does not overwrite selected historical date.)
+- [x] 888. date rollover: Check offline or unavailable-service behavior where applicable. (State audit 13: offline date rollover follows today and retains historical dose record.)
+- [x] 889. date rollover: Verify privacy and medical wording. (State audit 13: date control states device-date behavior without altering prescribed timing.)
 - [x] 890. date rollover: Add or extend regression coverage. (CI 59: engine: day rollover)
 - [ ] 891. diagnostics: Refine visual hierarchy and spacing.
 - [x] 892. diagnostics: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascDiagnostics)

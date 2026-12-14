@@ -160,3 +160,6 @@ Added explicit controller-status region and cache-versus-record disclosure, reco
 
 ## Shared presentation verification
 State audit run 12 passed 213/214. Recorded 35 new matched entries (899/1000). Fixed remaining compact animation selector overflow; retest pending. Startup and worker status audit pending.
+
+## Cached startup verification
+State audit run 13 passed 241/242. Recorded 28 matched entries (927/1000), including real offline reload, cached worker status, date rollover and recovery after module failure. Prior compact animation failure remains open pending retest.
