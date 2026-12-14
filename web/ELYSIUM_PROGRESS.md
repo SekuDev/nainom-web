@@ -1,7 +1,6 @@
 # Elysium release progress
 
-- Formal checklist: 746/1000 (74.6%); 254 open.
-- Main builds 85–87 passed. Lens and network audit run 6 passed all 60 scenarios; 46 scope-matched checks newly recorded. https://github.com/SekuDev/nainom-web/actions/runs/49326305819
-- Security audit run 10 passed. Dedicated guide audit and builds 88–89 pending at this recording.
-- Added local camera/recognition cancellation, clear photo/text, accessible controls, and official label search/reader refinements. Browser media and recognition fixtures test app lifecycle, not physical-device recognition accuracy.
-- User reports written agency approval; documents and scope have not been inspected. No clinical/regulatory/security conclusion inferred. Remaining scope-specific and physical-device verification open.
+- Formal checklist: 782/1000 (78.2%); 218 open.
+- Builds 85–88 passed. Lens audit runs 6 and 7 and security run 10 passed. Dedicated medicine guide audit run 1 passed 32/32; 36 new scope-matched checks recorded. https://github.com/SekuDev/nainom-web/actions/runs/49326657751
+- Browser media and medicine label tests use synthetic fixtures. They do not establish physical-device recognition accuracy, product label completeness or clinical suitability. Source-link offline availability (ID 358) remains open because the test verifies the URL only.
+- Main builds 89–90 pending at recording. User-reported written agency approval not inspected; no regulatory/clinical/security conclusion inferred.

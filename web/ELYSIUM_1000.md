@@ -317,68 +317,68 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 306. medicine directory: Test empty and populated states. (audit run 5 completed subcheck: directory shows matching names and a no-match state)
 - [x] 307. medicine directory: Test rapid repeated interaction. (audit run 5 completed subcheck: medicine directory repeated query clearing restores first page)
 - [x] 308. medicine directory: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #guideList)
-- [ ] 309. medicine directory: Verify privacy and medical wording.
+- [x] 309. medicine directory: Verify privacy and medical wording. (guide audit run 1: directory states external search privacy and US/PH label limitations)
 - [x] 310. medicine directory: Add or extend regression coverage. (CI 59: browser: directory pagination; guide: unique browse names)
 - [x] 311. letter filter: Refine visual hierarchy and spacing. (composition audit run 7: letter filter has full-height selection surface)
 - [x] 312. letter filter: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #apexLetter)
 - [x] 313. letter filter: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #apexLetter)
 - [x] 314. letter filter: Check dark theme contrast. (composition audit run 7: sampled visible text contrast in dark theme: #apexGuideTools)
 - [x] 315. letter filter: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #apexLetter)
-- [ ] 316. letter filter: Test empty and populated states.
+- [x] 316. letter filter: Test empty and populated states. (guide audit run 1: letter filter displays populated initial and no-match browse state)
 - [x] 317. letter filter: Test rapid repeated interaction. (audit run 5 completed subcheck: letter filter repeated selection and clear restores browse page)
 - [x] 318. letter filter: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #apexLetter)
 - [ ] 319. letter filter: Verify privacy and medical wording.
 - [x] 320. letter filter: Add or extend regression coverage. (CI 59: browser: letter filter)
-- [ ] 321. official search: Refine visual hierarchy and spacing.
+- [x] 321. official search: Refine visual hierarchy and spacing. (guide audit run 1: official search toolbar gives separate status and full-height action)
 - [x] 322. official search: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #guideOnline)
 - [x] 323. official search: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #guideOnline)
 - [x] 324. official search: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #guideOnline)
 - [x] 325. official search: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #guideOnline)
 - [x] 326. official search: Test empty and populated states. (CI 59–61: browser: letter selection and reset)
-- [ ] 327. official search: Test rapid repeated interaction.
+- [x] 327. official search: Test rapid repeated interaction. (guide audit run 1: rapid search clicks start one request and cancellation discards late response)
 - [x] 328. official search: Check offline or unavailable-service behavior where applicable. (audit run 4: official search fails safely offline and offers registry fallback)
-- [ ] 329. official search: Verify privacy and medical wording.
+- [x] 329. official search: Verify privacy and medical wording. (guide audit run 1: official label search states data destination and product confirmation requirement)
 - [x] 330. official search: Add or extend regression coverage. (CI 59: browser: mocked official label search)
 - [x] 331. label reader: Refine visual hierarchy and spacing. (composition audit run 7: official label sections provide padded reading blocks)
-- [ ] 332. label reader: Verify accessible names and keyboard focus.
+- [x] 332. label reader: Verify accessible names and keyboard focus. (guide audit run 1: reader region and section actions have accessible names and focus)
 - [x] 333. label reader: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #medicineReader)
 - [x] 334. label reader: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #medicineReader)
 - [x] 335. label reader: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #medicineReader)
-- [ ] 336. label reader: Test empty and populated states.
-- [ ] 337. label reader: Test rapid repeated interaction.
-- [ ] 338. label reader: Check offline or unavailable-service behavior where applicable.
-- [ ] 339. label reader: Verify privacy and medical wording.
+- [x] 336. label reader: Test empty and populated states. (guide audit run 1: loaded label distinguishes available passages and explicitly absent sections)
+- [x] 337. label reader: Test rapid repeated interaction. (guide audit run 1: repeated opening and closing reader resets find and section state)
+- [x] 338. label reader: Check offline or unavailable-service behavior where applicable. (guide audit run 1: unavailable exact label displays explicit failure without inferred dosing)
+- [x] 339. label reader: Verify privacy and medical wording. (guide audit run 1: reader states reference-only and exact-product limitations)
 - [x] 340. label reader: Add or extend regression coverage. (CI 59: browser: long label reader)
-- [ ] 341. section navigation: Refine visual hierarchy and spacing.
+- [x] 341. section navigation: Refine visual hierarchy and spacing. (guide audit run 1: section navigation is grouped with readable full-height buttons)
 - [x] 342. section navigation: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: .apex-reader-tools)
 - [x] 343. section navigation: Check 320px and large-text layout. (audit run 3: 320px normal and large text: .apex-reader-tools)
 - [x] 344. section navigation: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: .apex-reader-tools)
 - [x] 345. section navigation: Verify reduced-motion behavior. (audit run 2: OS reduced motion: .apex-reader-tools)
-- [ ] 346. section navigation: Test empty and populated states.
-- [ ] 347. section navigation: Test rapid repeated interaction.
-- [ ] 348. section navigation: Check offline or unavailable-service behavior where applicable.
-- [ ] 349. section navigation: Verify privacy and medical wording.
-- [ ] 350. section navigation: Add or extend regression coverage.
-- [ ] 351. source link: Refine visual hierarchy and spacing.
+- [x] 346. section navigation: Test empty and populated states. (guide audit run 1: sections distinguish present and absent content without inventing serious warnings)
+- [x] 347. section navigation: Test rapid repeated interaction. (guide audit run 1: repeated section navigation focuses the correct heading)
+- [x] 348. section navigation: Check offline or unavailable-service behavior where applicable. (guide audit run 1: loaded label section navigation remains local when offline)
+- [x] 349. section navigation: Verify privacy and medical wording. (guide audit run 1: sections identify missing API content as absent rather than safe)
+- [x] 350. section navigation: Add or extend regression coverage. (guide audit run 1: section navigation, missing passages, offline interaction)
+- [x] 351. source link: Refine visual hierarchy and spacing. (guide audit run 1: source link is a full-height separated footer action)
 - [x] 352. source link: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #fullLabel)
 - [x] 353. source link: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #fullLabel)
 - [x] 354. source link: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #fullLabel)
 - [x] 355. source link: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #fullLabel)
-- [ ] 356. source link: Test empty and populated states.
-- [ ] 357. source link: Test rapid repeated interaction.
+- [x] 356. source link: Test empty and populated states. (guide audit run 1: source link exists for selected product and is cleared on close)
+- [x] 357. source link: Test rapid repeated interaction. (guide audit run 1: repeated reopening preserves correct product link and clears prior details)
 - [ ] 358. source link: Check offline or unavailable-service behavior where applicable.
 - [x] 359. source link: Verify privacy and medical wording. (audit run 2: #medicineSheet explicitly states Read the full official label)
-- [ ] 360. source link: Add or extend regression coverage.
+- [x] 360. source link: Add or extend regression coverage. (guide audit run 1: source cleanup and repeated opening)
 - [ ] 361. bookmarks: Refine visual hierarchy and spacing.
 - [x] 362. bookmarks: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascBookmarks)
 - [x] 363. bookmarks: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascBookmarks)
 - [x] 364. bookmarks: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascBookmarks)
 - [x] 365. bookmarks: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascBookmarks)
 - [x] 366. bookmarks: Test empty and populated states. (state audit run 1: official bookmarks distinguish empty and populated saved links)
-- [ ] 367. bookmarks: Test rapid repeated interaction.
+- [x] 367. bookmarks: Test rapid repeated interaction. (guide audit run 1: repeated saving official label stores one bookmark)
 - [x] 368. bookmarks: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascBookmarks)
 - [x] 369. bookmarks: Verify privacy and medical wording. (state audit run 1: library explains that registration and exact strength need confirmation)
-- [ ] 370. bookmarks: Add or extend regression coverage.
+- [x] 370. bookmarks: Add or extend regression coverage. (guide audit run 1: duplicate bookmark prevention regression)
 - [ ] 371. Philippine registry: Refine visual hierarchy and spacing.
 - [x] 372. Philippine registry: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #verifySheet)
 - [x] 373. Philippine registry: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #verifySheet)
@@ -869,26 +869,26 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 848. recovery page: Check offline or unavailable-service behavior where applicable. (repair state audit run 7: offline repair leaves existing app caches and saved records untouched)
 - [x] 849. recovery page: Verify privacy and medical wording. (repair state audit run 7: repair wording explains saved records and connection requirements)
 - [x] 850. recovery page: Add or extend regression coverage. (CI 59: browser: startup recovery)
-- [ ] 851. network failure: Refine visual hierarchy and spacing.
-- [ ] 852. network failure: Verify accessible names and keyboard focus.
-- [ ] 853. network failure: Check 320px and large-text layout.
-- [ ] 854. network failure: Check dark theme contrast.
-- [ ] 855. network failure: Verify reduced-motion behavior.
+- [x] 851. network failure: Refine visual hierarchy and spacing. (guide audit run 1: failed search shows distinct fallback surface with registry link)
+- [x] 852. network failure: Verify accessible names and keyboard focus. (guide audit run 1: failure fallback registry link accepts keyboard focus)
+- [x] 853. network failure: Check 320px and large-text layout. (guide audit run 1: failure fallback fits compact large-text viewport)
+- [x] 854. network failure: Check dark theme contrast. (guide audit run 1: dark fallback link has readable foreground/background contrast)
+- [x] 855. network failure: Verify reduced-motion behavior. (guide audit run 1: fallback surface respects reduced motion)
 - [x] 856. network failure: Test empty and populated states. (CI 59–61: browser: module fetch failure leads to recovery page; successful normal startup)
 - [x] 857. network failure: Test rapid repeated interaction. (lens audit run 1: network failure returns safe fallback and permits retry)
-- [ ] 858. network failure: Check offline or unavailable-service behavior where applicable.
+- [x] 858. network failure: Check offline or unavailable-service behavior where applicable. (guide audit run 1: offline search shows official fallback and local names remain available)
 - [x] 859. network failure: Verify privacy and medical wording. (lens audit run 1: failed official search does not invent medicine details)
-- [ ] 860. network failure: Add or extend regression coverage.
-- [ ] 861. search cancellation: Refine visual hierarchy and spacing.
-- [ ] 862. search cancellation: Verify accessible names and keyboard focus.
-- [ ] 863. search cancellation: Check 320px and large-text layout.
-- [ ] 864. search cancellation: Check dark theme contrast.
-- [ ] 865. search cancellation: Verify reduced-motion behavior.
-- [ ] 866. search cancellation: Test empty and populated states.
+- [x] 860. network failure: Add or extend regression coverage. (guide audit run 1: failure fallback, registry focus and offline browse)
+- [x] 861. search cancellation: Refine visual hierarchy and spacing. (guide audit run 1: pending search has separate visible cancel action)
+- [x] 862. search cancellation: Verify accessible names and keyboard focus. (guide audit run 1: cancel action is named and keyboard accessible)
+- [x] 863. search cancellation: Check 320px and large-text layout. (guide audit run 1: pending cancellation control fits compact large text)
+- [x] 864. search cancellation: Check dark theme contrast. (guide audit run 1: dark cancellation control meets contrast threshold)
+- [x] 865. search cancellation: Verify reduced-motion behavior. (guide audit run 1: cancel search does not animate under reduced motion)
+- [x] 866. search cancellation: Test empty and populated states. (guide audit run 1: cancelled search returns matching browse results or explicit no-match)
 - [x] 867. search cancellation: Test rapid repeated interaction. (lens audit run 1: rapid typing after starting official search prevents old result from overwriting browse results)
 - [ ] 868. search cancellation: Check offline or unavailable-service behavior where applicable.
 - [ ] 869. search cancellation: Verify privacy and medical wording.
-- [ ] 870. search cancellation: Add or extend regression coverage.
+- [x] 870. search cancellation: Add or extend regression coverage. (guide audit run 1: cancellation and stale response regression)
 - [x] 871. storage failure: Refine visual hierarchy and spacing. (state audit run 4: storage write notice has a clear heading and separated full-height actions)
 - [x] 872. storage failure: Verify accessible names and keyboard focus. (state audit run 4: recovery controls have visible names and keyboard focus)
 - [x] 873. storage failure: Check 320px and large-text layout. (state audit run 4: storage recovery panel fits 320px and large text)
