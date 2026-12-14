@@ -617,3 +617,5 @@ body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:
 #medForm .medicine-input-wrap>input{font-size:14px}
 #smartComboDialog .smart-combo-fields .medicine-suggest-list{margin-top:-6px}
 @media(max-width:350px){#smartOfflineGuide .medicine-guide-actions button{padding:7px 5px;gap:4px;font-size:11px}#smartOfflineGuide .lens-launch strong{font-size:11px}}
+
+.medicine-suggest-list button,.medicine-complete-button{touch-action:manipulation}.medicine-input-wrap .medicine-input-ghost{z-index:1}.medicine-input-wrap>input{position:relative}
