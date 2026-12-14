@@ -46,7 +46,7 @@ function go(id,{scroll=true,animate=true}={}){
  alignLens($('#dock'));
  $('#title').textContent=tabs.find(t=>t[0]===id)[2];
  render();if(scroll){try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch{window.scrollTo(0,0)}}
- if(previousView!==id&&animate&&motionAllowed())routeAnimation=routeMotion(target,$('#title'),$('#routeWash'),tabs.findIndex(t=>t[0]===id)>tabs.findIndex(t=>t[0]===previousView)?1:-1);
+ if(previousView!==id&&animate&&motionAllowed())routeAnimation=routeMotion(target,$('#title'));
  document.dispatchEvent(new CustomEvent('nainom:routechange',{detail:{id}}));
 }
 function navigate(id,{transition=false}={}){
@@ -57,7 +57,7 @@ function navigate(id,{transition=false}={}){
  if(pendingRoute===id)return;
  cancelRouteIntent();for(const animation of routeAnimation)animation.cancel();routeAnimation=[];
  pendingRoute=id;document.body.dataset.routePending=id;
- routeExit=animateSafe(document.getElementById(active),[{opacity:1},{opacity:.78}],{duration:FLOW_TIMING.exit,easing:'cubic-bezier(.42,0,.75,1)',fill:'forwards'});
+ routeExit=animateSafe(document.getElementById(active),[{opacity:1,transform:'translate3d(0,0,0)'},{opacity:1,transform:'translate3d(0,-2px,0)'}],{duration:FLOW_TIMING.exit,easing:'cubic-bezier(.42,0,.75,1)',fill:'forwards'});
  if(!routeExit){commit();return}
  routeTimer=setTimeout(()=>{if(pendingRoute===id)commit()},FLOW_TIMING.exit)
 }

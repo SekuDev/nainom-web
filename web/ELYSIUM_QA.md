@@ -14,3 +14,6 @@ Build 49 passed on 2f1f9a5. This change extends validated local example-record e
 
 ## Calendar export hardening
 Escapes standalone carriage returns, strips invalid control characters, folds long lines at UTF-8 boundaries, and requires an explicit boolean opt-in to expose names. Added regression coverage. No notification scheduling or clinical interpretation was added. New CI and external calendar import verification pending.
+
+## Motion continuity batch
+Builds 50 and 51 passed. Removed the page-wide luminous optical sweep and opacity dips from route arrivals, departures, headings and dialog surfaces. Preserved coordinated spatial motion and reduced-motion behavior. Static care-sheet backdrops avoid a second luminance ramp. Updated unit and browser assertions; physical-device verification remains necessary for the reported flash.
