@@ -9,12 +9,12 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 4. greeting: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: .asc-brief)
 - [x] 5. greeting: Verify reduced-motion behavior. (audit run 2: OS reduced motion: .asc-brief)
 - [x] 6. greeting: Test empty and populated states. (state audit run 1: greeting shows generic message without appointments and a date/time with an appointment)
-- [ ] 7. greeting: Test rapid repeated interaction.
+- [x] 7. greeting: Test rapid repeated interaction. (state audit run 10: repeated home navigation keeps one greeting and generic appointment summary)
 - [x] 8. greeting: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: .asc-brief)
 - [x] 9. greeting: Verify privacy and medical wording. (state audit run 1: greeting does not disclose appointment title)
-- [ ] 10. greeting: Add or extend regression coverage.
+- [x] 10. greeting: Add or extend regression coverage. (state audit run 10: repeated home greeting and privacy-preserving appointment summary regression)
 - [x] 11. progress instrument: Refine visual hierarchy and spacing. (composition audit run 7: progress uses separated stat cards with readable vertical padding)
-- [ ] 12. progress instrument: Verify accessible names and keyboard focus.
+- [x] 12. progress instrument: Verify accessible names and keyboard focus. (state audit run 10: dose progress summary has named keyboard-accessible region)
 - [x] 13. progress instrument: Check 320px and large-text layout. (audit run 2: 320px normal and large text: .home-summary)
 - [x] 14. progress instrument: Check dark theme contrast. (audit run 6: sampled visible text contrast in dark theme: .home-summary)
 - [x] 15. progress instrument: Verify reduced-motion behavior. (audit run 2: OS reduced motion: .home-summary)
@@ -31,7 +31,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 26. date rail: Test empty and populated states. (state audit run 1: date rail renders seven days with or without records)
 - [x] 27. date rail: Test rapid repeated interaction. (audit run 5 completed subcheck: date rail repeated selection keeps exactly one pressed date)
 - [x] 28. date rail: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #week)
-- [ ] 29. date rail: Verify privacy and medical wording.
+- [x] 29. date rail: Verify privacy and medical wording. (state audit run 10: date rail wording distinguishes activity records from confirmed medicine use)
 - [x] 30. date rail: Add or extend regression coverage. (CI 59: browser: seven date rail cells)
 - [x] 31. schedule filter: Refine visual hierarchy and spacing. (composition audit run 7: schedule filters grouped in one padded surface with 44px actions)
 - [x] 32. schedule filter: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #filters)
@@ -41,7 +41,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 36. schedule filter: Test empty and populated states. (CI 59–61: browser: taken filter populated, then undo empties it)
 - [x] 37. schedule filter: Test rapid repeated interaction. (audit run 5 completed subcheck: repeated schedule filter switches do not duplicate records)
 - [x] 38. schedule filter: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #filters)
-- [ ] 39. schedule filter: Verify privacy and medical wording.
+- [x] 39. schedule filter: Verify privacy and medical wording. (state audit run 10: schedule filters explicitly do not change prescribed schedules)
 - [x] 40. schedule filter: Add or extend regression coverage. (CI 59: browser: taken filter)
 - [x] 41. next dose: Refine visual hierarchy and spacing. (composition audit run 7: next dose has separated summary and full-height action)
 - [x] 42. next dose: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #nextDose)
@@ -53,13 +53,13 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 48. next dose: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #nextDose)
 - [x] 49. next dose: Verify privacy and medical wording. (audit run 5 completed subcheck: next dose explicitly asks to mark a record)
 - [x] 50. next dose: Add or extend regression coverage. (CI 59: browser: repeated next-dose action)
-- [ ] 51. dose history: Refine visual hierarchy and spacing.
-- [ ] 52. dose history: Verify accessible names and keyboard focus.
+- [x] 51. dose history: Refine visual hierarchy and spacing. (state audit run 10: dose record row uses separate padded reading surface)
+- [x] 52. dose history: Verify accessible names and keyboard focus. (state audit run 10: dose history is a named focusable reading region)
 - [x] 53. dose history: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #history)
 - [x] 54. dose history: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #history)
 - [x] 55. dose history: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #history)
 - [x] 56. dose history: Test empty and populated states. (state audit run 1: dose history distinguishes no recorded entries from recorded dose)
-- [ ] 57. dose history: Test rapid repeated interaction.
+- [x] 57. dose history: Test rapid repeated interaction. (state audit run 10: repeated history searches return original record without duplication)
 - [x] 58. dose history: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #history)
 - [x] 59. dose history: Verify privacy and medical wording. (state audit run 1: dose history states recorded, not inferred adherence)
 - [x] 60. dose history: Add or extend regression coverage. (CI 59: engine: multiple times preserve separate recorded slots)
@@ -83,15 +83,15 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 78. care agenda: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: .asc-agenda-link)
 - [ ] 79. care agenda: Verify privacy and medical wording.
 - [x] 80. care agenda: Add or extend regression coverage. (CI 59: ascension: local care agenda and hiding)
-- [ ] 81. empty schedule: Refine visual hierarchy and spacing.
-- [ ] 82. empty schedule: Verify accessible names and keyboard focus.
-- [ ] 83. empty schedule: Check 320px and large-text layout.
-- [ ] 84. empty schedule: Check dark theme contrast.
-- [ ] 85. empty schedule: Verify reduced-motion behavior.
+- [x] 81. empty schedule: Refine visual hierarchy and spacing. (state audit run 10: empty schedule has distinct padded surface and full-height action)
+- [x] 82. empty schedule: Verify accessible names and keyboard focus. (state audit run 10: empty schedule has named group and focusable add action)
+- [x] 83. empty schedule: Check 320px and large-text layout. (state audit run 10: empty schedule fits 320px large-text display)
+- [x] 84. empty schedule: Check dark theme contrast. (state audit run 10: dark empty schedule text and solid background meet contrast threshold)
+- [x] 85. empty schedule: Verify reduced-motion behavior. (state audit run 10: empty schedule has no running animation under reduced motion)
 - [x] 86. empty schedule: Test empty and populated states. (CI 59–61: ascension: local agenda includes eligible dates and respects completion/hiding)
 - [x] 87. empty schedule: Test rapid repeated interaction. (state audit run 1: repeated navigation leaves one empty-schedule message)
-- [ ] 88. empty schedule: Check offline or unavailable-service behavior where applicable.
-- [ ] 89. empty schedule: Verify privacy and medical wording.
+- [x] 88. empty schedule: Check offline or unavailable-service behavior where applicable. (state audit run 10: empty schedule remains available on cached offline restart)
+- [x] 89. empty schedule: Verify privacy and medical wording. (state audit run 10: empty schedule explicitly does not advise stopping or changing treatment)
 - [x] 90. empty schedule: Add or extend regression coverage. (CI 59: engine: empty progress)
 - [x] 91. supply dates: Refine visual hierarchy and spacing. (composition audit run 7: supply section keeps heading and cabinet action separate)
 - [x] 92. supply dates: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #supplyPanel)
@@ -99,7 +99,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 94. supply dates: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #supplyPanel)
 - [x] 95. supply dates: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #supplyPanel)
 - [x] 96. supply dates: Test empty and populated states. (CI 59–61: engine: empty and populated schedule progress)
-- [ ] 97. supply dates: Test rapid repeated interaction.
+- [x] 97. supply dates: Test rapid repeated interaction. (state audit run 10: repeated supply navigation keeps original supply dates)
 - [x] 98. supply dates: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #supplyPanel)
 - [x] 99. supply dates: Verify privacy and medical wording. (state audit run 1: supply notices show refill and expiry dates without treatment recommendations)
 - [x] 100. supply dates: Add or extend regression coverage. (CI 59: engine: supply overview)
@@ -136,7 +136,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 129. active list: Verify privacy and medical wording. (audit run 6: active medicine list excludes ended entries)
 - [ ] 130. active list: Add or extend regression coverage.
 - [x] 131. low stock: Refine visual hierarchy and spacing. (composition audit run 7: low-stock notice visually distinct from medicine cards)
-- [ ] 132. low stock: Verify accessible names and keyboard focus.
+- [x] 132. low stock: Verify accessible names and keyboard focus. (state audit run 10: low-stock view is named and keyboard focusable)
 - [x] 133. low stock: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #stockOverview)
 - [x] 134. low stock: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #stockOverview)
 - [x] 135. low stock: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #stockOverview)
@@ -155,7 +155,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 148. ended list: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #cabinetList)
 - [x] 149. ended list: Verify privacy and medical wording. (audit run 5 completed subcheck: ended schedule preserves past records and has no active editing controls)
 - [x] 150. ended list: Add or extend regression coverage. (CI 59: engine: scheduleEnded)
-- [ ] 151. package records: Refine visual hierarchy and spacing.
+- [x] 151. package records: Refine visual hierarchy and spacing. (state audit run 10: package record rows provide separated visual surfaces)
 - [x] 152. package records: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #packageSheet)
 - [x] 153. package records: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #packageSheet)
 - [x] 154. package records: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #packageSheet)
@@ -165,33 +165,33 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 158. package records: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #packageSheet)
 - [x] 159. package records: Verify privacy and medical wording. (audit run 5 completed subcheck: package records show counted units and printed expiry separately)
 - [x] 160. package records: Add or extend regression coverage. (CI 59: browser: package edit and reload)
-- [ ] 161. stock history: Refine visual hierarchy and spacing.
-- [ ] 162. stock history: Verify accessible names and keyboard focus.
+- [x] 161. stock history: Refine visual hierarchy and spacing. (state audit run 10: counted stock history separates each saved count in padded row)
+- [x] 162. stock history: Verify accessible names and keyboard focus. (state audit run 10: counted stock history has named focusable reading region)
 - [x] 163. stock history: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascStockHistory)
 - [x] 164. stock history: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #ascStockHistory)
 - [x] 165. stock history: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascStockHistory)
 - [x] 166. stock history: Test empty and populated states. (CI 59–61: browser: package creation, correction and reload)
-- [ ] 167. stock history: Test rapid repeated interaction.
+- [x] 167. stock history: Test rapid repeated interaction. (state audit run 10: repeated planner opening preserves count history without duplication)
 - [x] 168. stock history: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascStockHistory)
-- [ ] 169. stock history: Verify privacy and medical wording.
-- [ ] 170. stock history: Add or extend regression coverage.
-- [ ] 171. refill dates: Refine visual hierarchy and spacing.
+- [x] 169. stock history: Verify privacy and medical wording. (state audit run 10: stock history wording distinguishes counted supply from dose records and suitability)
+- [x] 170. stock history: Add or extend regression coverage. (state audit run 10: counted-stock save, repeat submission and history regression)
+- [x] 171. refill dates: Refine visual hierarchy and spacing. (state audit run 10: refill control is within a separated date surface)
 - [x] 172. refill dates: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #stockForm [name=refill])
 - [x] 173. refill dates: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #stockForm [name=refill])
 - [x] 174. refill dates: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #stockForm [name=refill])
 - [x] 175. refill dates: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #stockForm [name=refill])
 - [x] 176. refill dates: Test empty and populated states. (state audit run 1: stock form distinguishes absent refill date from saved refill date)
-- [ ] 177. refill dates: Test rapid repeated interaction.
+- [x] 177. refill dates: Test rapid repeated interaction. (state audit run 10: repeated stock submission records a single refill entry)
 - [x] 178. refill dates: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #stockForm [name=refill])
 - [x] 179. refill dates: Verify privacy and medical wording. (audit run 5 completed subcheck: refill dates are described as dates, not doses)
 - [x] 180. refill dates: Add or extend regression coverage. (CI 59: browser: refill date)
-- [ ] 181. expiry dates: Refine visual hierarchy and spacing.
+- [x] 181. expiry dates: Refine visual hierarchy and spacing. (state audit run 10: expiry control is within the padded date surface and clearly labelled)
 - [x] 182. expiry dates: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #stockForm [name=expiry])
 - [x] 183. expiry dates: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #stockForm [name=expiry])
 - [x] 184. expiry dates: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #stockForm [name=expiry])
 - [x] 185. expiry dates: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #stockForm [name=expiry])
 - [x] 186. expiry dates: Test empty and populated states. (CI 59–61: engine: invalid date handling; browser: saved refill)
-- [ ] 187. expiry dates: Test rapid repeated interaction.
+- [x] 187. expiry dates: Test rapid repeated interaction. (state audit run 10: repeated expiry edit creates only one counted-stock history entry)
 - [x] 188. expiry dates: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #stockForm [name=expiry])
 - [x] 189. expiry dates: Verify privacy and medical wording. (audit run 5 completed subcheck: expiry dates are displayed distinctly from refill dates)
 - [x] 190. expiry dates: Add or extend regression coverage. (CI 59: engine: stock date validation)
@@ -208,12 +208,12 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 
 ## Journal
 - [x] 201. weekly chart: Refine visual hierarchy and spacing. (composition audit run 7: weekly chart uses a padded reading surface)
-- [ ] 202. weekly chart: Verify accessible names and keyboard focus.
+- [x] 202. weekly chart: Verify accessible names and keyboard focus. (state audit run 10: weekly chart is a named focusable region with labelled daily counts)
 - [x] 203. weekly chart: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #weekBars)
 - [x] 204. weekly chart: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #weekBars)
 - [x] 205. weekly chart: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #weekBars)
 - [x] 206. weekly chart: Test empty and populated states. (state audit run 1: weekly chart distinguishes empty period and populated records)
-- [ ] 207. weekly chart: Test rapid repeated interaction.
+- [x] 207. weekly chart: Test rapid repeated interaction. (state audit run 10: weekly chart preserves seven bars on repeated route switching)
 - [x] 208. weekly chart: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #weekBars)
 - [x] 209. weekly chart: Verify privacy and medical wording. (audit run 5 completed subcheck: weekly chart explains missing records are not proof of missed doses)
 - [x] 210. weekly chart: Add or extend regression coverage. (CI 59: browser: weekly chart stability)
@@ -233,11 +233,11 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 224. notes: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #notes)
 - [x] 225. notes: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #notes)
 - [x] 226. notes: Test empty and populated states. (state audit run 1: notes list distinguishes missing and recorded notes)
-- [ ] 227. notes: Test rapid repeated interaction.
+- [x] 227. notes: Test rapid repeated interaction. (state audit run 10: repeated note filtering preserves exactly one original note)
 - [x] 228. notes: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #notes)
-- [ ] 229. notes: Verify privacy and medical wording.
+- [x] 229. notes: Verify privacy and medical wording. (state audit run 10: journal notes warn against personal health details and clinical interpretation)
 - [x] 230. notes: Add or extend regression coverage. (CI 59: browser: journal notes and vault)
-- [ ] 231. record search: Refine visual hierarchy and spacing.
+- [x] 231. record search: Refine visual hierarchy and spacing. (state audit run 10: journal search and period have separate padded controls)
 - [x] 232. record search: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #journalQuery)
 - [x] 233. record search: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #journalQuery)
 - [x] 234. record search: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #journalQuery)

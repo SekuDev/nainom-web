@@ -145,3 +145,6 @@ Added named focusable summaries, separated empty-state and history surfaces, exp
 
 ## CareVault verification
 Security audit run 11 passed all 45 scenarios. Recorded 29 precisely matched entries (811/1000). Real browser encryption and offline rotation/locking tested; concealment uses simulated document visibility and does not establish OS preview protection.
+
+## Daily records verification
+State audit run 10 passed 158/158. Recorded 32 new scoped checks (843/1000) including greeting/stock regression, accessible summaries, offline empty state and duplicate stock submission prevention.
