@@ -35,3 +35,6 @@ Reset optional report categories and history period on each open and close, clea
 
 ## Celestial startup and report regression correction
 Build 56 passed. Build 57 failed opening the care summary because its reset iterated a single DOM element rather than a collection. Corrected the selector and guarded delayed close cleanup on reopening. Replaced the signature with faint angular star connections, unrelated field stars and orbital arcs; connections dissolve before the six-second intro ends. Decorative SVG contains no name text or accessible name. User visual review and new CI pending.
+
+## Date and time picker safeguards
+Added shared date/time validation, disabled Apply for invalid values, respected min/max when opening, disabled unavailable today and boundary month controls, and guarded against reopening/reset races. Unit and browser checks added. Native date/time inputs remain available. CI pending.

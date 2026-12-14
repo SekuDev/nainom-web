@@ -43,3 +43,6 @@ export function familyTasks(profile,filter='all',query=''){const words=String(qu
 
 // Filter already eligible local care dates; no clinical priority is inferred.
 export function filterCareAgenda(items,today,kind='all',when='all'){return items.filter(i=>(kind==='all'||i.kind===kind)&&(when==='all'||(when==='past'&&i.day<today)||(when==='today'&&i.day===today)||(when==='future'&&i.day>today)))}
+
+// Picker validation shares native input limits and never changes the field until Apply.
+export function pickerValueAllowed(type,value,min='',max=''){if(type==='date'?!date(value):type==='time'?!time(value):true)return false;return (!min||value>=min)&&(!max||value<=max)}
