@@ -619,3 +619,24 @@ body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:
 @media(max-width:350px){#smartOfflineGuide .medicine-guide-actions button{padding:7px 5px;gap:4px;font-size:11px}#smartOfflineGuide .lens-launch strong{font-size:11px}}
 
 .medicine-suggest-list button,.medicine-complete-button{touch-action:manipulation}.medicine-input-wrap .medicine-input-ghost{z-index:1}.medicine-input-wrap>input{position:relative}
+
+/* Dose safety and category icons. Icons never identify physical pills or products. */
+.dose-review-area[hidden]{display:none!important}
+.dose-review-area{min-width:0;scroll-margin:20px}
+.dose-review-card{display:grid;gap:7px;min-width:0;padding:12px 14px;border:1px solid var(--edge);border-left:4px solid var(--accent);border-radius:15px;background:var(--paper);overflow-wrap:anywhere}
+.dose-review-card[data-level=exceeds],.dose-review-card[data-level=review]{border-left-color:#bd5151;background:color-mix(in srgb,var(--paper) 94%,#b94a4a)}
+.dose-review-card[data-level=incomplete],.dose-review-card[data-level=uncovered]{border-left-color:#b18145}
+.dose-review-card strong{font-size:14px;line-height:1.4;color:var(--ink)}
+.dose-review-card p{font-size:13px;line-height:1.55;color:var(--ink);margin:0}
+.dose-review-card details{font-size:12px;color:var(--soft);line-height:1.5}
+.dose-review-card details p{margin:5px 0;font-size:12px;color:var(--soft)}
+.dose-review-card a{color:var(--accent);display:inline-block;min-height:36px}
+.dose-risk-label{display:inline-block;color:var(--ink);border-left:3px solid #bd5151;padding-left:7px;margin-top:5px;font-weight:700}
+.combo-medicine-card{display:grid;gap:8px;padding:12px;border:1px solid var(--edge);border-radius:17px;background:var(--paper);min-width:0}
+.combo-dose-results{display:grid;gap:8px;margin-top:14px}
+.combo-dose-results h3,.combo-dose-results h4{margin:4px 0;color:var(--ink)}
+.smart-combo-result [data-safety-alert=true]{border-left:4px solid #b18145}
+.med-art:has(.medicine-symbol),.medicine-card-art:has(.medicine-symbol){background:transparent;border:0;box-shadow:none;overflow:visible;display:grid;place-items:center}
+.medicine-symbol{--symbol-tint:#6e6bc5;display:grid;place-items:center;width:100%;height:100%;min-width:36px;min-height:36px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--symbol-tint) 40%,var(--edge));border-radius:14px;background:linear-gradient(150deg,color-mix(in srgb,var(--paper) 75%,var(--symbol-tint)),color-mix(in srgb,var(--stage) 94%,var(--symbol-tint)));color:var(--symbol-tint);box-shadow:inset 0 1px 0 #ffffff44}
+.medicine-symbol[data-kind=infection]{--symbol-tint:#3f847e}.medicine-symbol[data-kind=allergy]{--symbol-tint:#7471c8}.medicine-symbol[data-kind=pain]{--symbol-tint:#9b6688}.medicine-symbol[data-kind=heart]{--symbol-tint:#b66b68}.medicine-symbol[data-kind=metabolic]{--symbol-tint:#597ead}.medicine-symbol[data-kind=supplement]{--symbol-tint:#a47743}.medicine-symbol[data-kind=digestive]{--symbol-tint:#54846a}
+.medicine-symbol svg{width:55%;height:55%;max-width:30px;max-height:30px;stroke:currentColor}
