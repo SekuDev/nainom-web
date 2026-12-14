@@ -108,3 +108,6 @@ See QA_REVIEW.md. Local storage conflict handling is best effort, not a transact
 
 ## Foundation optimization
 See PERFORMANCE_REVIEW.md. Prioritize bounded DOM work, single-pass schedule calculations, cancellation of obsolete requests, and mobile-friendly rendering. No changes to medical recommendations or data format.
+
+## CareVault milestone 1
+See CAREVAULT.md. Local experimental encryption; no clinical approval or cloud expansion claimed.
