@@ -572,3 +572,48 @@ body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:
 #today #timeline:empty{display:none}
 
 .smart-profile-dialog .smart-info-card a{font-size:13px;color:var(--accent);min-height:32px;display:inline-flex;align-items:center}
+
+/* Compact medicine discovery and deliberate, native-input completion. */
+#explore #smartOfflineGuide{gap:9px}
+#smartOfflineGuide .online-head{margin:0;padding:0;align-items:start}
+#smartOfflineGuide .online-head p{margin-top:4px;font-size:13px;line-height:1.45}
+#smartOfflineGuide .medicine-guide-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;min-width:0}
+#smartOfflineGuide .medicine-guide-actions button{box-sizing:border-box;min-width:0;min-height:50px;width:100%;margin:0;padding:8px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;white-space:normal;text-align:left;line-height:1.2}
+#smartOfflineGuide .guide-quick-action{color:var(--ink);background:var(--stage);border:1px solid var(--edge);font-size:12px;font-weight:650}
+#smartOfflineGuide .guide-quick-action>span:first-child{font-size:20px;color:var(--accent)}
+#smartOfflineGuide .medicine-guide-actions .lens-launch{background:#172b45;color:#fff;border:1px solid #385371;justify-content:flex-start}
+#smartOfflineGuide .lens-launch>span:first-child{font-size:21px;color:#a4e7df;flex:0 0 auto}
+#smartOfflineGuide .lens-launch>span:nth-child(2){min-width:0;flex:1}
+#smartOfflineGuide .lens-launch strong{font-size:12px;color:#fff}
+#smartOfflineGuide .lens-launch small{display:none}
+#smartOfflineGuide .lens-launch>span:last-child{color:#dce8f8}
+#smartOfflineGuide .guide-search{margin:0;display:grid;gap:5px;min-width:0}
+#smartOfflineGuide .guide-results-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+#smartOfflineGuide #guideCount{font-size:12px;color:var(--soft);line-height:1.4;flex:1 1 100px;min-width:0}
+#smartOfflineGuide #apexGuideTools{padding:0;gap:5px;flex:0 1 auto;justify-content:flex-end}
+#smartOfflineGuide #apexGuideTools select{min-width:86px;max-width:136px;min-height:44px;padding:5px 8px;font-size:12px}
+#smartOfflineGuide .guide-letter-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#smartOfflineGuide .guide-pagination{margin:0}
+#smartOfflineGuide .guide-toolbar{margin:0;padding:10px;gap:6px;background:var(--paper)}
+#smartOfflineGuide .guide-online-copy{font-size:12px;color:var(--soft);flex:1;min-width:0}
+#smartOfflineGuide #elyCancelScope{display:none}
+#smartOfflineGuide:has(#guideCancel:not([hidden])) #elyCancelScope{display:block;margin:0}
+#smartOfflineGuide .guide-list .medicine-row{min-height:54px;margin:0;padding:9px 11px}
+#smartOfflineGuide .guide-list .medicine-row .guide-row-copy strong{line-height:1.35}
+.medicine-input-wrap{position:relative;display:block;width:100%;min-width:0;max-width:100%}
+.medicine-input-wrap>input{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:48px;border:1px solid var(--edge);border-radius:14px;padding:10px 12px;background:var(--paper);color:var(--ink);font:inherit;text-align:left}
+.medicine-input-wrap .medicine-input-ghost{position:absolute;top:50%;transform:translateY(-50%);overflow:hidden;white-space:pre;pointer-events:none;color:var(--soft);opacity:.75;line-height:1.3;text-align:left}
+.medicine-input-ghost[hidden],.medicine-completion-hint[hidden],.medicine-suggest-list[hidden]{display:none!important}
+.medicine-ghost-prefix{visibility:hidden}
+.medicine-completion-hint{display:flex;justify-content:flex-start;min-width:0;margin-top:-4px}
+.medicine-complete-button{min-height:36px;padding:6px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--stage);color:var(--accent);font-size:12px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.medicine-suggest-list{display:grid;gap:3px;border:1px solid var(--edge);border-radius:14px;background:var(--paper);padding:5px;min-width:0;max-width:100%;margin-top:-5px}
+.medicine-suggest-title{padding:5px 8px;color:var(--soft);font-size:11px;line-height:1.3}
+.medicine-suggest-list .medicine-suggest-option{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:44px;width:100%;min-width:0;padding:6px 9px;border:1px solid transparent;border-radius:10px;background:var(--stage);color:var(--ink);white-space:normal}
+.medicine-suggest-option>span:first-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.medicine-suggest-option strong{font-size:13px;line-height:1.3}.medicine-suggest-option small{font-size:11px;line-height:1.3;color:var(--soft)}
+.medicine-suggest-option:focus-visible,.medicine-complete-button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#medForm label:has(.medicine-input-wrap){display:grid;gap:5px;min-width:0;align-content:start}
+#medForm .medicine-input-wrap>input{font-size:14px}
+#smartComboDialog .smart-combo-fields .medicine-suggest-list{margin-top:-6px}
+@media(max-width:350px){#smartOfflineGuide .medicine-guide-actions button{padding:7px 5px;gap:4px;font-size:11px}#smartOfflineGuide .lens-launch strong{font-size:11px}}
