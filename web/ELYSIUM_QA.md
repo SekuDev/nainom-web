@@ -127,3 +127,6 @@ State audit run 9 passed 128/128. Recorded 18 additional precisely matched check
 
 ## Lens local workspace and request safety
 Added explicit clear-photo/text control, single-flight camera/OCR operations, stale-result invalidation, object URL cleanup, named file input and grouped controls. Expanded simulated browser media and recognition coverage with compact layout, focus, dark contrast, reduced motion, offline local operations, repeated requests and cleanup. No claim of physical-camera or recognition accuracy. CI pending.
+
+## Official medicine guide reliability
+Added explicit cancellation, accessible pending state, direct official registry fallback, focused section navigation, stale source URL/text cleanup and guarded clipboard status. Dedicated browser audit uses synthetic label fixtures only; it does not verify real product label completeness or clinical suitability. New CI pending.

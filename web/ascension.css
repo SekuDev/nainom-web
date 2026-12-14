@@ -380,3 +380,18 @@ body[data-theme=night] .home-summary .statline>div{background:#142238d9;border-r
 #lensSheet #lensBarcode:not([hidden]){min-height:44px;width:100%;padding:10px;border:1px solid var(--edge);border-radius:14px;background:var(--stage);color:var(--ink)}
 #lensSheet .ely-lens-note{font-size:12px;color:var(--soft);line-height:1.5;margin:9px 0}
 #lensSheet :is(#lensStatus,#ascLensStatus,#lensBarcodeResult):not(:empty){padding:10px 12px;border-radius:12px;background:var(--apex-surface);line-height:1.5;overflow-wrap:anywhere}
+
+/* Official source navigation: explicit pending state, fallback and readable references. */
+.guide-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px;border:1px solid var(--edge);border-radius:15px;background:var(--paper)}
+.guide-toolbar #guideCount{flex:1 1 100px;min-width:0;line-height:1.4}
+.guide-toolbar button{min-height:44px;padding:8px 11px;white-space:normal}
+#guideCancel[hidden]{display:none}
+.ely-guide-fallback{padding:14px;border:1px solid var(--edge);border-radius:15px;background:var(--paper);line-height:1.5}
+.ely-guide-fallback a,.medicine-source-footer a{display:block;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--edge);background:var(--stage);color:var(--ink);overflow-wrap:anywhere}
+.label-section-nav{padding:10px;border:1px solid var(--edge);border-radius:15px;background:var(--paper)}
+.label-section-nav button{min-height:44px;padding:8px 10px}
+.label-section h3:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#ascBookmarks .asc-row{padding:14px;border-left:3px solid var(--accent)}
+#verifySheet .care-steps{padding:14px 14px 14px 32px;background:var(--paper);border:1px solid var(--edge);border-radius:16px}
+#questionsSheet .care-check{margin:7px 0;padding:12px;border:1px solid var(--edge);border-radius:13px}
+#glossarySheet .care-term{margin:7px 0;padding:12px;border:1px solid var(--edge);border-radius:13px}
