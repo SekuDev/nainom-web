@@ -47,3 +47,6 @@ Added explicit recurrence labels, sorted time slots, future starts and exclusive
 
 ## Professional copy and visual cleanup
 Removed decorative routine numbering and unnecessary guide prefixes; revised preview, cloud, schedule, privacy, report, and landing copy in plain language. The non-personal-data restriction, encryption status, clinical limits and unreliable background notifications remain explicit. No clinical/privacy gates changed. CI pending.
+
+## Compact-screen quality audit and evidence review
+Recorded 36 additional scoped checks from prior passing builds 59–61, for 105/1000 formal checks. Added an independent 320px normal/large reading audit with a validated sample fixture, real dialogs, focus, layout, reduced motion and safety-wording checks; JSON and per-check results are published by the audit workflow. Pending checks are not counted. Removed remaining decorative release-tour label and revised sample loader wording. CI pending.

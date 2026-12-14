@@ -1,0 +1,27 @@
+name: Elysium quality audit
+on:
+  push:
+    branches: [main]
+    paths: ['web/elysium-quality.test.mjs', '.github/workflows/elysium-quality.yml']
+  workflow_dispatch:
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node web/build.mjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium
+      - run: |
+          python web/pages-test-server.py > /tmp/nainom-quality-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/app > /dev/null && break; sleep 1; done
+          node web/elysium-quality.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: elysium-quality-evidence
+          path: artifacts/elysium-quality.json
+          if-no-files-found: ignore

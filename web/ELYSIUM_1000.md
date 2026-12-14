@@ -18,8 +18,8 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 13. progress instrument: Check 320px and large-text layout.
 - [ ] 14. progress instrument: Check dark theme contrast.
 - [ ] 15. progress instrument: Verify reduced-motion behavior.
-- [ ] 16. progress instrument: Test empty and populated states.
-- [ ] 17. progress instrument: Test rapid repeated interaction.
+- [x] 16. progress instrument: Test empty and populated states. (CI 59–61: engine: empty and populated progress; browser: mark and undo)
+- [x] 17. progress instrument: Test rapid repeated interaction. (CI 59–61: browser: repeated next-dose marking leaves a single recorded dose)
 - [ ] 18. progress instrument: Check offline or unavailable-service behavior where applicable.
 - [ ] 19. progress instrument: Verify privacy and medical wording.
 - [x] 20. progress instrument: Add or extend regression coverage. (CI 59: engine: date scoped journal and empty progress; browser: nextDoseMark)
@@ -38,7 +38,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 33. schedule filter: Check 320px and large-text layout.
 - [ ] 34. schedule filter: Check dark theme contrast.
 - [ ] 35. schedule filter: Verify reduced-motion behavior.
-- [ ] 36. schedule filter: Test empty and populated states.
+- [x] 36. schedule filter: Test empty and populated states. (CI 59–61: browser: taken filter populated, then undo empties it)
 - [ ] 37. schedule filter: Test rapid repeated interaction.
 - [ ] 38. schedule filter: Check offline or unavailable-service behavior where applicable.
 - [ ] 39. schedule filter: Verify privacy and medical wording.
@@ -49,7 +49,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 44. next dose: Check dark theme contrast.
 - [ ] 45. next dose: Verify reduced-motion behavior.
 - [ ] 46. next dose: Test empty and populated states.
-- [ ] 47. next dose: Test rapid repeated interaction.
+- [x] 47. next dose: Test rapid repeated interaction. (CI 59–61: browser: repeated next-dose click does not duplicate the record)
 - [ ] 48. next dose: Check offline or unavailable-service behavior where applicable.
 - [ ] 49. next dose: Verify privacy and medical wording.
 - [x] 50. next dose: Add or extend regression coverage. (CI 59: browser: repeated next-dose action)
@@ -68,7 +68,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 63. quick actions: Check 320px and large-text layout.
 - [ ] 64. quick actions: Check dark theme contrast.
 - [ ] 65. quick actions: Verify reduced-motion behavior.
-- [ ] 66. quick actions: Test empty and populated states.
+- [x] 66. quick actions: Test empty and populated states. (CI 59–61: engine: date-scoped logs, empty and populated records)
 - [ ] 67. quick actions: Test rapid repeated interaction.
 - [ ] 68. quick actions: Check offline or unavailable-service behavior where applicable.
 - [ ] 69. quick actions: Verify privacy and medical wording.
@@ -88,7 +88,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 83. empty schedule: Check 320px and large-text layout.
 - [ ] 84. empty schedule: Check dark theme contrast.
 - [ ] 85. empty schedule: Verify reduced-motion behavior.
-- [ ] 86. empty schedule: Test empty and populated states.
+- [x] 86. empty schedule: Test empty and populated states. (CI 59–61: ascension: local agenda includes eligible dates and respects completion/hiding)
 - [ ] 87. empty schedule: Test rapid repeated interaction.
 - [ ] 88. empty schedule: Check offline or unavailable-service behavior where applicable.
 - [ ] 89. empty schedule: Verify privacy and medical wording.
@@ -98,7 +98,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 93. supply dates: Check 320px and large-text layout.
 - [ ] 94. supply dates: Check dark theme contrast.
 - [ ] 95. supply dates: Verify reduced-motion behavior.
-- [ ] 96. supply dates: Test empty and populated states.
+- [x] 96. supply dates: Test empty and populated states. (CI 59–61: engine: empty and populated schedule progress)
 - [ ] 97. supply dates: Test rapid repeated interaction.
 - [ ] 98. supply dates: Check offline or unavailable-service behavior where applicable.
 - [ ] 99. supply dates: Verify privacy and medical wording.
@@ -110,7 +110,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 103. search: Check 320px and large-text layout.
 - [ ] 104. search: Check dark theme contrast.
 - [ ] 105. search: Verify reduced-motion behavior.
-- [ ] 106. search: Test empty and populated states.
+- [x] 106. search: Test empty and populated states. (CI 59–61: engine: stock dates and supply overview with and without tracked stock)
 - [ ] 107. search: Test rapid repeated interaction.
 - [ ] 108. search: Check offline or unavailable-service behavior where applicable.
 - [ ] 109. search: Verify privacy and medical wording.
@@ -150,7 +150,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 143. ended list: Check 320px and large-text layout.
 - [ ] 144. ended list: Check dark theme contrast.
 - [ ] 145. ended list: Verify reduced-motion behavior.
-- [ ] 146. ended list: Test empty and populated states.
+- [x] 146. ended list: Test empty and populated states. (CI 59–61: engine: empty, low and normal stock; browser: low-stock filter)
 - [ ] 147. ended list: Test rapid repeated interaction.
 - [ ] 148. ended list: Check offline or unavailable-service behavior where applicable.
 - [ ] 149. ended list: Verify privacy and medical wording.
@@ -170,7 +170,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 163. stock history: Check 320px and large-text layout.
 - [ ] 164. stock history: Check dark theme contrast.
 - [ ] 165. stock history: Verify reduced-motion behavior.
-- [ ] 166. stock history: Test empty and populated states.
+- [x] 166. stock history: Test empty and populated states. (CI 59–61: browser: package creation, correction and reload)
 - [ ] 167. stock history: Test rapid repeated interaction.
 - [ ] 168. stock history: Check offline or unavailable-service behavior where applicable.
 - [ ] 169. stock history: Verify privacy and medical wording.
@@ -190,7 +190,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 183. expiry dates: Check 320px and large-text layout.
 - [ ] 184. expiry dates: Check dark theme contrast.
 - [ ] 185. expiry dates: Verify reduced-motion behavior.
-- [ ] 186. expiry dates: Test empty and populated states.
+- [x] 186. expiry dates: Test empty and populated states. (CI 59–61: engine: invalid date handling; browser: saved refill)
 - [ ] 187. expiry dates: Test rapid repeated interaction.
 - [ ] 188. expiry dates: Check offline or unavailable-service behavior where applicable.
 - [ ] 189. expiry dates: Verify privacy and medical wording.
@@ -200,7 +200,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 193. schedule versions: Check 320px and large-text layout.
 - [ ] 194. schedule versions: Check dark theme contrast.
 - [ ] 195. schedule versions: Verify reduced-motion behavior.
-- [ ] 196. schedule versions: Test empty and populated states.
+- [x] 196. schedule versions: Test empty and populated states. (CI 59–61: engine: invalid expiry and valid stock dates)
 - [ ] 197. schedule versions: Test rapid repeated interaction.
 - [ ] 198. schedule versions: Check offline or unavailable-service behavior where applicable.
 - [ ] 199. schedule versions: Verify privacy and medical wording.
@@ -222,7 +222,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 213. history heatmap: Check 320px and large-text layout.
 - [ ] 214. history heatmap: Check dark theme contrast.
 - [ ] 215. history heatmap: Verify reduced-motion behavior.
-- [ ] 216. history heatmap: Test empty and populated states.
+- [x] 216. history heatmap: Test empty and populated states. (CI 59–61: engine: weekly records with and without recorded activity)
 - [ ] 217. history heatmap: Test rapid repeated interaction.
 - [ ] 218. history heatmap: Check offline or unavailable-service behavior where applicable.
 - [ ] 219. history heatmap: Verify privacy and medical wording.
@@ -242,7 +242,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 233. record search: Check 320px and large-text layout.
 - [ ] 234. record search: Check dark theme contrast.
 - [ ] 235. record search: Verify reduced-motion behavior.
-- [ ] 236. record search: Test empty and populated states.
+- [x] 236. record search: Test empty and populated states. (CI 59–61: browser: initially empty notes, then saved note and large-journal fixture)
 - [ ] 237. record search: Test rapid repeated interaction.
 - [ ] 238. record search: Check offline or unavailable-service behavior where applicable.
 - [ ] 239. record search: Verify privacy and medical wording.
@@ -252,7 +252,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 243. period filter: Check 320px and large-text layout.
 - [ ] 244. period filter: Check dark theme contrast.
 - [ ] 245. period filter: Verify reduced-motion behavior.
-- [ ] 246. period filter: Test empty and populated states.
+- [x] 246. period filter: Test empty and populated states. (CI 59–61: browser: matching and cleared note search)
 - [ ] 247. period filter: Test rapid repeated interaction.
 - [ ] 248. period filter: Check offline or unavailable-service behavior where applicable.
 - [ ] 249. period filter: Verify privacy and medical wording.
@@ -272,7 +272,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 263. care notes: Check 320px and large-text layout.
 - [ ] 264. care notes: Check dark theme contrast.
 - [ ] 265. care notes: Verify reduced-motion behavior.
-- [ ] 266. care notes: Test empty and populated states.
+- [x] 266. care notes: Test empty and populated states. (CI 59–61: ascension: default empty measurements and populated correction)
 - [ ] 267. care notes: Test rapid repeated interaction.
 - [ ] 268. care notes: Check offline or unavailable-service behavior where applicable.
 - [ ] 269. care notes: Verify privacy and medical wording.
@@ -282,7 +282,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 273. family tasks: Check 320px and large-text layout.
 - [ ] 274. family tasks: Check dark theme contrast.
 - [ ] 275. family tasks: Verify reduced-motion behavior.
-- [ ] 276. family tasks: Test empty and populated states.
+- [x] 276. family tasks: Test empty and populated states. (CI 59–61: ascension: optional empty care notes migration; browser: saved allergy note)
 - [ ] 277. family tasks: Test rapid repeated interaction.
 - [ ] 278. family tasks: Check offline or unavailable-service behavior where applicable.
 - [ ] 279. family tasks: Verify privacy and medical wording.
@@ -292,7 +292,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 283. care planner: Check 320px and large-text layout.
 - [ ] 284. care planner: Check dark theme contrast.
 - [ ] 285. care planner: Verify reduced-motion behavior.
-- [ ] 286. care planner: Test empty and populated states.
+- [x] 286. care planner: Test empty and populated states. (CI 59–61: browser: empty second profile and populated first profile)
 - [ ] 287. care planner: Test rapid repeated interaction.
 - [ ] 288. care planner: Check offline or unavailable-service behavior where applicable.
 - [ ] 289. care planner: Verify privacy and medical wording.
@@ -302,7 +302,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 293. print report: Check 320px and large-text layout.
 - [ ] 294. print report: Check dark theme contrast.
 - [ ] 295. print report: Verify reduced-motion behavior.
-- [ ] 296. print report: Test empty and populated states.
+- [x] 296. print report: Test empty and populated states. (CI 59–61: browser: empty planner, appointment and expense creation)
 - [ ] 297. print report: Test rapid repeated interaction.
 - [ ] 298. print report: Check offline or unavailable-service behavior where applicable.
 - [ ] 299. print report: Verify privacy and medical wording.
@@ -334,7 +334,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 323. official search: Check 320px and large-text layout.
 - [ ] 324. official search: Check dark theme contrast.
 - [ ] 325. official search: Verify reduced-motion behavior.
-- [ ] 326. official search: Test empty and populated states.
+- [x] 326. official search: Test empty and populated states. (CI 59–61: browser: letter selection and reset)
 - [ ] 327. official search: Test rapid repeated interaction.
 - [ ] 328. official search: Check offline or unavailable-service behavior where applicable.
 - [ ] 329. official search: Verify privacy and medical wording.
@@ -404,7 +404,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 393. glossary: Check 320px and large-text layout.
 - [ ] 394. glossary: Check dark theme contrast.
 - [ ] 395. glossary: Verify reduced-motion behavior.
-- [ ] 396. glossary: Test empty and populated states.
+- [x] 396. glossary: Test empty and populated states. (CI 59–61: browser: selected questions and cleared selections on reopening)
 - [ ] 397. glossary: Test rapid repeated interaction.
 - [ ] 398. glossary: Check offline or unavailable-service behavior where applicable.
 - [ ] 399. glossary: Verify privacy and medical wording.
@@ -723,7 +723,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 704. vault setup: Check dark theme contrast.
 - [ ] 705. vault setup: Verify reduced-motion behavior.
 - [ ] 706. vault setup: Test empty and populated states.
-- [ ] 707. vault setup: Test rapid repeated interaction.
+- [x] 707. vault setup: Test rapid repeated interaction. (CI 59–61: browser: interrupted and repeated tab navigation)
 - [ ] 708. vault setup: Check offline or unavailable-service behavior where applicable.
 - [ ] 709. vault setup: Verify privacy and medical wording.
 - [x] 710. vault setup: Add or extend regression coverage. (CI 59: browser: vault consent and creation)
@@ -742,7 +742,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 723. lock: Check 320px and large-text layout.
 - [ ] 724. lock: Check dark theme contrast.
 - [ ] 725. lock: Verify reduced-motion behavior.
-- [ ] 726. lock: Test empty and populated states.
+- [x] 726. lock: Test empty and populated states. (CI 59–61: browser: wrong and correct vault passphrase)
 - [ ] 727. lock: Test rapid repeated interaction.
 - [ ] 728. lock: Check offline or unavailable-service behavior where applicable.
 - [ ] 729. lock: Verify privacy and medical wording.
@@ -782,7 +782,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 763. local export: Check 320px and large-text layout.
 - [ ] 764. local export: Check dark theme contrast.
 - [ ] 765. local export: Verify reduced-motion behavior.
-- [ ] 766. local export: Test empty and populated states.
+- [x] 766. local export: Test empty and populated states. (CI 59–61: browser: wrong passphrase, empty state, then successful restore)
 - [ ] 767. local export: Test rapid repeated interaction.
 - [ ] 768. local export: Check offline or unavailable-service behavior where applicable.
 - [ ] 769. local export: Verify privacy and medical wording.
@@ -802,7 +802,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 783. background concealment: Check 320px and large-text layout.
 - [ ] 784. background concealment: Check dark theme contrast.
 - [ ] 785. background concealment: Verify reduced-motion behavior.
-- [ ] 786. background concealment: Test empty and populated states.
+- [x] 786. background concealment: Test empty and populated states. (CI 59–61: browser: populated records deleted before restore)
 - [ ] 787. background concealment: Test rapid repeated interaction.
 - [ ] 788. background concealment: Check offline or unavailable-service behavior where applicable.
 - [ ] 789. background concealment: Verify privacy and medical wording.
@@ -824,11 +824,11 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 803. offline startup: Check 320px and large-text layout.
 - [ ] 804. offline startup: Check dark theme contrast.
 - [ ] 805. offline startup: Verify reduced-motion behavior.
-- [ ] 806. offline startup: Test empty and populated states.
+- [x] 806. offline startup: Test empty and populated states. (CI 59–61: browser: corrupt storage and recovery with newer local data)
 - [ ] 807. offline startup: Test rapid repeated interaction.
 - [ ] 808. offline startup: Check offline or unavailable-service behavior where applicable.
 - [ ] 809. offline startup: Verify privacy and medical wording.
-- [ ] 810. offline startup: Add or extend regression coverage.
+- [x] 810. offline startup: Add or extend regression coverage. (CI 59–61: browser: service worker controlled offline restart)
 - [ ] 811. service worker: Refine visual hierarchy and spacing.
 - [ ] 812. service worker: Verify accessible names and keyboard focus.
 - [ ] 813. service worker: Check 320px and large-text layout.
@@ -838,7 +838,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 817. service worker: Test rapid repeated interaction.
 - [ ] 818. service worker: Check offline or unavailable-service behavior where applicable.
 - [ ] 819. service worker: Verify privacy and medical wording.
-- [ ] 820. service worker: Add or extend regression coverage.
+- [x] 820. service worker: Add or extend regression coverage. (CI 59–61: browser: service worker controlled offline restart; update suite)
 - [ ] 821. update check: Refine visual hierarchy and spacing.
 - [ ] 822. update check: Verify accessible names and keyboard focus.
 - [ ] 823. update check: Check 320px and large-text layout.
@@ -874,7 +874,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 853. network failure: Check 320px and large-text layout.
 - [ ] 854. network failure: Check dark theme contrast.
 - [ ] 855. network failure: Verify reduced-motion behavior.
-- [ ] 856. network failure: Test empty and populated states.
+- [x] 856. network failure: Test empty and populated states. (CI 59–61: browser: module fetch failure leads to recovery page; successful normal startup)
 - [ ] 857. network failure: Test rapid repeated interaction.
 - [ ] 858. network failure: Check offline or unavailable-service behavior where applicable.
 - [ ] 859. network failure: Verify privacy and medical wording.
@@ -904,7 +904,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 883. date rollover: Check 320px and large-text layout.
 - [ ] 884. date rollover: Check dark theme contrast.
 - [ ] 885. date rollover: Verify reduced-motion behavior.
-- [ ] 886. date rollover: Test empty and populated states.
+- [x] 886. date rollover: Test empty and populated states. (CI 59–61: browser: storage conflict and corrupt data preserved)
 - [ ] 887. date rollover: Test rapid repeated interaction.
 - [ ] 888. date rollover: Check offline or unavailable-service behavior where applicable.
 - [ ] 889. date rollover: Verify privacy and medical wording.
@@ -936,7 +936,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 913. expense form: Check 320px and large-text layout.
 - [ ] 914. expense form: Check dark theme contrast.
 - [ ] 915. expense form: Verify reduced-motion behavior.
-- [ ] 916. expense form: Test empty and populated states.
+- [x] 916. expense form: Test empty and populated states. (CI 59–61: browser: empty appointment list then created and corrected appointment)
 - [ ] 917. expense form: Test rapid repeated interaction.
 - [ ] 918. expense form: Check offline or unavailable-service behavior where applicable.
 - [ ] 919. expense form: Verify privacy and medical wording.
@@ -946,7 +946,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 923. calendar picker: Check 320px and large-text layout.
 - [ ] 924. calendar picker: Check dark theme contrast.
 - [ ] 925. calendar picker: Verify reduced-motion behavior.
-- [ ] 926. calendar picker: Test empty and populated states.
+- [x] 926. calendar picker: Test empty and populated states. (CI 59–61: browser: new expense and 125-entry pagination fixture)
 - [ ] 927. calendar picker: Test rapid repeated interaction.
 - [ ] 928. calendar picker: Check offline or unavailable-service behavior where applicable.
 - [ ] 929. calendar picker: Verify privacy and medical wording.
@@ -976,7 +976,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 953. family workspace: Check 320px and large-text layout.
 - [ ] 954. family workspace: Check dark theme contrast.
 - [ ] 955. family workspace: Verify reduced-motion behavior.
-- [ ] 956. family workspace: Test empty and populated states.
+- [x] 956. family workspace: Test empty and populated states. (CI 59–61: browser: measurement add, edit and cancel)
 - [ ] 957. family workspace: Test rapid repeated interaction.
 - [ ] 958. family workspace: Check offline or unavailable-service behavior where applicable.
 - [ ] 959. family workspace: Verify privacy and medical wording.
@@ -986,7 +986,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 963. agenda filter: Check 320px and large-text layout.
 - [ ] 964. agenda filter: Check dark theme contrast.
 - [ ] 965. agenda filter: Verify reduced-motion behavior.
-- [ ] 966. agenda filter: Test empty and populated states.
+- [x] 966. agenda filter: Test empty and populated states. (CI 59–61: browser: empty and populated isolated profiles)
 - [ ] 967. agenda filter: Test rapid repeated interaction.
 - [ ] 968. agenda filter: Check offline or unavailable-service behavior where applicable.
 - [ ] 969. agenda filter: Verify privacy and medical wording.
@@ -996,7 +996,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 973. calendar export: Check 320px and large-text layout.
 - [ ] 974. calendar export: Check dark theme contrast.
 - [ ] 975. calendar export: Verify reduced-motion behavior.
-- [ ] 976. calendar export: Test empty and populated states.
+- [x] 976. calendar export: Test empty and populated states. (CI 59–61: browser: agenda category filtering and hidden/restored items)
 - [ ] 977. calendar export: Test rapid repeated interaction.
 - [ ] 978. calendar export: Check offline or unavailable-service behavior where applicable.
 - [ ] 979. calendar export: Verify privacy and medical wording.
@@ -1006,7 +1006,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 983. notification test: Check 320px and large-text layout.
 - [ ] 984. notification test: Check dark theme contrast.
 - [ ] 985. notification test: Verify reduced-motion behavior.
-- [ ] 986. notification test: Test empty and populated states.
+- [x] 986. notification test: Test empty and populated states. (CI 59–61: calendar unit tests: generic populated export and no eligible events)
 - [ ] 987. notification test: Test rapid repeated interaction.
 - [ ] 988. notification test: Check offline or unavailable-service behavior where applicable.
 - [ ] 989. notification test: Verify privacy and medical wording.

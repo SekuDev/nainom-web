@@ -1,0 +1,140 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {freshAscension} from './ascension-data.mjs';
+import {dayKey,shift,logKey} from './engine.mjs';
+import {validateBackup} from './backup.mjs';
+
+const now=dayKey(),past=shift(now,-3),future=shift(now,2);
+const a={id:'audit-a',name:'Sample medicine A',dose:'Sample amount',time:'08:00',start:past,interval:1,group:'Routine',stock:{remaining:3,threshold:5,refill:future,expiry:shift(now,20)},packageEntries:[{id:'audit-box',label:'Sample package',lot:'A1',expiry:shift(now,20),units:4}]};
+const b={id:'audit-b',name:'Sample medicine B',dose:'Sample amount',time:'18:30',start:past,interval:1};
+const ended={...b,id:'audit-ended',name:'Ended schedule',end:now};
+const ascension={...freshAscension(),appointments:[{id:'visit',title:'Sample visit',day:now,time:'10:00',done:false}],expenses:[{id:'cost',title:'Sample purchase',day:now,centavos:12550}],measurements:[{id:'weight',kind:'weight',day:now,value:65,unit:'kg',second:null}],careNotes:[{id:'care',kind:'general',day:now,text:'Sample care note'}],profiles:[{id:'family',name:'Sample profile',tasks:[{id:'task',title:'Sample task',day:future,done:false}]}],stockHistory:[{id:'stock',name:a.name,day:now,remaining:3}],bookmarks:[{id:'a1234567-1234-1234-1234-123456789012',title:'Saved sample label'}]};
+const fixture={meds:[a,b,ended],logs:{[logKey(now,a.id)]:{id:a.id,day:now,name:a.name,dose:a.dose,time:a.time,recorded:new Date().toISOString()}},notes:[{id:'note',day:now,text:'Sample journal note'}],ascension};
+assert.ok(validateBackup(fixture),'audit fixture must validate');
+const results=new Map(),errors=[];
+const browser=await chromium.launch({headless:true});
+const context=await browser.newContext({viewport:{width:320,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
+await context.addInitScript(state=>{Object.defineProperty(navigator,'standalone',{configurable:true,value:true});localStorage.setItem('nainom.practice.notice.v1','1');if(!localStorage.getItem('nainom.web.sample.v1'))localStorage.setItem('nainom.web.sample.v1',JSON.stringify(state))},fixture);
+const page=await context.newPage();page.setDefaultTimeout(3500);page.on('pageerror',e=>errors.push(e.message));
+function record(id,ok,detail){const old=results.get(id);results.set(id,{id,ok:!!ok&&(!old||old.ok),detail:old&&!old.ok?old.detail:detail})}
+async function check(id,fn,description){try{await fn();record(id,true,description)}catch(e){record(id,false,String(e.message||e).slice(0,240))}}
+async function nav(id){await page.locator('#dock [data-nav='+id+']').click();await page.locator('#'+id).waitFor()}
+async function open(id,trigger){await page.locator(trigger).first().click();await page.locator('#'+id).waitFor()}
+async function close(id){await page.locator('#'+id+' [data-close-sheet]').first().click();await page.locator('#'+id).waitFor({state:'hidden'})}
+const layout=async scope=>{
+ const problems=await scope.evaluate(el=>{
+  const r=el.getBoundingClientRect(),bad=[];
+  if(!r.width||r.left< -1||r.right>innerWidth+1)bad.push('scope outside viewport');
+  for(const e of [el,...el.querySelectorAll('button,input,select,textarea,label,a,h2,h3,p,summary')]){
+   const s=getComputedStyle(e),b=e.getBoundingClientRect();
+   if(!b.width||!b.height||s.visibility==='hidden'||e.closest('[hidden]'))continue;
+   if(s.position==='absolute'&&s.opacity==='0')continue;
+   let scroller=e.parentElement;
+   while(scroller&&scroller!==el.parentElement&&!['scroll','auto'].includes(getComputedStyle(scroller).overflowX))scroller=scroller.parentElement;
+   if((b.left< -1||b.right>innerWidth+1)&&(!scroller||scroller===el.parentElement))bad.push((e.id||e.tagName)+' crosses viewport');
+   if(e.matches('button,label,p,h2,h3,summary')&&e.clientWidth>0&&e.scrollWidth>e.clientWidth+3&&!['auto','scroll'].includes(s.overflowX))bad.push((e.id||e.tagName)+' horizontal clipping');
+  }return bad.slice(0,6);
+ });
+ assert.deepEqual(problems,[]);
+};
+const keyboard=async scope=>{
+ const info=await scope.evaluate(root=>{
+  const selector='button,input:not([type=hidden]),select,textarea,a[href],summary,[tabindex][role=region]';
+  const nodes=[...(root.matches(selector)?[root]:[]),...root.querySelectorAll(selector)].filter(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return !el.disabled&&r.width&&r.height&&s.visibility!=='hidden'&&!el.closest('[hidden],[aria-hidden=true]')});
+  const problems=[];for(const el of nodes){
+   const explicit=el.getAttribute('aria-label')||(el.getAttribute('aria-labelledby')||'').split(/\s+/).map(id=>document.getElementById(id)?.textContent||'').join(' ').trim();
+   const labels=Array.from(el.labels||[]).map(l=>l.textContent).join(' ');
+   const text=el.matches('button,a,summary')?el.innerText:'';
+   const name=(explicit||labels||text||el.title||'').trim();
+   const id=el.id||el.tagName;
+   if(!name)problems.push(id+' lacks a name');
+   if(el.tabIndex<0)problems.push(id+' not keyboard reachable');
+   try{el.focus({preventScroll:true});if(document.activeElement!==el)problems.push(id+' not focusable')}catch{problems.push(id+' focus threw')}
+  }return {n:nodes.length,problems:problems.slice(0,8)};
+ });
+ assert.ok(info.n>0,'no enabled controls in scope');assert.deepEqual(info.problems,[]);
+};
+const reduced=async scope=>{
+ assert.ok(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches));
+ assert.equal(await scope.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length),0);
+};
+async function inspect(base,selector,mode,keys=true){
+ const scope=page.locator(selector).first();
+ if(!await scope.isVisible()){record(base+3,false,'scope not visible: '+selector);if(mode==='large'){record(base+5,false,'scope not visible: '+selector);if(keys)record(base+2,false,'scope not visible: '+selector)}return}
+ await check(base+3,()=>layout(scope),'320px normal and large text: '+selector);
+ if(mode==='large'){
+  if(keys)await check(base+2,()=>keyboard(scope),'named, tabbable and focusable controls: '+selector);
+  await check(base+5,()=>reduced(scope),'OS reduced motion: '+selector);
+ }
+}
+const inspectAll=async(arr,mode)=>{for(const [base,selector,keys] of arr)await inspect(base,selector,mode,keys!==false)};
+async function sheet(id,trigger,arr,mode,extra){await open(id,trigger);try{if(extra)await extra();await inspectAll(arr,mode)}finally{await close(id)}}
+try{
+ await page.goto('http://127.0.0.1:8080/app');await page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await page.locator('#startupRecovery').isVisible(),false);
+ for(const mode of ['normal','large']){
+  await nav('settings');await page.locator('[data-reading='+mode+']').click();assert.equal(await page.locator('body').getAttribute('data-reading'),mode);
+  await inspectAll([[500,'[data-theme=day]'],[510,'[data-theme=night]'],[540,'[data-reading=large]'],[550,'[data-glass=on]'],[560,'[data-glass=off]'],[820,'#checkUpdate'],[760,'#exportRecords'],[770,'#settings [data-do=reset]'],[680,'[data-motion=off]'],[670,'#testSensory']],mode);
+  await sheet('ascCustomize','#settings [data-asc-open=ascCustomize]',[[520,'#ascPalette'],[530,'#ascContrast'],[570,'#ascLayout'],[580,'#apexDesignPreview',false]],mode);
+  await sheet('ascDiagnostics','#settings [data-asc-open=ascDiagnostics]',[[890,'#ascDiagnostics']],mode);
+  await sheet('backupSheet','#openBackup',[[740,'#backupPass'],[750,'#backupRestore']],mode);
+  await open('vaultSetup','#openVault');try{await inspect(700,'#vaultSetup',mode)}finally{await page.locator('#closeVaultSetup').click();await page.locator('#vaultSetup').waitFor({state:'hidden'})}
+  await nav('today');
+  await inspectAll([[0,'.asc-brief'],[10,'.home-summary',false],[20,'#week'],[40,'#nextDose'],[60,'#ascQuick'],[70,'.asc-agenda-link'],[90,'#supplyPanel']],mode);
+  if(!await page.locator('#scheduleTools').isVisible())await page.locator('#openScheduleTools').click();
+  await inspect(30,'#filters',mode);await page.locator('#openScheduleTools').click();
+  await nav('cabinet');
+  await inspectAll([[100,'.cabinet-search'],[110,'.asc-cabinet-tools'],[120,'#cabinetList'],[130,'#stockOverview',false]],mode);
+  await page.locator('[data-cabinet-filter=ended]').click();await inspect(140,'#cabinetList',mode);await page.locator('[data-cabinet-filter=active]').click();
+  await sheet('packageSheet','#cabinetList [data-do=packages]',[[150,'#packageSheet']],mode);
+  await sheet('stockDialog','#cabinetList [data-do=stock]',[[170,'#stockForm [name=refill]'],[180,'#stockForm [name=expiry]']],mode);
+  await nav('records');
+  await inspectAll([[50,'#history',false],[200,'#weekBars',false],[210,'#heat'],[220,'#notes'],[230,'#journalQuery'],[240,'#journalPeriodTrigger']],mode);
+  await sheet('ascPlanner','#records [data-asc-open=ascPlanner]',[[160,'#ascStockHistory',false],[280,'#ascPlanner .apex-sheet-index'],[900,'#ascAppointmentForm'],[910,'#ascExpenseForm']],mode,async()=>{
+   await page.locator('#ascAppointmentForm .asc-picker-button').first().click();await page.locator('#ascPicker').waitFor();await inspect(920,'#ascDatePicker',mode);await page.locator('#ascPickerCancel').click();await page.locator('#ascPicker').waitFor({state:'hidden'});
+   await page.locator('#ascAppointmentForm .asc-picker-button').nth(1).click();await page.locator('#ascPicker').waitFor();await inspect(930,'#ascTimePicker',mode);await page.locator('#ascPickerCancel').click();await page.locator('#ascPicker').waitFor({state:'hidden'});
+  });
+  await sheet('ascHealth','#records [data-asc-open=ascHealth]',[[250,'#ascMeasurements'],[260,'#ascCareNotes'],[940,'#ascHealthForm']],mode);
+  await sheet('ascFamily','#records [data-asc-open=ascFamily]',[[270,'#ascTasks'],[950,'#ascProfileForm']],mode,async()=>{await page.locator('#ascProfiles button').filter({hasText:'Open'}).first().click()});
+  await sheet('ascReport','#ascPrintReport',[[290,'#ascReportConfirm'],[990,'#ascReport fieldset']],mode);
+  await nav('today');
+  await sheet('ascReminder','#today [data-asc-open=ascReminder]',[[960,'#ascReminder .ely-family-filter'],[970,'#elyCalendarDays'],[980,'#ascTestNotification']],mode);
+  await nav('explore');
+  await inspectAll([[300,'#guideList'],[310,'#apexLetter'],[320,'#guideOnline']],mode);
+  await sheet('ascLibrary','#explore [data-asc-open=ascLibrary]',[[360,'#ascBookmarks']],mode);
+  await sheet('verifySheet','#openVerify',[[370,'#verifySheet']],mode);
+  await sheet('questionsSheet','#openQuestions',[[380,'#questionList']],mode);
+  await sheet('glossarySheet','#openGlossary',[[390,'#glossarySheet']],mode,async()=>{await page.locator('#glossarySheet summary').first().click()});
+  await sheet('lensSheet','#openLens',[[400,'#lensFile',false],[410,'#ascCamera'],[470,'#ascPackageText'],[480,'#lensName']],mode);
+  await page.route('https://api.fda.gov/drug/label.json?**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({results:[{set_id:'a1234567-1234-1234-1234-123456789012',effective_time:'20261201',openfda:{brand_name:['Sample label'],generic_name:['Sample generic'],manufacturer_name:['Sample manufacturer']},boxed_warning:['Automated fixture, not clinical guidance.'],indications_and_usage:['Sample indication.'],dosage_and_administration:['Sample label text. '.repeat(150)]}]})}));
+  await page.locator('#guideQuery').fill('Alendronate');await page.locator('#guideOnline').click();await page.locator('#guideList .medicine-row').first().click();await page.locator('#medicineSheet .boxed-label').waitFor();
+  await inspectAll([[330,'#medicineReader',false],[340,'.apex-reader-tools'],[350,'#fullLabel']],mode);await close('medicineSheet');await page.unroute('https://api.fda.gov/drug/label.json?**');await page.locator('#guideQuery').fill('');
+ }
+ // Additional scoped wording and functional checks. Sample mode is explicit.
+ const copyChecks=[
+ [959,'#ascHealth','does not interpret readings'],
+ [269,'#ascHealth','suspected effect does not establish'],
+ [289,'#ascFamily','Do not add personal health information'],
+ [969,'#ascReminder','not a dependable medication alarm'],
+ [989,'#ascReminder','Scheduled background push is not available'],
+ [999,'#ascReport','not a prescription or clinical assessment'],
+ [719,'#vaultSetup','not independently audited'],
+ [359,'#medicineSheet','Read the full official label'],
+ [389,'#questionsSheet','temporary and are not saved'],
+ [379,'#verifySheet','Registration is not proof'],
+ [399,'#glossarySheet','not instructions for a particular medicine'],
+ [479,'#lensSheet','Confirm the name, strength and manufacturer']
+ ];
+ for(const [id,selector,needle] of copyChecks)await check(id,async()=>assert.ok((await page.locator(selector).textContent()).includes(needle)),selector+' explicitly states '+needle);
+ await check(615,async()=>assert.equal(await page.locator('#appIntro').isVisible(),false),'startup bypasses animation under reduced motion');
+ await check(695,async()=>assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true),'reduced-motion preference is active');
+ assert.deepEqual(errors,[],'uncaught browser errors');
+}catch(e){console.error('ELYSIUM_HARNESS_ERROR',e.stack||e);process.exitCode=1}
+finally{
+ await mkdir('artifacts',{recursive:true});
+ const all=[...results.values()].sort((a,b)=>a.id-b.id);
+ await writeFile('artifacts/elysium-quality.json',JSON.stringify({results:all,errors},null,2));
+ console.log('ELYSIUM_RESULTS '+JSON.stringify(all.map(({id,ok,detail})=>[id,ok,detail])));
+ console.log('ELYSIUM_TOTAL '+all.filter(r=>r.ok).length+'/'+all.length+' checks passed; failed checks remain open.');
+ await browser.close();
+}
