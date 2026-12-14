@@ -25,3 +25,5 @@ test('supply overview shows due dates, not treatment advice',()=>{assert.equal(s
 
 import {scheduleEnded} from './engine.mjs';
 test('planned end and one-time completion affect cabinet and stock status',()=>{assert.equal(scheduleEnded({...m,once:true},m.start),false);assert.equal(scheduleEnded({...m,once:true},shift(m.start,1)),true);assert.equal(scheduleEnded({...m,until:m.start},m.start),false);assert.equal(scheduleEnded({...m,until:m.start},shift(m.start,1)),true)});
+
+test('invalid and extreme dates do not throw or return malformed strings',()=>{assert.ok(Number.isNaN(dayNumber(['2026-12-14'])));assert.ok(Number.isNaN(dayNumber('0000-01-01')));assert.equal(shift('invalid',1),'');assert.equal(shift('9999-12-31',1),'');assert.equal(shift('0001-01-01',-1),'');assert.equal(validate(null),false);assert.deepEqual(upcomingDates({...m,start:'9999-12-31',interval:1},'9999-12-31'),['9999-12-31'])});

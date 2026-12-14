@@ -60,5 +60,12 @@ try {
  const failed=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
  await failed.addInitScript(()=>{Object.defineProperty(navigator,'standalone',{configurable:true,value:true});localStorage.setItem('nainom.web.sample.v1','{"meds":[],"logs":{},"notes":[]}')});
  await failed.route('**/app.js',route=>route.abort());const failPage=await failed.newPage();await failPage.goto('http://127.0.0.1:8080/app');await failPage.locator('#startupRecovery').waitFor();assert.equal(await failPage.locator('#appIntro').isVisible(),false);assert.equal(await failPage.locator('#retryStartup').isVisible(),true);assert.equal(await failPage.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),'{"meds":[],"logs":{},"notes":[]}');await failed.close();
- console.log('Browser flows passed at four viewport widths with native matchMedia, plus startup recovery.');
+ const guard=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
+ await guard.addInitScript(()=>Object.defineProperty(navigator,'standalone',{configurable:true,value:true}));
+ const gp=await guard.newPage();await gp.goto('http://127.0.0.1:8080/app');await gp.locator('#acceptWelcome').click();await gp.locator('#dock [data-nav=settings]').click();await gp.locator('[data-do=seed]').click();
+ const newer=await gp.evaluate(()=>{const s=JSON.parse(localStorage.getItem('nainom.web.sample.v1'));s.notes.push({id:'external-note',day:'2026-12-14',text:'Saved in another window'});const raw=JSON.stringify(s);localStorage.setItem('nainom.web.sample.v1',raw);return raw});
+ await gp.locator('[data-theme=night]').click();await gp.locator('#storageNotice').waitFor();assert.match(await gp.locator('#storageMessage').textContent(),/another window/);assert.equal(await gp.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),newer);
+ gp.once('dialog',d=>d.accept());await gp.locator('#reloadStorage').click();await gp.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await gp.locator('#storageNotice').isVisible(),false);
+ await gp.evaluate(()=>localStorage.setItem('nainom.web.sample.v1','{unreadable'));await gp.reload();await gp.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.match(await gp.locator('#storageMessage').textContent(),/could not be read/);await gp.locator('#theme').click();assert.equal(await gp.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),'{unreadable');await guard.close();
+ console.log('Browser flows passed at four viewport widths with native matchMedia, plus startup and storage recovery.');
 } finally {await browser.close()}

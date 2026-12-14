@@ -102,3 +102,6 @@ Stronger 165 ms departure and 640 ms continuous directional arrival, with indepe
 Multiple daily times, last scheduled date, supply overview, reading mode, local package photo inspection, encrypted backup/restore. Preserve legacy primary record IDs and use separate time-specific IDs for additional slots. Review scheduling migration, privacy and backup format; no medical recommendations or changes to data handling restrictions. No additional dependencies. CI and physical testing required.
 
 Foundation follow-up: ended schedule consistency, local optional barcode reading, printable bilingual care questions, new Kap guides, end-to-end encrypted backup tests. Pending: protected live storage, account architecture, reviewed medicine data, full OCR, notification infrastructure and family access. No new medical claims.
+
+## Foundation QA
+See QA_REVIEW.md. Local storage conflict handling is best effort, not a transactional database. Existing personal-data limits unchanged.
