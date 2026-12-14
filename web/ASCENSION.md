@@ -13,3 +13,5 @@ Care agenda: a local dashboard and paginated review of upcoming/past appointment
 Refinement: selectable print summaries with category counts and bounded date range for measurements and care notes; no sensitive categories included by default. Health journal lists load older entries in groups of 40 instead of silently omitting records beyond the first 100. No actual patient data or sharing enabled.
 
 Planner refinement: paginated appointment, refill, expense and stock history lists load 40 entries initially and reveal all saved entries on demand; preserve recent selectable report and health-journal changes. 125-expense browser regression added. Pending CI.
+
+Package follow-up: individual package reference records, explicit lot, expiry and counted units, editing and removal, encrypted workspace/backup validation, preservation across schedule revisions, independent stock counter. Added persistence and schema tests. No clinical or sharing gates lifted.

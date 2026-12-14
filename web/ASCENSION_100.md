@@ -16,7 +16,7 @@ Statuses: I = implemented in source in Ascension; E = existing foundation; P = p
 
 ## Medicine management
 11. Collections — I
-12. Separate package management — P
+12. Separate package management — I (individual local package records, independent stock counter)
 13. Batch tracking — I
 14. Protected photo library — G
 15. Schedule version history — P
