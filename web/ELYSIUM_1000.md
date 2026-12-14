@@ -286,7 +286,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 277. family tasks: Test rapid repeated interaction.
 - [ ] 278. family tasks: Check offline or unavailable-service behavior where applicable.
 - [ ] 279. family tasks: Verify privacy and medical wording.
-- [ ] 280. family tasks: Add or extend regression coverage.
+- [x] 280. family tasks: Add or extend regression coverage. (verified CI 54)
 - [ ] 281. care planner: Refine visual hierarchy and spacing.
 - [ ] 282. care planner: Verify accessible names and keyboard focus.
 - [ ] 283. care planner: Check 320px and large-text layout.
@@ -980,7 +980,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 957. family workspace: Test rapid repeated interaction.
 - [ ] 958. family workspace: Check offline or unavailable-service behavior where applicable.
 - [ ] 959. family workspace: Verify privacy and medical wording.
-- [ ] 960. family workspace: Add or extend regression coverage.
+- [x] 960. family workspace: Add or extend regression coverage. (verified CI 54)
 - [ ] 961. agenda filter: Refine visual hierarchy and spacing.
 - [ ] 962. agenda filter: Verify accessible names and keyboard focus.
 - [ ] 963. agenda filter: Check 320px and large-text layout.
@@ -990,7 +990,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 967. agenda filter: Test rapid repeated interaction.
 - [ ] 968. agenda filter: Check offline or unavailable-service behavior where applicable.
 - [ ] 969. agenda filter: Verify privacy and medical wording.
-- [ ] 970. agenda filter: Add or extend regression coverage.
+- [x] 970. agenda filter: Add or extend regression coverage. (verified CI 55)
 - [ ] 971. calendar export: Refine visual hierarchy and spacing.
 - [ ] 972. calendar export: Verify accessible names and keyboard focus.
 - [ ] 973. calendar export: Check 320px and large-text layout.
