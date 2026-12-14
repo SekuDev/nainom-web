@@ -325,6 +325,53 @@ try{
  await P.c.setOffline(false);await P.c.close();await Q.c.close();
  }
 
+
+ {
+ const O=await context(fixture),OO=await context(empty),op=O.p,ep=OO.p;
+ const lum=s=>s.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+ const contrast=async(p,s)=>{const v=await p.locator(s).evaluate(e=>[getComputedStyle(e).color,getComputedStyle(e).backgroundColor]);const a=lum(v[0]),b=lum(v[1]);assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5)};
+ const geom=async(p,s)=>{const el=p.locator(s),b=await el.boundingBox();assert.ok(b&&b.x>=-1&&b.x+b.width<=321);assert.ok(await el.evaluate(e=>e.scrollWidth<=e.clientWidth+3))};
+ for(const p of [op,ep]){await p.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:15000});await nav(p,'settings')}
+ await check(816,'worker controls cached app in empty and populated workspaces',async()=>{for(const p of [ep,op]){assert.match(await txt(p,'#elyWorkerStatus'),/Saved app files active/);assert.equal(await p.evaluate(()=>!!navigator.serviceWorker.controller),true)}});
+ await op.setViewportSize({width:320,height:844});await op.locator('#settings button[data-reading=large]').click();await op.locator('#settings button[data-theme=night]').click();
+ await check(811,'offline status has distinct padded surface and explicit state',async()=>{assert.ok(await op.locator('.ely-offline-status').evaluate(e=>parseFloat(getComputedStyle(e).paddingTop)>=14));assert.match(await txt(op,'.ely-offline-status'),/Offline app access/)});
+ await check(812,'worker status has a named region and live status text',async()=>{assert.equal(await op.locator('.ely-offline-status').getAttribute('aria-label'),'Offline app files');assert.equal(await op.locator('#elyWorkerStatus').getAttribute('role'),'status');await op.locator('#checkUpdate:enabled').focus();assert.equal(await op.locator('#checkUpdate').evaluate(e=>document.activeElement===e),true)});
+ await check(813,'offline status fits compact large-text viewport',async()=>await geom(op,'.ely-offline-status'));
+ await check(814,'dark offline status has readable solid foreground and background',async()=>await contrast(op,'.ely-offline-status'));
+ await check(815,'offline worker status has no running reduced-motion animation',async()=>assert.equal(await op.locator('.ely-offline-status').evaluate(e=>e.getAnimations({subtree:true}).length),0));
+ await check(819,'worker scope states cached app files separate from records and no background alarms',async()=>assert.match(await txt(op,'#elyWorkerScope'),/Only app files are cached.*Care records use separate local storage.*Background medication alerts are not configured/));
+ await O.c.setOffline(true);await ep.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await check(818,'controlled worker loads cached app offline while external network unavailable',async()=>{await op.reload();await op.waitForFunction(()=>document.documentElement.dataset.appReady==='true');await nav(op,'settings');assert.match(await txt(op,'#elyWorkerStatus'),/Offline. Saved app files are active/);assert.equal(await op.evaluate(()=>navigator.onLine),false)});
+ await check(817,'repeated offline reload preserves one controlled release and records',async()=>{const first=await op.evaluate(()=>localStorage.getItem('nainom.web.sample.v1'));for(let i=0;i<3;i++){await op.reload();await op.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await op.evaluate(()=>!!navigator.serviceWorker.controller),true);assert.equal(await op.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),first)}});
+ await check(608,'cached startup reopens local records without network',async()=>{await nav(op,'today');assert.equal(await txt(op,'#total'),'2');assert.equal(await op.evaluate(()=>navigator.onLine),false);assert.equal(await op.locator('#appIntro').isVisible(),false)});
+ await check(807,'repeated offline startup leaves one visible view and no recovery error',async()=>{for(let i=0;i<2;i++){await op.reload();await op.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await op.locator('.view:not([hidden])').count(),1);assert.equal(await op.locator('#startupRecovery').isVisible(),false)}});
+ await check(805,'offline startup respects reduced motion',async()=>assert.equal(await op.locator('#appIntro').isVisible(),false));
+ await check(809,'cached app retains explicit local-only and reminder limitations',async()=>{await nav(op,'settings');assert.match(await txt(op,'#elyWorkerScope'),/Care records use separate local storage. Background medication alerts are not configured/)});
+ await check(801,'offline startup preserves organized visible header and main view',async()=>{await nav(op,'today');assert.ok(await op.locator('.page-heading').evaluate(e=>parseFloat(getComputedStyle(e).rowGap)>=5));assert.equal(await op.locator('.view:not([hidden])').count(),1)});
+ await check(802,'offline startup retains named keyboard navigation',async()=>{const b=op.locator('#dock [data-nav=cabinet]');await b.focus();assert.equal(await b.evaluate(e=>document.activeElement===e),true);assert.match(await b.innerText(),/Medicines/)});
+ await check(803,'offline startup header and dock fit compact large text',async()=>{await geom(op,'#title');await geom(op,'#dock')});
+ await check(804,'offline startup retains readable dark header icon controls',async()=>await contrast(op,'#theme'));
+ // Date rollover uses the actual browser clock and visibility refresh, without editing schedules.
+ await op.clock.install({time:new Date(now+'T23:59:50')});
+ await nav(op,'today');await op.locator('#apexToday').evaluate(b=>{if(!b.disabled)b.click()});
+ await check(888,'offline date rollover follows today and retains historical dose record',async()=>{await op.clock.fastForward(40000);await op.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));assert.equal(await op.locator('#jumpDate').inputValue(),shift(now,1));assert.equal(await op.evaluate(()=>navigator.onLine),false);await nav(op,'records');assert.match(await txt(op,'#history'),/Sample medicine A/)});
+ await check(887,'repeated date refresh does not overwrite selected historical date',async()=>{await nav(op,'today');await op.locator('#openScheduleTools').click();await op.locator('#jumpDate').fill(now);await op.locator('#jumpDate').dispatchEvent('change');for(let i=0;i<3;i++)await op.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));assert.equal(await op.locator('#jumpDate').inputValue(),now);assert.equal(await op.locator('#returnToday').isVisible(),true)});
+ await check(881,'date rollover displays distinct date and return-to-today action',async()=>{assert.match(await op.locator('#selectedDay').getAttribute('aria-label'),new RegExp(now));assert.ok((await op.locator('#returnToday').boundingBox()).height>=44)});
+ await check(882,'historical return-to-today action has readable name and keyboard focus',async()=>{const b=op.locator('#returnToday');await b.focus();assert.equal(await b.evaluate(e=>document.activeElement===e),true);assert.equal(await b.textContent(),'Back to today')});
+ await check(883,'rollover date and action fit compact large text',async()=>{await geom(op,'#selectedDay');await geom(op,'#returnToday')});
+ await check(885,'date rollover has no running reduced-motion animation on date label',async()=>assert.equal(await op.locator('#selectedDay').evaluate(e=>e.getAnimations().length),0));
+ await check(889,'date control states device-date behavior without altering prescribed timing',async()=>assert.match(await txt(op,'#elyDateScope'),/Reviewing another date does not change prescribed timing or dose records/));
+ await O.c.setOffline(false);await O.c.close();await OO.c.close();
+ // A real module load failure must expose recovery instead of a partially initialized shell.
+ const fail=await browser.newContext({viewport:{width:320,height:844},reducedMotion:'reduce',serviceWorkers:'block'});await fail.addInitScript(()=>{Object.defineProperty(navigator,'standalone',{configurable:true,value:true});localStorage.setItem('nainom.web.sample.v1','{"meds":[],"logs":{},"notes":[]}')});
+ await fail.route('**/app.js',route=>route.abort());const fp=await fail.newPage();await fp.goto('http://127.0.0.1:8080/app');await fp.locator('#startupRecovery').waitFor();
+ await check(601,'startup failure presents distinct recovery panel instead of inactive shell',async()=>{assert.equal(await fp.locator('.shell').isVisible(),false);assert.ok(await fp.locator('#startupRecovery').evaluate(e=>parseFloat(getComputedStyle(e).paddingTop)>=18))});
+ await check(603,'startup recovery fits compact viewport with enlarged text',async()=>{await fp.addStyleTag({content:'body{font-size:20px}'});await geom(fp,'#startupRecovery')});
+ await check(604,'startup recovery has readable dark solid foreground/background',async()=>{await fp.evaluate(()=>document.body.dataset.theme='night');await contrast(fp,'#startupRecovery')});
+ await check(607,'retrying failed module startup preserves saved records and one recovery surface',async()=>{for(let i=0;i<2;i++){await fp.locator('#retryStartup').click();await fp.locator('#startupRecovery').waitFor();assert.equal(await fp.locator('#startupRecovery').count(),1);assert.equal(await fp.evaluate(()=>localStorage.getItem('nainom.web.sample.v1')),'{"meds":[],"logs":{},"notes":[]}')}});
+ await fail.close();
+ }
+
  await E.c.close();await F.c.close();assert.deepEqual(errors,[]);
 }catch(e){console.error('ELYSIUM_STATE_ERROR',e.stack||e);process.exitCode=1}
 finally{await mkdir('artifacts',{recursive:true});await writeFile('artifacts/elysium-state.json',JSON.stringify({results,errors},null,2));console.log('ELYSIUM_STATE_RESULTS '+JSON.stringify(results));console.log('ELYSIUM_STATE_TOTAL '+results.filter(x=>x[1]).length+'/'+results.length);await browser.close()}

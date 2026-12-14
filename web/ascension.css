@@ -454,3 +454,19 @@ body[data-theme=night] #dock .nav[aria-current=page]{color:var(--ink);outline:1p
 #appIntro .ely-dedication{margin:8px 0 0;color:#e1e8fa}
 #appIntro .launch-line{margin-top:18px}
 @media(max-width:380px){.ely-appearance-group .setting-row{flex-wrap:wrap}.ely-appearance-group .setting-control{flex:1 1 100%;min-width:0}.ely-appearance-group .setting-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Failure states and cached-app status remain legible without network access. */
+.ely-offline-status{padding:14px;border:1px solid var(--edge);border-radius:15px;background:var(--paper);color:var(--ink);margin:8px 0 14px}
+.ely-offline-status p,.ely-offline-status small{display:block;line-height:1.5;color:var(--soft);margin:6px 0}
+#storageNotice{background:var(--paper);color:var(--ink)}
+#storageNotice p{color:var(--soft)}
+#storageNotice .actions button{min-height:44px}
+#startupRecovery{max-width:min(440px,calc(100vw - 24px));margin:24px auto;padding:18px;border:1px solid var(--edge);border-radius:20px;background:var(--paper);color:var(--ink);line-height:1.5}
+#startupRecovery h3{margin:0 0 10px;line-height:1.2}#startupRecovery p{color:var(--soft);line-height:1.5}
+#startupRecovery :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:5px 3px 0;padding:9px 12px}
+#startupRecovery[hidden]{display:none!important}.startup-failed .shell,.startup-failed #dock{display:none!important}
+#startupRecovery:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#selectedDay{display:inline-block;line-height:1.4}
+#returnToday{min-height:44px;white-space:normal}
+#elyDateScope{margin:8px 0 12px}
+@media(prefers-reduced-motion:reduce){#startupRecovery,#startupRecovery *,#storageNotice,#storageNotice *, .ely-offline-status{animation:none!important;transition:none!important}}

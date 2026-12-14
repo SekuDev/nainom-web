@@ -154,3 +154,6 @@ Added synchronous duplicate-submit guards, dialog-open checks, one-shot picker a
 
 ## Care form verification and shared presentation
 State audit run 11 passed 178/178. Recorded 21 matched entries (864/1000). Added named appearance groups, explicit scope descriptions, larger segmented controls, stable header icon geometry, and expanded presentation browser checks. The previously removed surface wash stays removed. CI pending.
+
+## Offline worker status, startup and date rollover
+Added explicit controller-status region and cache-versus-record disclosure, recovery focus and hiding of uninitialized controls on startup failure, and device-date scope for historical selection. Expanded cached startup, worker, repeated reload, real module failure and simulated clock rollover browser checks. Pending CI.
