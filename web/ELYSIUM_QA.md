@@ -11,3 +11,6 @@ Run 49298369360 passed unit and build checks but failed the new geometry asserti
 
 ## Measurement correction batch
 Build 49 passed on 2f1f9a5. This change extends validated local example-record editing to health measurements, preserves record identity, provides cancel and close behavior, and adds unit/browser regression coverage. New build and physical-device verification pending. Clinical and privacy gates unchanged.
+
+## Calendar export hardening
+Escapes standalone carriage returns, strips invalid control characters, folds long lines at UTF-8 boundaries, and requires an explicit boolean opt-in to expose names. Added regression coverage. No notification scheduling or clinical interpretation was added. New CI and external calendar import verification pending.
