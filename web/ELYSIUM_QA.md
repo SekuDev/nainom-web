@@ -55,3 +55,9 @@ Audit run 1 stopped before testing because the reading selector matched the body
 
 ## Elysium checkpoint: 31.6%
 Quality audit run 2 (49309120670) completed successfully, reporting 211/217 scoped passes. All 211 new passing entries were recorded (316/1000 total). Six flagged entries remain open. Corrected compact shortcut text wrapping and reading-size settings; improved vault consent wrapping and ended-list keyboard region. Revised layout audit to exclude intentionally visually-hidden labels and measure actual text inside decorated shortcut tiles. Added a service-worker-enabled update focus check rather than treating the intentionally disabled control as a failure in the blocked-worker fixture. Retest required before closing any flagged entry.
+
+## All compact-screen retests passed
+Build 65 and audit run 3 passed. Recorded the six remaining compact-screen and focus checks. Verified total: 322/1000.
+
+## Expanded dark and offline audit
+The audit now samples actual screenshot backgrounds beneath visible text against 4.5:1 (normal) or 3:1 (large) thresholds, and checks local views after a genuine service-worker-controlled offline reload. The PNG decoder is CI-only and not included in the app. This is scoped evidence, not comprehensive accessibility certification. New checks pending; no points credited before results.

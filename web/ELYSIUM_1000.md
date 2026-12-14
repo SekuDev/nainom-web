@@ -65,7 +65,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 60. dose history: Add or extend regression coverage. (CI 59: engine: multiple times preserve separate recorded slots)
 - [ ] 61. quick actions: Refine visual hierarchy and spacing.
 - [x] 62. quick actions: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #ascQuick)
-- [ ] 63. quick actions: Check 320px and large-text layout.
+- [x] 63. quick actions: Check 320px and large-text layout. (audit run 3: 320px normal and large text: #ascQuick)
 - [ ] 64. quick actions: Check dark theme contrast.
 - [x] 65. quick actions: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascQuick)
 - [x] 66. quick actions: Test empty and populated states. (CI 59–61: engine: date-scoped logs, empty and populated records)
@@ -146,7 +146,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 139. low stock: Verify privacy and medical wording.
 - [x] 140. low stock: Add or extend regression coverage. (CI 59: browser: low-stock filter)
 - [ ] 141. ended list: Refine visual hierarchy and spacing.
-- [ ] 142. ended list: Verify accessible names and keyboard focus.
+- [x] 142. ended list: Verify accessible names and keyboard focus. (audit run 3: named, tabbable and focusable controls: #cabinetList)
 - [x] 143. ended list: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #cabinetList)
 - [ ] 144. ended list: Check dark theme contrast.
 - [x] 145. ended list: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #cabinetList)
@@ -351,7 +351,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 340. label reader: Add or extend regression coverage. (CI 59: browser: long label reader)
 - [ ] 341. section navigation: Refine visual hierarchy and spacing.
 - [x] 342. section navigation: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: .apex-reader-tools)
-- [ ] 343. section navigation: Check 320px and large-text layout.
+- [x] 343. section navigation: Check 320px and large-text layout. (audit run 3: 320px normal and large text: .apex-reader-tools)
 - [ ] 344. section navigation: Check dark theme contrast.
 - [x] 345. section navigation: Verify reduced-motion behavior. (audit run 2: OS reduced motion: .apex-reader-tools)
 - [ ] 346. section navigation: Test empty and populated states.
@@ -555,7 +555,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 540. contrast: Add or extend regression coverage.
 - [ ] 541. reading size: Refine visual hierarchy and spacing.
 - [x] 542. reading size: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings button[data-reading=large])
-- [ ] 543. reading size: Check 320px and large-text layout.
+- [x] 543. reading size: Check 320px and large-text layout. (audit run 3: 320px normal and large text: #settings button[data-reading=large])
 - [ ] 544. reading size: Check dark theme contrast.
 - [x] 545. reading size: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-reading=large])
 - [ ] 546. reading size: Test empty and populated states.
@@ -719,7 +719,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 ## Privacy
 - [ ] 701. vault setup: Refine visual hierarchy and spacing.
 - [x] 702. vault setup: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #vaultSetup)
-- [ ] 703. vault setup: Check 320px and large-text layout.
+- [x] 703. vault setup: Check 320px and large-text layout. (audit run 3: 320px normal and large text: #vaultSetup)
 - [ ] 704. vault setup: Check dark theme contrast.
 - [x] 705. vault setup: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #vaultSetup)
 - [ ] 706. vault setup: Test empty and populated states.
@@ -840,7 +840,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 819. service worker: Verify privacy and medical wording.
 - [x] 820. service worker: Add or extend regression coverage. (CI 59–61: browser: service worker controlled offline restart; update suite)
 - [ ] 821. update check: Refine visual hierarchy and spacing.
-- [ ] 822. update check: Verify accessible names and keyboard focus.
+- [x] 822. update check: Verify accessible names and keyboard focus. (audit run 3: named and focusable update check with service worker enabled)
 - [x] 823. update check: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #checkUpdate)
 - [ ] 824. update check: Check dark theme contrast.
 - [x] 825. update check: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #checkUpdate)

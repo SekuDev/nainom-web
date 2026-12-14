@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: '22'
       - run: node web/build.mjs
-      - run: npm install --no-save --no-package-lock playwright
+      - run: npm install --no-save --no-package-lock playwright pngjs
       - run: npx playwright install chromium
       - run: |
           python web/pages-test-server.py > /tmp/nainom-quality-http.log 2>&1 &

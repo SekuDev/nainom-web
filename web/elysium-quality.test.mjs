@@ -1,4 +1,5 @@
 import {chromium} from 'playwright';
+import {PNG} from 'pngjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {freshAscension} from './ascension-data.mjs';
@@ -14,7 +15,7 @@ const fixture={meds:[a,b,ended],logs:{[logKey(now,a.id)]:{id:a.id,day:now,name:a
 assert.ok(validateBackup(fixture),'audit fixture must validate');
 const results=new Map(),errors=[];
 const browser=await chromium.launch({headless:true});
-const context=await browser.newContext({viewport:{width:320,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
+const context=await browser.newContext({viewport:{width:320,height:844},reducedMotion:'reduce',serviceWorkers:'allow'});
 await context.addInitScript(state=>{Object.defineProperty(navigator,'standalone',{configurable:true,value:true});localStorage.setItem('nainom.practice.notice.v1','1');if(!localStorage.getItem('nainom.web.sample.v1'))localStorage.setItem('nainom.web.sample.v1',JSON.stringify(state))},fixture);
 const page=await context.newPage();page.setDefaultTimeout(3500);page.on('pageerror',e=>errors.push(e.message));
 function record(id,ok,detail){const old=results.get(id);results.set(id,{id,ok:!!ok&&(!old||old.ok),detail:old&&!old.ok?old.detail:detail})}
@@ -66,8 +67,49 @@ const reduced=async scope=>{
  assert.ok(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches));
  assert.equal(await scope.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length),0);
 };
+// Sample the actual rendered dark background beneath visible text. This is a scoped
+// readability check, not a complete WCAG conformance assessment.
+async function darkContrast(scope){
+ await scope.scrollIntoViewIfNeeded();
+ const samples=await scope.evaluate(root=>{
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=1;const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  const rgba=c=>{ctx.clearRect(0,0,1,1);ctx.fillStyle='#000';ctx.fillStyle=c;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data]};
+  const inView=(r,el)=>{if(r.width<4||r.height<5||r.left<0||r.right>innerWidth||r.top<0||r.bottom>innerHeight)return false;const hit=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);return hit&&(hit===el||el.contains(hit)||hit.contains(el))};
+  const points=[];
+  const add=(r,el,style,tag)=>{
+   if(!inView(r,el))return;const color=rgba(style.color);if(color[3]<180)return;
+   const size=parseFloat(style.fontSize),weight=parseInt(style.fontWeight)||400;
+   points.push({tag:tag.slice(0,48),color,threshold:size>=24||size>=18.66&&weight>=700?3:4.5,coords:[.18,.5,.82].map(t=>[Math.floor(r.left+r.width*t),Math.floor(r.top+r.height*.5)])});
+  };
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+  while(node=walker.nextNode()){
+   const el=node.parentElement;if(!el||!node.textContent.trim()||el.closest('[hidden],.visually-hidden,svg,script,style,[aria-hidden=true],button:disabled'))continue;
+   const s=getComputedStyle(el);if(s.visibility!=='visible'||s.display==='none'||Number(s.opacity)<.9)continue;
+   const range=document.createRange();range.selectNodeContents(node);for(const r of range.getClientRects())add(r,el,s,node.textContent.trim());
+   if(points.length>=24)break;
+  }
+  for(const el of [root,...root.querySelectorAll('input,textarea,select')]){
+   if(!el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),textarea,select')||el.disabled||el.closest('[hidden],.visually-hidden'))continue;
+   const r=el.getBoundingClientRect(),s=getComputedStyle(el),style=!el.value&&el.placeholder?getComputedStyle(el,'::placeholder'):s;
+   if(!el.value&&!el.placeholder)continue;const inset=12;
+   add({left:r.left+inset,right:r.right-inset,top:r.top+4,bottom:r.bottom-4,width:r.width-inset*2,height:r.height-8},el,style,el.id||el.name||el.tagName);
+  }
+  return points.slice(0,32);
+ });
+ assert.ok(samples.length,'no visible readable text sampled');
+ const style=await page.addStyleTag({content:'*{-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important} *::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important}'});
+ let png;try{png=PNG.sync.read(await page.screenshot({animations:'disabled',caret:'hide',scale:'css'}))}finally{await style.evaluate(el=>el.remove())}
+ const lum=rgb=>rgb.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+ let min=Infinity;const bad=[];
+ for(const s of samples){
+  for(const [x,y] of s.coords){if(x<0||y<0||x>=png.width||y>=png.height)continue;const i=(y*png.width+x)*4,bg=[...png.data.slice(i,i+3)],alpha=s.color[3]/255,fg=s.color.slice(0,3).map((v,j)=>v*alpha+bg[j]*(1-alpha));const a=lum(fg),b=lum(bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);min=Math.min(min,ratio);if(ratio<s.threshold-.04)bad.push(s.tag+' '+ratio.toFixed(2)+':1');}
+ }
+ assert.ok(Number.isFinite(min),'no measurable samples');assert.deepEqual([...new Set(bad)].slice(0,6),[]);
+}
 async function inspect(base,selector,mode,keys=true){
  const scope=page.locator(selector).first();
+ if(mode==='dark'){if(await scope.isVisible())await check(base+4,()=>darkContrast(scope),'sampled visible text contrast in dark theme: '+selector);return}
+ if(mode==='offline'){if([320,400,410,480,740,750,820,980].includes(base))return;if(await scope.isVisible())await check(base+8,async()=>{assert.equal(await page.evaluate(()=>navigator.onLine),false);assert.ok(await scope.isVisible());const content=await scope.evaluate(el=>({text:el.innerText?.trim(),value:el.value,controls:el.querySelectorAll('button,input,select,textarea,a').length,tag:el.tagName}));assert.ok(content.text||content.value||content.controls||['INPUT','SELECT','TEXTAREA'].includes(content.tag));},'local surface available after offline reload: '+selector);return}
  if(!await scope.isVisible()){record(base+3,false,'scope not visible: '+selector);if(mode==='large'){record(base+5,false,'scope not visible: '+selector);if(keys)record(base+2,false,'scope not visible: '+selector)}return}
  await check(base+3,()=>layout(scope),'320px normal and large text: '+selector);
  if(mode==='large'){
@@ -76,11 +118,11 @@ async function inspect(base,selector,mode,keys=true){
  }
 }
 const inspectAll=async(arr,mode)=>{for(const [base,selector,keys] of arr)await inspect(base,selector,mode,keys!==false)};
-async function sheet(id,trigger,arr,mode,extra){try{await open(id,trigger);if(extra)await extra();await inspectAll(arr,mode)}catch(e){console.error('ELYSIUM_SCOPE_ERROR '+id+' '+String(e.message||e).slice(0,250));for(const [base,,keys] of arr){record(base+3,false,'dialog flow could not finish');if(mode==='large'){record(base+5,false,'dialog flow could not finish');if(keys!==false)record(base+2,false,'dialog flow could not finish')}}}finally{if(await page.locator('#'+id).isVisible()){try{await close(id)}catch{await page.locator('#'+id).evaluate(el=>el.close())}}}}
+async function sheet(id,trigger,arr,mode,extra){try{await open(id,trigger);if(extra)await extra();await inspectAll(arr,mode)}catch(e){console.error('ELYSIUM_SCOPE_ERROR '+id+' '+String(e.message||e).slice(0,250));for(const [base,,keys] of arr){if(mode==='dark'||mode==='offline'){record(base+(mode==='dark'?4:8),false,'dialog flow could not finish');continue}record(base+3,false,'dialog flow could not finish');if(mode==='large'){record(base+5,false,'dialog flow could not finish');if(keys!==false)record(base+2,false,'dialog flow could not finish')}}}finally{if(await page.locator('#'+id).isVisible()){try{await close(id)}catch{await page.locator('#'+id).evaluate(el=>el.close())}}}}
 try{
  await page.goto('http://127.0.0.1:8080/app');await page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await page.locator('#startupRecovery').isVisible(),false);
- for(const mode of ['normal','large']){
-  await nav('settings');await page.locator('#settings button[data-reading='+mode+']').click();assert.equal(await page.locator('body').getAttribute('data-reading'),mode);
+ for(const mode of ['normal','large','dark','offline']){
+  await nav('settings');if(mode==='dark'){await page.locator('#settings button[data-theme=night]').click();assert.equal(await page.locator('body').getAttribute('data-theme'),'night')}else if(mode==='offline'){await page.locator('#settings button[data-theme=day]').click();await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:15000});await context.setOffline(true);await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');assert.equal(await page.evaluate(()=>navigator.onLine),false);await nav('settings')}else{await page.locator('#settings button[data-reading='+mode+']').click();assert.equal(await page.locator('body').getAttribute('data-reading'),mode)}
   await inspectAll([[500,'#settings button[data-theme=day]'],[510,'#settings button[data-theme=night]'],[540,'#settings button[data-reading=large]'],[550,'#settings button[data-glass=on]'],[560,'#settings button[data-glass=off]'],[820,'#checkUpdate',false],[760,'#exportRecords'],[770,'#settings [data-do=reset]'],[680,'#settings button[data-motion=off]'],[670,'#testSensory']],mode);
   await sheet('ascCustomize','#settings [data-asc-open=ascCustomize]',[[520,'#ascPalette'],[530,'#ascContrast'],[570,'#ascLayout'],[580,'#apexDesignPreview',false]],mode);
   await sheet('ascDiagnostics','#settings [data-asc-open=ascDiagnostics]',[[890,'#ascDiagnostics']],mode);
@@ -113,6 +155,7 @@ try{
   await sheet('questionsSheet','#openQuestions',[[380,'#questionList']],mode);
   await sheet('glossarySheet','#openGlossary',[[390,'#glossarySheet']],mode,async()=>{await page.locator('#glossarySheet summary').first().click()});
   await sheet('lensSheet','#openLens',[[400,'#lensFile',false],[410,'#ascCamera'],[470,'#ascPackageText'],[480,'#lensName']],mode);
+  if(mode==='offline'){await page.locator('#guideQuery').fill('Alendronate');await page.locator('#guideOnline').click();await check(328,async()=>{await page.waitForFunction(()=>document.querySelector('#guideCount').textContent.includes('unavailable'));assert.match(await page.locator('#guideList').textContent(),/official registry/);assert.equal(await page.locator('#guideOnline').isEnabled(),true)},'official search fails safely offline and offers registry fallback');await page.locator('#guideQuery').fill('');await context.setOffline(false);continue}
   await page.route('https://api.fda.gov/drug/label.json?**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({results:[{set_id:'a1234567-1234-1234-1234-123456789012',effective_time:'20261201',openfda:{brand_name:['Sample label'],generic_name:['Sample generic'],manufacturer_name:['Sample manufacturer']},boxed_warning:['Automated fixture, not clinical guidance.'],indications_and_usage:['Sample indication.'],dosage_and_administration:['Sample label text. '.repeat(150)]}]})}));
   await page.locator('#guideQuery').fill('Alendronate');await page.locator('#guideOnline').click();await page.locator('#guideList .medicine-row').first().click();await page.locator('#medicineSheet .boxed-label').waitFor();
   await inspectAll([[330,'#medicineReader',false],[340,'.apex-reader-tools'],[350,'#fullLabel']],mode);await close('medicineSheet');await page.unroute('https://api.fda.gov/drug/label.json?**');await page.locator('#guideQuery').fill('');
