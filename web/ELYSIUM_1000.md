@@ -518,7 +518,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 503. light theme: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-theme=day])
 - [x] 504. light theme: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-theme=day])
 - [x] 505. light theme: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-theme=day])
-- [ ] 506. light theme: Test empty and populated states.
+- [x] 506. light theme: Test empty and populated states. (appearance state audit run 8: day theme renders both empty and populated schedules without changing records)
 - [x] 507. light theme: Test rapid repeated interaction. (audit run 6: day theme can be selected repeatedly without changing preference)
 - [x] 508. light theme: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-theme=day])
 - [ ] 509. light theme: Verify privacy and medical wording.
@@ -528,7 +528,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 513. dark theme: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-theme=night])
 - [x] 514. dark theme: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-theme=night])
 - [x] 515. dark theme: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-theme=night])
-- [ ] 516. dark theme: Test empty and populated states.
+- [x] 516. dark theme: Test empty and populated states. (appearance state audit run 8: night theme renders both empty and populated schedules without changing records)
 - [x] 517. dark theme: Test rapid repeated interaction. (audit run 6: night theme remains selected across repeated presses)
 - [x] 518. dark theme: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-theme=night])
 - [ ] 519. dark theme: Verify privacy and medical wording.
@@ -538,7 +538,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 523. palette: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascPalette)
 - [x] 524. palette: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascPalette)
 - [x] 525. palette: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascPalette)
-- [ ] 526. palette: Test empty and populated states.
+- [x] 526. palette: Test empty and populated states. (appearance state audit run 8: palette applies to both empty and populated workspaces)
 - [x] 527. palette: Test rapid repeated interaction. (state audit run 1: palette repeated switches update preview without applying until saved)
 - [x] 528. palette: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascPalette)
 - [ ] 529. palette: Verify privacy and medical wording.
@@ -548,7 +548,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 533. contrast: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascContrast)
 - [x] 534. contrast: Check dark theme contrast. (composition audit run 7: sampled visible text contrast in dark theme: .ely-switch-label:has(#ascContrast))
 - [x] 535. contrast: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascContrast)
-- [ ] 536. contrast: Test empty and populated states.
+- [x] 536. contrast: Test empty and populated states. (appearance state audit run 8: high contrast applies to both populated and empty workspaces without changing records)
 - [x] 537. contrast: Test rapid repeated interaction. (state audit run 1: high contrast checkbox remains reversible before applying)
 - [x] 538. contrast: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascContrast)
 - [ ] 539. contrast: Verify privacy and medical wording.
@@ -558,7 +558,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 543. reading size: Check 320px and large-text layout. (audit run 3: 320px normal and large text: #settings button[data-reading=large])
 - [x] 544. reading size: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-reading=large])
 - [x] 545. reading size: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-reading=large])
-- [ ] 546. reading size: Test empty and populated states.
+- [x] 546. reading size: Test empty and populated states. (appearance state audit run 8: large reading mode preserves empty and populated schedules)
 - [x] 547. reading size: Test rapid repeated interaction. (audit run 6: reading preference switches repeatedly and persists)
 - [x] 548. reading size: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-reading=large])
 - [ ] 549. reading size: Verify privacy and medical wording.
@@ -568,7 +568,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 553. glass dock: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-glass=on])
 - [x] 554. glass dock: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-glass=on])
 - [x] 555. glass dock: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-glass=on])
-- [ ] 556. glass dock: Test empty and populated states.
+- [x] 556. glass dock: Test empty and populated states. (appearance state audit run 8: glass dock remains aligned in empty and populated workspaces)
 - [x] 557. glass dock: Test rapid repeated interaction. (audit run 6: glass mode repeated switches preserve the selected mode)
 - [x] 558. glass dock: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-glass=on])
 - [ ] 559. glass dock: Verify privacy and medical wording.
@@ -578,7 +578,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 563. solid dock: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-glass=off])
 - [x] 564. solid dock: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #settings button[data-glass=off])
 - [x] 565. solid dock: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #settings button[data-glass=off])
-- [ ] 566. solid dock: Test empty and populated states.
+- [x] 566. solid dock: Test empty and populated states. (appearance state audit run 8: solid dock removes glass effects in both workspaces)
 - [x] 567. solid dock: Test rapid repeated interaction. (audit run 6: solid mode remains selected when pressed twice)
 - [x] 568. solid dock: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-glass=off])
 - [ ] 569. solid dock: Verify privacy and medical wording.
@@ -588,20 +588,20 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 573. dashboard layout: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #ascLayout)
 - [x] 574. dashboard layout: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #ascLayout)
 - [x] 575. dashboard layout: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #ascLayout)
-- [ ] 576. dashboard layout: Test empty and populated states.
+- [x] 576. dashboard layout: Test empty and populated states. (appearance state audit run 8: detailed layout shows accurate summary for empty and populated schedules)
 - [x] 577. dashboard layout: Test rapid repeated interaction. (state audit run 1: dashboard layout repeated changes update appearance preview)
 - [x] 578. dashboard layout: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #ascLayout)
 - [ ] 579. dashboard layout: Verify privacy and medical wording.
 - [ ] 580. dashboard layout: Add or extend regression coverage.
-- [ ] 581. preview: Refine visual hierarchy and spacing.
-- [ ] 582. preview: Verify accessible names and keyboard focus.
+- [x] 581. preview: Refine visual hierarchy and spacing. (appearance state audit run 8: appearance preview separates summary from decorative illustration)
+- [x] 582. preview: Verify accessible names and keyboard focus. (appearance state audit run 8: preview region has accessible name and receives keyboard focus)
 - [x] 583. preview: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #apexDesignPreview)
 - [x] 584. preview: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #apexDesignPreview)
 - [x] 585. preview: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #apexDesignPreview)
-- [ ] 586. preview: Test empty and populated states.
-- [ ] 587. preview: Test rapid repeated interaction.
+- [x] 586. preview: Test empty and populated states. (appearance state audit run 8: appearance preview initializes from saved settings independent of record content)
+- [x] 587. preview: Test rapid repeated interaction. (appearance state audit run 8: palette layout and contrast preview changes are reversible before saving)
 - [x] 588. preview: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #apexDesignPreview)
-- [ ] 589. preview: Verify privacy and medical wording.
+- [x] 589. preview: Verify privacy and medical wording. (appearance state audit run 8: appearance preview explicitly states clinical information and care records are unchanged)
 - [x] 590. preview: Add or extend regression coverage. (CI 59: browser: palette preview)
 - [ ] 591. icons: Refine visual hierarchy and spacing.
 - [ ] 592. icons: Verify accessible names and keyboard focus.

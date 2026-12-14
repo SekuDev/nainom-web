@@ -115,3 +115,6 @@ Improved update controls, focus restoration, busy announcements, compact reading
 
 ## Appearance preview fidelity
 Added immediate contrast preview, accessible preview focus/status, compact shortcut layout and clearer wording about appearance-only changes. State audit now exercises empty and populated workspaces across themes, reading, glass/solid, palette, contrast and layout, with care records compared before/after. No new verification counted until CI.
+
+## Appearance verification and live accessibility preferences
+State audit run 8 passed 112/112; recorded 13 matched checks (669/1000). Security and Lens retests passed. Added immediate cancellation of active motion when OS reduced motion changes, including startup, pending route intent and instrument spring. Added first-launch and real route/dialog interaction tests; CI pending.
