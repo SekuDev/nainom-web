@@ -11,3 +11,5 @@ Final experience refinement: explicit custom day intervals (1–90 days), origin
 Care agenda: a local dashboard and paginated review of upcoming/past appointment, refill, expiry and example care-task dates. Temporary session-only hiding for one hour; no changes to schedule, no background delivery or medication alarm. Tests cover due-date selection and hide/reveal. Baseline run 49261650911 passed; this follow-up requires CI.
 
 Refinement: selectable print summaries with category counts and bounded date range for measurements and care notes; no sensitive categories included by default. Health journal lists load older entries in groups of 40 instead of silently omitting records beyond the first 100. No actual patient data or sharing enabled.
+
+Package follow-up: individual package reference records, explicit lot, expiry and counted units, editing and removal, encrypted workspace/backup validation, preservation across schedule revisions, independent stock counter. Added persistence and schema tests. No clinical or sharing gates lifted.
