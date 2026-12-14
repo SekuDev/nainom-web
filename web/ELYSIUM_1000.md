@@ -22,7 +22,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 17. progress instrument: Test rapid repeated interaction.
 - [ ] 18. progress instrument: Check offline or unavailable-service behavior where applicable.
 - [ ] 19. progress instrument: Verify privacy and medical wording.
-- [ ] 20. progress instrument: Add or extend regression coverage.
+- [x] 20. progress instrument: Add or extend regression coverage. (CI 59: engine: date scoped journal and empty progress; browser: nextDoseMark)
 - [ ] 21. date rail: Refine visual hierarchy and spacing.
 - [ ] 22. date rail: Verify accessible names and keyboard focus.
 - [ ] 23. date rail: Check 320px and large-text layout.
@@ -32,7 +32,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 27. date rail: Test rapid repeated interaction.
 - [ ] 28. date rail: Check offline or unavailable-service behavior where applicable.
 - [ ] 29. date rail: Verify privacy and medical wording.
-- [ ] 30. date rail: Add or extend regression coverage.
+- [x] 30. date rail: Add or extend regression coverage. (CI 59: browser: seven date rail cells)
 - [ ] 31. schedule filter: Refine visual hierarchy and spacing.
 - [ ] 32. schedule filter: Verify accessible names and keyboard focus.
 - [ ] 33. schedule filter: Check 320px and large-text layout.
@@ -42,7 +42,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 37. schedule filter: Test rapid repeated interaction.
 - [ ] 38. schedule filter: Check offline or unavailable-service behavior where applicable.
 - [ ] 39. schedule filter: Verify privacy and medical wording.
-- [ ] 40. schedule filter: Add or extend regression coverage.
+- [x] 40. schedule filter: Add or extend regression coverage. (CI 59: browser: taken filter)
 - [ ] 41. next dose: Refine visual hierarchy and spacing.
 - [ ] 42. next dose: Verify accessible names and keyboard focus.
 - [ ] 43. next dose: Check 320px and large-text layout.
@@ -52,7 +52,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 47. next dose: Test rapid repeated interaction.
 - [ ] 48. next dose: Check offline or unavailable-service behavior where applicable.
 - [ ] 49. next dose: Verify privacy and medical wording.
-- [ ] 50. next dose: Add or extend regression coverage.
+- [x] 50. next dose: Add or extend regression coverage. (CI 59: browser: repeated next-dose action)
 - [ ] 51. dose history: Refine visual hierarchy and spacing.
 - [ ] 52. dose history: Verify accessible names and keyboard focus.
 - [ ] 53. dose history: Check 320px and large-text layout.
@@ -62,7 +62,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 57. dose history: Test rapid repeated interaction.
 - [ ] 58. dose history: Check offline or unavailable-service behavior where applicable.
 - [ ] 59. dose history: Verify privacy and medical wording.
-- [ ] 60. dose history: Add or extend regression coverage.
+- [x] 60. dose history: Add or extend regression coverage. (CI 59: engine: multiple times preserve separate recorded slots)
 - [ ] 61. quick actions: Refine visual hierarchy and spacing.
 - [ ] 62. quick actions: Verify accessible names and keyboard focus.
 - [ ] 63. quick actions: Check 320px and large-text layout.
@@ -72,7 +72,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 67. quick actions: Test rapid repeated interaction.
 - [ ] 68. quick actions: Check offline or unavailable-service behavior where applicable.
 - [ ] 69. quick actions: Verify privacy and medical wording.
-- [ ] 70. quick actions: Add or extend regression coverage.
+- [x] 70. quick actions: Add or extend regression coverage. (CI 59: browser: quick tile duplication and health tool)
 - [ ] 71. care agenda: Refine visual hierarchy and spacing.
 - [ ] 72. care agenda: Verify accessible names and keyboard focus.
 - [ ] 73. care agenda: Check 320px and large-text layout.
@@ -82,7 +82,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 77. care agenda: Test rapid repeated interaction.
 - [ ] 78. care agenda: Check offline or unavailable-service behavior where applicable.
 - [ ] 79. care agenda: Verify privacy and medical wording.
-- [ ] 80. care agenda: Add or extend regression coverage.
+- [x] 80. care agenda: Add or extend regression coverage. (CI 59: ascension: local care agenda and hiding)
 - [ ] 81. empty schedule: Refine visual hierarchy and spacing.
 - [ ] 82. empty schedule: Verify accessible names and keyboard focus.
 - [ ] 83. empty schedule: Check 320px and large-text layout.
@@ -92,7 +92,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 87. empty schedule: Test rapid repeated interaction.
 - [ ] 88. empty schedule: Check offline or unavailable-service behavior where applicable.
 - [ ] 89. empty schedule: Verify privacy and medical wording.
-- [ ] 90. empty schedule: Add or extend regression coverage.
+- [x] 90. empty schedule: Add or extend regression coverage. (CI 59: engine: empty progress)
 - [ ] 91. supply dates: Refine visual hierarchy and spacing.
 - [ ] 92. supply dates: Verify accessible names and keyboard focus.
 - [ ] 93. supply dates: Check 320px and large-text layout.
@@ -102,7 +102,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 97. supply dates: Test rapid repeated interaction.
 - [ ] 98. supply dates: Check offline or unavailable-service behavior where applicable.
 - [ ] 99. supply dates: Verify privacy and medical wording.
-- [ ] 100. supply dates: Add or extend regression coverage.
+- [x] 100. supply dates: Add or extend regression coverage. (CI 59: engine: supply overview)
 
 ## Medicine cabinet
 - [ ] 101. search: Refine visual hierarchy and spacing.
@@ -114,7 +114,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 107. search: Test rapid repeated interaction.
 - [ ] 108. search: Check offline or unavailable-service behavior where applicable.
 - [ ] 109. search: Verify privacy and medical wording.
-- [ ] 110. search: Add or extend regression coverage.
+- [x] 110. search: Add or extend regression coverage. (CI 59: browser: cabinet search)
 - [ ] 111. collection filter: Refine visual hierarchy and spacing.
 - [ ] 112. collection filter: Verify accessible names and keyboard focus.
 - [ ] 113. collection filter: Check 320px and large-text layout.
@@ -144,7 +144,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 137. low stock: Test rapid repeated interaction.
 - [ ] 138. low stock: Check offline or unavailable-service behavior where applicable.
 - [ ] 139. low stock: Verify privacy and medical wording.
-- [ ] 140. low stock: Add or extend regression coverage.
+- [x] 140. low stock: Add or extend regression coverage. (CI 59: browser: low-stock filter)
 - [ ] 141. ended list: Refine visual hierarchy and spacing.
 - [ ] 142. ended list: Verify accessible names and keyboard focus.
 - [ ] 143. ended list: Check 320px and large-text layout.
@@ -154,7 +154,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 147. ended list: Test rapid repeated interaction.
 - [ ] 148. ended list: Check offline or unavailable-service behavior where applicable.
 - [ ] 149. ended list: Verify privacy and medical wording.
-- [ ] 150. ended list: Add or extend regression coverage.
+- [x] 150. ended list: Add or extend regression coverage. (CI 59: engine: scheduleEnded)
 - [ ] 151. package records: Refine visual hierarchy and spacing.
 - [ ] 152. package records: Verify accessible names and keyboard focus.
 - [ ] 153. package records: Check 320px and large-text layout.
@@ -164,7 +164,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 157. package records: Test rapid repeated interaction.
 - [ ] 158. package records: Check offline or unavailable-service behavior where applicable.
 - [ ] 159. package records: Verify privacy and medical wording.
-- [ ] 160. package records: Add or extend regression coverage.
+- [x] 160. package records: Add or extend regression coverage. (CI 59: browser: package edit and reload)
 - [ ] 161. stock history: Refine visual hierarchy and spacing.
 - [ ] 162. stock history: Verify accessible names and keyboard focus.
 - [ ] 163. stock history: Check 320px and large-text layout.
@@ -184,7 +184,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 177. refill dates: Test rapid repeated interaction.
 - [ ] 178. refill dates: Check offline or unavailable-service behavior where applicable.
 - [ ] 179. refill dates: Verify privacy and medical wording.
-- [ ] 180. refill dates: Add or extend regression coverage.
+- [x] 180. refill dates: Add or extend regression coverage. (CI 59: browser: refill date)
 - [ ] 181. expiry dates: Refine visual hierarchy and spacing.
 - [ ] 182. expiry dates: Verify accessible names and keyboard focus.
 - [ ] 183. expiry dates: Check 320px and large-text layout.
@@ -194,7 +194,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 187. expiry dates: Test rapid repeated interaction.
 - [ ] 188. expiry dates: Check offline or unavailable-service behavior where applicable.
 - [ ] 189. expiry dates: Verify privacy and medical wording.
-- [ ] 190. expiry dates: Add or extend regression coverage.
+- [x] 190. expiry dates: Add or extend regression coverage. (CI 59: engine: stock date validation)
 - [ ] 191. schedule versions: Refine visual hierarchy and spacing.
 - [ ] 192. schedule versions: Verify accessible names and keyboard focus.
 - [ ] 193. schedule versions: Check 320px and large-text layout.
@@ -216,7 +216,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 207. weekly chart: Test rapid repeated interaction.
 - [ ] 208. weekly chart: Check offline or unavailable-service behavior where applicable.
 - [ ] 209. weekly chart: Verify privacy and medical wording.
-- [ ] 210. weekly chart: Add or extend regression coverage.
+- [x] 210. weekly chart: Add or extend regression coverage. (CI 59: browser: weekly chart stability)
 - [ ] 211. history heatmap: Refine visual hierarchy and spacing.
 - [ ] 212. history heatmap: Verify accessible names and keyboard focus.
 - [ ] 213. history heatmap: Check 320px and large-text layout.
@@ -226,7 +226,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 217. history heatmap: Test rapid repeated interaction.
 - [ ] 218. history heatmap: Check offline or unavailable-service behavior where applicable.
 - [ ] 219. history heatmap: Verify privacy and medical wording.
-- [ ] 220. history heatmap: Add or extend regression coverage.
+- [x] 220. history heatmap: Add or extend regression coverage. (CI 59: browser: 28 heatmap buttons)
 - [ ] 221. notes: Refine visual hierarchy and spacing.
 - [ ] 222. notes: Verify accessible names and keyboard focus.
 - [ ] 223. notes: Check 320px and large-text layout.
@@ -236,7 +236,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 227. notes: Test rapid repeated interaction.
 - [ ] 228. notes: Check offline or unavailable-service behavior where applicable.
 - [ ] 229. notes: Verify privacy and medical wording.
-- [ ] 230. notes: Add or extend regression coverage.
+- [x] 230. notes: Add or extend regression coverage. (CI 59: browser: journal notes and vault)
 - [ ] 231. record search: Refine visual hierarchy and spacing.
 - [ ] 232. record search: Verify accessible names and keyboard focus.
 - [ ] 233. record search: Check 320px and large-text layout.
@@ -246,7 +246,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 237. record search: Test rapid repeated interaction.
 - [ ] 238. record search: Check offline or unavailable-service behavior where applicable.
 - [ ] 239. record search: Verify privacy and medical wording.
-- [ ] 240. record search: Add or extend regression coverage.
+- [x] 240. record search: Add or extend regression coverage. (CI 59: browser: large-journal query)
 - [ ] 241. period filter: Refine visual hierarchy and spacing.
 - [ ] 242. period filter: Verify accessible names and keyboard focus.
 - [ ] 243. period filter: Check 320px and large-text layout.
@@ -318,7 +318,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 307. medicine directory: Test rapid repeated interaction.
 - [ ] 308. medicine directory: Check offline or unavailable-service behavior where applicable.
 - [ ] 309. medicine directory: Verify privacy and medical wording.
-- [ ] 310. medicine directory: Add or extend regression coverage.
+- [x] 310. medicine directory: Add or extend regression coverage. (CI 59: browser: directory pagination; guide: unique browse names)
 - [ ] 311. letter filter: Refine visual hierarchy and spacing.
 - [ ] 312. letter filter: Verify accessible names and keyboard focus.
 - [ ] 313. letter filter: Check 320px and large-text layout.
@@ -328,7 +328,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 317. letter filter: Test rapid repeated interaction.
 - [ ] 318. letter filter: Check offline or unavailable-service behavior where applicable.
 - [ ] 319. letter filter: Verify privacy and medical wording.
-- [ ] 320. letter filter: Add or extend regression coverage.
+- [x] 320. letter filter: Add or extend regression coverage. (CI 59: browser: letter filter)
 - [ ] 321. official search: Refine visual hierarchy and spacing.
 - [ ] 322. official search: Verify accessible names and keyboard focus.
 - [ ] 323. official search: Check 320px and large-text layout.
@@ -338,7 +338,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 327. official search: Test rapid repeated interaction.
 - [ ] 328. official search: Check offline or unavailable-service behavior where applicable.
 - [ ] 329. official search: Verify privacy and medical wording.
-- [ ] 330. official search: Add or extend regression coverage.
+- [x] 330. official search: Add or extend regression coverage. (CI 59: browser: mocked official label search)
 - [ ] 331. label reader: Refine visual hierarchy and spacing.
 - [ ] 332. label reader: Verify accessible names and keyboard focus.
 - [ ] 333. label reader: Check 320px and large-text layout.
@@ -348,7 +348,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 337. label reader: Test rapid repeated interaction.
 - [ ] 338. label reader: Check offline or unavailable-service behavior where applicable.
 - [ ] 339. label reader: Verify privacy and medical wording.
-- [ ] 340. label reader: Add or extend regression coverage.
+- [x] 340. label reader: Add or extend regression coverage. (CI 59: browser: long label reader)
 - [ ] 341. section navigation: Refine visual hierarchy and spacing.
 - [ ] 342. section navigation: Verify accessible names and keyboard focus.
 - [ ] 343. section navigation: Check 320px and large-text layout.
@@ -388,7 +388,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 377. Philippine registry: Test rapid repeated interaction.
 - [ ] 378. Philippine registry: Check offline or unavailable-service behavior where applicable.
 - [ ] 379. Philippine registry: Verify privacy and medical wording.
-- [ ] 380. Philippine registry: Add or extend regression coverage.
+- [x] 380. Philippine registry: Add or extend regression coverage. (CI 59: browser: registry link)
 - [ ] 381. visit questions: Refine visual hierarchy and spacing.
 - [ ] 382. visit questions: Verify accessible names and keyboard focus.
 - [ ] 383. visit questions: Check 320px and large-text layout.
@@ -398,7 +398,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 387. visit questions: Test rapid repeated interaction.
 - [ ] 388. visit questions: Check offline or unavailable-service behavior where applicable.
 - [ ] 389. visit questions: Verify privacy and medical wording.
-- [ ] 390. visit questions: Add or extend regression coverage.
+- [x] 390. visit questions: Add or extend regression coverage. (CI 59: browser: visit question reset)
 - [ ] 391. glossary: Refine visual hierarchy and spacing.
 - [ ] 392. glossary: Verify accessible names and keyboard focus.
 - [ ] 393. glossary: Check 320px and large-text layout.
@@ -408,7 +408,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 397. glossary: Test rapid repeated interaction.
 - [ ] 398. glossary: Check offline or unavailable-service behavior where applicable.
 - [ ] 399. glossary: Verify privacy and medical wording.
-- [ ] 400. glossary: Add or extend regression coverage.
+- [x] 400. glossary: Add or extend regression coverage. (CI 59: browser: glossary expansion)
 
 ## Medicine Lens
 - [ ] 401. photo chooser: Refine visual hierarchy and spacing.
@@ -460,7 +460,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 447. zoom: Test rapid repeated interaction.
 - [ ] 448. zoom: Check offline or unavailable-service behavior where applicable.
 - [ ] 449. zoom: Verify privacy and medical wording.
-- [ ] 450. zoom: Add or extend regression coverage.
+- [x] 450. zoom: Add or extend regression coverage. (CI 59: browser: zoom disabled before a photo)
 - [ ] 451. OCR: Refine visual hierarchy and spacing.
 - [ ] 452. OCR: Verify accessible names and keyboard focus.
 - [ ] 453. OCR: Check 320px and large-text layout.
@@ -500,7 +500,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 487. name search: Test rapid repeated interaction.
 - [ ] 488. name search: Check offline or unavailable-service behavior where applicable.
 - [ ] 489. name search: Verify privacy and medical wording.
-- [ ] 490. name search: Add or extend regression coverage.
+- [x] 490. name search: Add or extend regression coverage. (CI 59: browser: package name search)
 - [ ] 491. camera cleanup: Refine visual hierarchy and spacing.
 - [ ] 492. camera cleanup: Verify accessible names and keyboard focus.
 - [ ] 493. camera cleanup: Check 320px and large-text layout.
@@ -522,7 +522,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 507. light theme: Test rapid repeated interaction.
 - [ ] 508. light theme: Check offline or unavailable-service behavior where applicable.
 - [ ] 509. light theme: Verify privacy and medical wording.
-- [ ] 510. light theme: Add or extend regression coverage.
+- [x] 510. light theme: Add or extend regression coverage. (CI 59: browser: theme controls)
 - [ ] 511. dark theme: Refine visual hierarchy and spacing.
 - [ ] 512. dark theme: Verify accessible names and keyboard focus.
 - [ ] 513. dark theme: Check 320px and large-text layout.
@@ -532,7 +532,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 517. dark theme: Test rapid repeated interaction.
 - [ ] 518. dark theme: Check offline or unavailable-service behavior where applicable.
 - [ ] 519. dark theme: Verify privacy and medical wording.
-- [ ] 520. dark theme: Add or extend regression coverage.
+- [x] 520. dark theme: Add or extend regression coverage. (CI 59: browser: night theme navigation)
 - [ ] 521. palette: Refine visual hierarchy and spacing.
 - [ ] 522. palette: Verify accessible names and keyboard focus.
 - [ ] 523. palette: Check 320px and large-text layout.
@@ -542,7 +542,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 527. palette: Test rapid repeated interaction.
 - [ ] 528. palette: Check offline or unavailable-service behavior where applicable.
 - [ ] 529. palette: Verify privacy and medical wording.
-- [ ] 530. palette: Add or extend regression coverage.
+- [x] 530. palette: Add or extend regression coverage. (CI 59: browser: palette persistence)
 - [ ] 531. contrast: Refine visual hierarchy and spacing.
 - [ ] 532. contrast: Verify accessible names and keyboard focus.
 - [ ] 533. contrast: Check 320px and large-text layout.
@@ -562,7 +562,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 547. reading size: Test rapid repeated interaction.
 - [ ] 548. reading size: Check offline or unavailable-service behavior where applicable.
 - [ ] 549. reading size: Verify privacy and medical wording.
-- [ ] 550. reading size: Add or extend regression coverage.
+- [x] 550. reading size: Add or extend regression coverage. (CI 59: browser: reading-size toggle)
 - [ ] 551. glass dock: Refine visual hierarchy and spacing.
 - [ ] 552. glass dock: Verify accessible names and keyboard focus.
 - [ ] 553. glass dock: Check 320px and large-text layout.
@@ -572,7 +572,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 557. glass dock: Test rapid repeated interaction.
 - [ ] 558. glass dock: Check offline or unavailable-service behavior where applicable.
 - [ ] 559. glass dock: Verify privacy and medical wording.
-- [ ] 560. glass dock: Add or extend regression coverage.
+- [x] 560. glass dock: Add or extend regression coverage. (CI 59: browser: glass toggle)
 - [ ] 561. solid dock: Refine visual hierarchy and spacing.
 - [ ] 562. solid dock: Verify accessible names and keyboard focus.
 - [ ] 563. solid dock: Check 320px and large-text layout.
@@ -582,7 +582,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 567. solid dock: Test rapid repeated interaction.
 - [ ] 568. solid dock: Check offline or unavailable-service behavior where applicable.
 - [ ] 569. solid dock: Verify privacy and medical wording.
-- [ ] 570. solid dock: Add or extend regression coverage.
+- [x] 570. solid dock: Add or extend regression coverage. (CI 59: browser: solid dock toggle)
 - [ ] 571. dashboard layout: Refine visual hierarchy and spacing.
 - [ ] 572. dashboard layout: Verify accessible names and keyboard focus.
 - [ ] 573. dashboard layout: Check 320px and large-text layout.
@@ -602,7 +602,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 587. preview: Test rapid repeated interaction.
 - [ ] 588. preview: Check offline or unavailable-service behavior where applicable.
 - [ ] 589. preview: Verify privacy and medical wording.
-- [ ] 590. preview: Add or extend regression coverage.
+- [x] 590. preview: Add or extend regression coverage. (CI 59: browser: palette preview)
 - [ ] 591. icons: Refine visual hierarchy and spacing.
 - [ ] 592. icons: Verify accessible names and keyboard focus.
 - [ ] 593. icons: Check 320px and large-text layout.
@@ -612,7 +612,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 597. icons: Test rapid repeated interaction.
 - [ ] 598. icons: Check offline or unavailable-service behavior where applicable.
 - [ ] 599. icons: Verify privacy and medical wording.
-- [ ] 600. icons: Add or extend regression coverage.
+- [x] 600. icons: Add or extend regression coverage. (CI 59: browser: settings icon presence)
 
 ## Motion
 - [ ] 601. startup: Refine visual hierarchy and spacing.
@@ -664,7 +664,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 647. surface wash: Test rapid repeated interaction.
 - [ ] 648. surface wash: Check offline or unavailable-service behavior where applicable.
 - [ ] 649. surface wash: Verify privacy and medical wording.
-- [ ] 650. surface wash: Add or extend regression coverage.
+- [x] 650. surface wash: Add or extend regression coverage. (CI 59: browser: luminous overlay absent)
 - [ ] 651. dock lens: Refine visual hierarchy and spacing.
 - [ ] 652. dock lens: Verify accessible names and keyboard focus.
 - [ ] 653. dock lens: Check 320px and large-text layout.
@@ -674,7 +674,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 657. dock lens: Test rapid repeated interaction.
 - [ ] 658. dock lens: Check offline or unavailable-service behavior where applicable.
 - [ ] 659. dock lens: Verify privacy and medical wording.
-- [ ] 660. dock lens: Add or extend regression coverage.
+- [x] 660. dock lens: Add or extend regression coverage. (CI 59: browser: dock lens alignment)
 - [ ] 661. dialog entry: Refine visual hierarchy and spacing.
 - [ ] 662. dialog entry: Verify accessible names and keyboard focus.
 - [ ] 663. dialog entry: Check 320px and large-text layout.
@@ -726,7 +726,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 707. vault setup: Test rapid repeated interaction.
 - [ ] 708. vault setup: Check offline or unavailable-service behavior where applicable.
 - [ ] 709. vault setup: Verify privacy and medical wording.
-- [ ] 710. vault setup: Add or extend regression coverage.
+- [x] 710. vault setup: Add or extend regression coverage. (CI 59: browser: vault consent and creation)
 - [ ] 711. unlock: Refine visual hierarchy and spacing.
 - [ ] 712. unlock: Verify accessible names and keyboard focus.
 - [ ] 713. unlock: Check 320px and large-text layout.
@@ -736,7 +736,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 717. unlock: Test rapid repeated interaction.
 - [ ] 718. unlock: Check offline or unavailable-service behavior where applicable.
 - [ ] 719. unlock: Verify privacy and medical wording.
-- [ ] 720. unlock: Add or extend regression coverage.
+- [x] 720. unlock: Add or extend regression coverage. (CI 59: browser: vault unlock)
 - [ ] 721. lock: Refine visual hierarchy and spacing.
 - [ ] 722. lock: Verify accessible names and keyboard focus.
 - [ ] 723. lock: Check 320px and large-text layout.
@@ -746,7 +746,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 727. lock: Test rapid repeated interaction.
 - [ ] 728. lock: Check offline or unavailable-service behavior where applicable.
 - [ ] 729. lock: Verify privacy and medical wording.
-- [ ] 730. lock: Add or extend regression coverage.
+- [x] 730. lock: Add or extend regression coverage. (CI 59: browser: vault lock)
 - [ ] 731. passphrase change: Refine visual hierarchy and spacing.
 - [ ] 732. passphrase change: Verify accessible names and keyboard focus.
 - [ ] 733. passphrase change: Check 320px and large-text layout.
@@ -766,7 +766,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 747. encrypted export: Test rapid repeated interaction.
 - [ ] 748. encrypted export: Check offline or unavailable-service behavior where applicable.
 - [ ] 749. encrypted export: Verify privacy and medical wording.
-- [ ] 750. encrypted export: Add or extend regression coverage.
+- [x] 750. encrypted export: Add or extend regression coverage. (CI 59: backup: encrypted round trip)
 - [ ] 751. restore: Refine visual hierarchy and spacing.
 - [ ] 752. restore: Verify accessible names and keyboard focus.
 - [ ] 753. restore: Check 320px and large-text layout.
@@ -776,7 +776,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 757. restore: Test rapid repeated interaction.
 - [ ] 758. restore: Check offline or unavailable-service behavior where applicable.
 - [ ] 759. restore: Verify privacy and medical wording.
-- [ ] 760. restore: Add or extend regression coverage.
+- [x] 760. restore: Add or extend regression coverage. (CI 59: browser: backup restore and wrong password)
 - [ ] 761. local export: Refine visual hierarchy and spacing.
 - [ ] 762. local export: Verify accessible names and keyboard focus.
 - [ ] 763. local export: Check 320px and large-text layout.
@@ -796,7 +796,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 777. clear records: Test rapid repeated interaction.
 - [ ] 778. clear records: Check offline or unavailable-service behavior where applicable.
 - [ ] 779. clear records: Verify privacy and medical wording.
-- [ ] 780. clear records: Add or extend regression coverage.
+- [x] 780. clear records: Add or extend regression coverage. (CI 59: browser: clear records before restore)
 - [ ] 781. background concealment: Refine visual hierarchy and spacing.
 - [ ] 782. background concealment: Verify accessible names and keyboard focus.
 - [ ] 783. background concealment: Check 320px and large-text layout.
@@ -816,7 +816,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 797. storage recovery: Test rapid repeated interaction.
 - [ ] 798. storage recovery: Check offline or unavailable-service behavior where applicable.
 - [ ] 799. storage recovery: Verify privacy and medical wording.
-- [ ] 800. storage recovery: Add or extend regression coverage.
+- [x] 800. storage recovery: Add or extend regression coverage. (CI 59: browser: corrupt storage recovery)
 
 ## Reliability
 - [ ] 801. offline startup: Refine visual hierarchy and spacing.
@@ -848,7 +848,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 827. update check: Test rapid repeated interaction.
 - [ ] 828. update check: Check offline or unavailable-service behavior where applicable.
 - [ ] 829. update check: Verify privacy and medical wording.
-- [ ] 830. update check: Add or extend regression coverage.
+- [x] 830. update check: Add or extend regression coverage. (CI 59: update: initial install and update detection)
 - [ ] 831. update activation: Refine visual hierarchy and spacing.
 - [ ] 832. update activation: Verify accessible names and keyboard focus.
 - [ ] 833. update activation: Check 320px and large-text layout.
@@ -858,7 +858,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 837. update activation: Test rapid repeated interaction.
 - [ ] 838. update activation: Check offline or unavailable-service behavior where applicable.
 - [ ] 839. update activation: Verify privacy and medical wording.
-- [ ] 840. update activation: Add or extend regression coverage.
+- [x] 840. update activation: Add or extend regression coverage. (CI 59: update: activation and saved data persistence)
 - [ ] 841. recovery page: Refine visual hierarchy and spacing.
 - [ ] 842. recovery page: Verify accessible names and keyboard focus.
 - [ ] 843. recovery page: Check 320px and large-text layout.
@@ -868,7 +868,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 847. recovery page: Test rapid repeated interaction.
 - [ ] 848. recovery page: Check offline or unavailable-service behavior where applicable.
 - [ ] 849. recovery page: Verify privacy and medical wording.
-- [ ] 850. recovery page: Add or extend regression coverage.
+- [x] 850. recovery page: Add or extend regression coverage. (CI 59: browser: startup recovery)
 - [ ] 851. network failure: Refine visual hierarchy and spacing.
 - [ ] 852. network failure: Verify accessible names and keyboard focus.
 - [ ] 853. network failure: Check 320px and large-text layout.
@@ -898,7 +898,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 877. storage failure: Test rapid repeated interaction.
 - [ ] 878. storage failure: Check offline or unavailable-service behavior where applicable.
 - [ ] 879. storage failure: Verify privacy and medical wording.
-- [ ] 880. storage failure: Add or extend regression coverage.
+- [x] 880. storage failure: Add or extend regression coverage. (CI 59: browser: storage failure and reload)
 - [ ] 881. date rollover: Refine visual hierarchy and spacing.
 - [ ] 882. date rollover: Verify accessible names and keyboard focus.
 - [ ] 883. date rollover: Check 320px and large-text layout.
@@ -908,7 +908,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 887. date rollover: Test rapid repeated interaction.
 - [ ] 888. date rollover: Check offline or unavailable-service behavior where applicable.
 - [ ] 889. date rollover: Verify privacy and medical wording.
-- [ ] 890. date rollover: Add or extend regression coverage.
+- [x] 890. date rollover: Add or extend regression coverage. (CI 59: engine: day rollover)
 - [ ] 891. diagnostics: Refine visual hierarchy and spacing.
 - [ ] 892. diagnostics: Verify accessible names and keyboard focus.
 - [ ] 893. diagnostics: Check 320px and large-text layout.

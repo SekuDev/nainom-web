@@ -41,3 +41,6 @@ Added shared date/time validation, disabled Apply for invalid values, respected 
 
 ## Ambient initials and verified release status
 Builds 58 and 59 passed, including the care-summary correction and picker constraints. Replaced the foreground constellation with two soft, sequentially drawn initial-shaped paths in an absolute blurred background layer. Full-name lettering is absent; no foreground label or additional layout space. Preserved the six-second first-session intro, no-motion and vault bypass. Added automated checks for background positioning, blur, low opacity and two paths. Physical-device visual check pending.
+
+## Report recurrence and evidence audit
+Added explicit recurrence labels, sorted time slots, future starts and exclusive version end dates to local example care summaries. Regression test added. Reviewed build 59 passing source assertions and recorded 50 additional regression-coverage entries with named evidence; this does not close other checks for these topics. Formal ledger: 69/1000. Added ELYSIUM_PROGRESS.md to distinguish verification from feature availability. New CI pending.
