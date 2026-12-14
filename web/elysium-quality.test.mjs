@@ -74,7 +74,7 @@ async function darkContrast(scope){
  const samples=await scope.evaluate(root=>{
   const canvas=document.createElement('canvas');canvas.width=canvas.height=1;const ctx=canvas.getContext('2d',{willReadFrequently:true});
   const rgba=c=>{ctx.clearRect(0,0,1,1);ctx.fillStyle='#000';ctx.fillStyle=c;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data]};
-  const inView=(r,el)=>{if(r.width<4||r.height<5||r.left<0||r.right>innerWidth||r.top<0||r.bottom>innerHeight)return false;const hit=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);return hit&&(hit===el||el.contains(hit)||hit.contains(el))};
+  const inView=(r,el)=>{if(r.width<4||r.height<5||r.left<0||r.right>innerWidth||r.top<0||r.bottom>innerHeight)return false;const hit=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);return hit&&(hit===el||el.contains(hit)||hit.contains(el)||(hit.id==='lensFile'&&Number(getComputedStyle(hit).opacity)===0&&el.closest('.lens-file-button')?.contains(hit)))};
   const points=[];
   const add=(r,el,style,tag)=>{
    if(!inView(r,el))return;const color=rgba(style.color);if(color[3]<180)return;

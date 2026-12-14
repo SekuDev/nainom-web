@@ -1,6 +1,7 @@
 # Elysium release progress
 
-- Formal checklist: 551/1000 (55.1%); 449 open.
-- Builds 70 and 71 passed. Camera/network audit run 1 passed all 19 scenarios; 17 matching checklist entries newly recorded, with two insufficiently scoped scenarios retained only as regression evidence. https://github.com/SekuDev/nainom-web/actions/runs/49314728628
-- New composition pass improves daily care, cabinet, journal, label reader, care forms, Lens, backup and selection surfaces. Explicit per-surface composition assertions added; CI pending, none counted yet.
-- User general device feedback positive. Simulated recognition does not prove physical camera accuracy. Independent clinical and security review and remaining device checks still needed.
+- Formal checklist: 593/1000 (59.3%); 407 open.
+- Composition audit run 7: 427/429 passed, 42 new precisely mapped checks recorded. https://github.com/SekuDev/nainom-web/actions/runs/49316233525
+- Camera/network run 2 passed. Security run 3 passed 13/14; the remaining assertion was case-sensitive after the new consent wording began with “Best effort.” Corrected the test and strengthened the explicit device-preview limitation assertion. Retests pending.
+- Added browse-list spacing, corrected contrast sampling behind the transparent file input, and improved notification request lifecycle. New state audit and main build still require confirmation.
+- Completion means scoped verified evidence, not clinical approval. Device-specific tests and independent clinical/security review remain open.

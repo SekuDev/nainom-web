@@ -324,3 +324,8 @@ body[data-theme=night] .home-summary .statline>div{background:#142238d9;border-r
  #lensSheet :is(.lens-text-step,.lens-name-step){padding:11px}
  #ascReport fieldset{padding:11px}
 }
+
+/* Browse cards retain individual boundaries and the same vertical rhythm as care lists. */
+#guideList{display:grid;gap:6px;border:0;padding:0;background:transparent}
+#guideList .medicine-row{border:1px solid var(--edge);border-radius:14px}
+#guideList .medicine-row:focus-visible{outline-offset:2px}

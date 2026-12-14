@@ -82,3 +82,6 @@ Builds 70 and 71 passed; lens/network audit passed 19/19, 17 new matching entrie
 
 ## Notification request lifecycle
 Added single-flight notification permission handling, a disabled/busy state, cancellation guards when the reminder dialog closes, and explicit download-request wording. State tests simulate the notification API (not physical-device delivery) and inspect the generic exported calendar file for absence of medicine names and automatic alarms. New CI pending; no added verified checks recorded yet.
+
+## Composition results and retest fixes
+Audit run 7 passed 427/429; 42 new matching checklist entries recorded (593/1000). Corrected medicine browse row spacing and transparent file input contrast sampling without excluding visible text. Security audit run 3 failed only on capitalization of the retained best-effort warning; added a case-insensitive assertion plus explicit device-preview limitation. Notification lifecycle batch and these corrections need CI verification. No open checks closed without matching passing evidence.
