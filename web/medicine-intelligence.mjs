@@ -78,7 +78,7 @@ export const DOSE_REFERENCES=Object.freeze({
  paracetamol:{single:1000,day:3000,count:2,source:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a183b7d-3a1e-5557-e063-6294a90a5493',scope:'Selected US oral acetaminophen 500 mg tablet label; other products differ.',risk:'Excess paracetamol can seriously damage the liver, even before symptoms appear.'},
  ibuprofen:{single:400,day:1200,count:2,source:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dd9aaf80-6c2b-41a3-87b9-61642aaed4f0',scope:'Selected US oral ibuprofen 200 mg tablet label; prescribed regimens may differ.',risk:'Excess ibuprofen can cause serious stomach bleeding or kidney injury.'}
 });
-export const URGENT_DOSE='If an excessive amount may already have been taken, seek urgent medical or poison-center advice now, even without symptoms. For trouble breathing, collapse, seizures or inability to wake, call emergency services.';
+export const URGENT_DOSE='If an excessive amount may already have been taken, seek urgent medical or poison-center advice now, even without symptoms. For trouble breathing, collapse, seizures or inability to wake, call emergency services (911 in the Philippines).';
 export function parseDoseAmount(value){
  const text=String(value??'').trim().toLowerCase().replace(/\u00d7/g,'x');
  const n='(\\d+(?:\\.\\d+)?|\\.\\d+)',mass='(mg|g|mcg|µg|μg)',units='(?:tablets?|tabs?|capsules?|caps?|pills?|caplets?)';
