@@ -198,7 +198,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 191. schedule versions: Refine visual hierarchy and spacing. (state audit run 4: version history distinguishes selected and earlier schedule surfaces)
 - [x] 192. schedule versions: Verify accessible names and keyboard focus. (state audit run 4: version dialog close has accessible name and keyboard focus)
 - [x] 193. schedule versions: Check 320px and large-text layout. (state audit run 4: version history fits compact screen and large text)
-- [ ] 194. schedule versions: Check dark theme contrast.
+- [x] 194. schedule versions: Check dark theme contrast. (state audit 16: dark selected and historical version cards retain readable text and metadata)
 - [x] 195. schedule versions: Verify reduced-motion behavior. (state audit run 4: version history respects reduced-motion preference)
 - [x] 196. schedule versions: Test empty and populated states. (CI 59–61: engine: invalid expiry and valid stock dates)
 - [x] 197. schedule versions: Test rapid repeated interaction. (state audit run 4: repeatedly opening schedule history preserves linked count and order)
@@ -717,7 +717,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 700. rapid navigation: Add or extend regression coverage. (verified CI 52)
 
 ## Privacy
-- [ ] 701. vault setup: Refine visual hierarchy and spacing.
+- [x] 701. vault setup: Refine visual hierarchy and spacing. (security audit 13: vault setup separates passphrase form, consent and full-height encryption action)
 - [x] 702. vault setup: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #vaultSetup)
 - [x] 703. vault setup: Check 320px and large-text layout. (audit run 3: 320px normal and large text: #vaultSetup)
 - [x] 704. vault setup: Check dark theme contrast. (audit run 5 completed subcheck: sampled visible text contrast in dark theme: #vaultSetup)
@@ -773,7 +773,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 754. restore: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #backupRestore)
 - [x] 755. restore: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #backupRestore)
 - [x] 756. restore: Test empty and populated states. (passing offline/deletion audit: restore refuses populated workspace and accepts an empty encrypted workspace)
-- [ ] 757. restore: Test rapid repeated interaction.
+- [x] 757. restore: Test rapid repeated interaction. (security audit 13: repeated restore clicks create one confirmation and one successful restore)
 - [x] 758. restore: Check offline or unavailable-service behavior where applicable. (passing offline/deletion audit: offline restored records survive lock and unlock with existing vault passphrase)
 - [x] 759. restore: Verify privacy and medical wording. (security audit run 1: restore refuses to overwrite a populated encrypted workspace)
 - [x] 760. restore: Add or extend regression coverage. (CI 59: browser: backup restore and wrong password)
@@ -807,14 +807,14 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 788. background concealment: Check offline or unavailable-service behavior where applicable. (security audit run 1: local concealment remains available without a network connection)
 - [x] 789. background concealment: Verify privacy and medical wording. (security audit run 1: concealment is explicitly described as best effort)
 - [x] 790. background concealment: Add or extend regression coverage. (security audit run 11: concealment status and repeated visibility regression)
-- [ ] 791. storage recovery: Refine visual hierarchy and spacing.
+- [x] 791. storage recovery: Refine visual hierarchy and spacing. (state audit 16: unreadable recovery has clear separated warning and full-height reload action)
 - [x] 792. storage recovery: Verify accessible names and keyboard focus. (state audit run 4: unreadable recovery offers keyboard accessible reload)
 - [x] 793. storage recovery: Check 320px and large-text layout. (state audit run 4: unreadable recovery fits 320px with large reading size)
-- [ ] 794. storage recovery: Check dark theme contrast.
+- [x] 794. storage recovery: Check dark theme contrast. (state audit 16: dark unreadable recovery surface has readable text and heading)
 - [x] 795. storage recovery: Verify reduced-motion behavior. (state audit run 4: unreadable recovery respects reduced motion)
 - [x] 796. storage recovery: Test empty and populated states. (state audit run 4: unreadable saved record recovery does not overwrite invalid stored data)
 - [x] 797. storage recovery: Test rapid repeated interaction. (state audit run 4: repeated reload of unreadable saved state keeps the original bytes)
-- [ ] 798. storage recovery: Check offline or unavailable-service behavior where applicable.
+- [x] 798. storage recovery: Check offline or unavailable-service behavior where applicable. (state audit 16: unreadable saved records remain intact through cached offline recovery restart)
 - [x] 799. storage recovery: Verify privacy and medical wording. (state audit 14: storage conflict prevents export of a stale workspace and preserves newer records)
 - [x] 800. storage recovery: Add or extend regression coverage. (CI 59: browser: corrupt storage recovery)
 
@@ -864,7 +864,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 843. recovery page: Check 320px and large-text layout. (repair state audit run 7: repair page fits compact viewport and enlarged text)
 - [x] 844. recovery page: Check dark theme contrast. (repair state audit run 7: repair page dark mode uses readable solid text and backgrounds)
 - [x] 845. recovery page: Verify reduced-motion behavior. (repair state audit run 7: repair page has no running animations under reduced motion)
-- [ ] 846. recovery page: Test empty and populated states.
+- [x] 846. recovery page: Test empty and populated states. (state audit 16: repair preserves saved bytes in both populated and empty workspaces)
 - [x] 847. recovery page: Test rapid repeated interaction. (repair state audit run 7: repeated repair requests are single-flight and preserve unrelated caches)
 - [x] 848. recovery page: Check offline or unavailable-service behavior where applicable. (repair state audit run 7: offline repair leaves existing app caches and saved records untouched)
 - [x] 849. recovery page: Verify privacy and medical wording. (repair state audit run 7: repair wording explains saved records and connection requirements)
@@ -892,12 +892,12 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 871. storage failure: Refine visual hierarchy and spacing. (state audit run 4: storage write notice has a clear heading and separated full-height actions)
 - [x] 872. storage failure: Verify accessible names and keyboard focus. (state audit run 4: recovery controls have visible names and keyboard focus)
 - [x] 873. storage failure: Check 320px and large-text layout. (state audit run 4: storage recovery panel fits 320px and large text)
-- [ ] 874. storage failure: Check dark theme contrast.
+- [x] 874. storage failure: Check dark theme contrast. (state audit 16: dark storage-write failure retains readable heading and recovery text)
 - [x] 875. storage failure: Verify reduced-motion behavior. (state audit run 4: storage recovery avoids animation under reduced-motion preference)
 - [x] 876. storage failure: Test empty and populated states. (state audit run 4: simulated storage quota failure preserves the last saved state and displays recovery)
 - [x] 877. storage failure: Test rapid repeated interaction. (state audit run 4: repeated failed retries preserve records, successful retry clears recovery)
 - [x] 878. storage failure: Check offline or unavailable-service behavior where applicable. (state audit run 4: successful local save retry works without a network connection)
-- [ ] 879. storage failure: Verify privacy and medical wording.
+- [x] 879. storage failure: Verify privacy and medical wording. (state audit 16: storage write failure explicitly preserves prescribed treatment and existing reminders)
 - [x] 880. storage failure: Add or extend regression coverage. (CI 59: browser: storage failure and reload)
 - [x] 881. date rollover: Refine visual hierarchy and spacing. (State audit 13: date rollover displays distinct date and return-to-today action.)
 - [x] 882. date rollover: Verify accessible names and keyboard focus. (State audit 13: historical return-to-today action has readable name and keyboard focus.)

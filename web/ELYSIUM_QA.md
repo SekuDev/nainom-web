@@ -178,3 +178,6 @@ Added tests for vault setup on empty and populated workspaces, duplicate restore
 
 ## Final motion and source evidence
 State audit 15 passed 287/287, guide audit 2 passed 35/35. 29 matched entries recorded (989/1000). Final encrypted recovery and update tests pending.
+
+## Final recovery evidence
+State audit 16 passed 294/294; security audit 13 passed 47/48. Recorded 9 new passed scoped items (998/1000). Empty vault test viewport corrected; ID 706 stays open pending retest. ID 836 pending main update test.
