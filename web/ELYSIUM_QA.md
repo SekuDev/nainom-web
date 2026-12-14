@@ -20,3 +20,6 @@ Builds 50 and 51 passed. Removed the page-wide luminous optical sweep and opacit
 
 ## Stable canvas and evidence tracking
 Pinned the ambient gradient to the small viewport height so route length cannot rescale its lighting; the background retains a solid fallback on longer pages. Removed obsolete optical sweep CSS. Added night-theme navigation assertions. Recorded only specific regression-coverage items already evidenced by successful builds 49–51 in the 1,000-point ledger; remaining items stay open. Build and Android screen verification pending.
+
+## Family workspace refinement and verified motion
+Build 52 passed; user confirmed the reported transition flash is gone on their device. Added local practice-profile renaming, task correction with identity and completion preservation, status and text filters, chronological ordering, edit cancellation, and cross-profile isolation tests. Cancelled deletions no longer discard open edits. No real patient records, sharing, or clinical logic enabled. New CI pending.

@@ -172,3 +172,5 @@ body[data-route=settings]{--ely-tone:#65728e;--ely-rgb:101,114,142}
 
 /* Elysium continuity: anchor the ambient gradient to the viewport rather than the changing route document height. Solid fallback also covers long scrolls. */
 body,body[data-theme=night]{background-size:100% 100vh;background-size:100% 100svh;background-repeat:no-repeat;background-color:var(--bg)}
+
+.ely-family-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.65fr);gap:8px;margin:12px 0}.ely-family-filter label{display:grid;gap:5px;min-width:0;font-size:12px;color:var(--soft)}.ely-family-filter input,.ely-family-filter select{width:100%;min-width:0;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--edge);padding:9px;border-radius:12px}#elyTaskCount{font-size:12px;color:var(--soft)}#ascFamily .asc-row{flex-wrap:wrap}#ascFamily .asc-row>div{flex:1 1 100%;min-width:0}#ascFamily .asc-row button{min-height:44px}

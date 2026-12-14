@@ -634,7 +634,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 617. route entry: Test rapid repeated interaction.
 - [ ] 618. route entry: Check offline or unavailable-service behavior where applicable.
 - [ ] 619. route entry: Verify privacy and medical wording.
-- [ ] 620. route entry: Add or extend regression coverage.
+- [x] 620. route entry: Add or extend regression coverage. (verified CI 52)
 - [ ] 621. route exit: Refine visual hierarchy and spacing.
 - [ ] 622. route exit: Verify accessible names and keyboard focus.
 - [ ] 623. route exit: Check 320px and large-text layout.
@@ -644,7 +644,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 627. route exit: Test rapid repeated interaction.
 - [ ] 628. route exit: Check offline or unavailable-service behavior where applicable.
 - [ ] 629. route exit: Verify privacy and medical wording.
-- [ ] 630. route exit: Add or extend regression coverage.
+- [x] 630. route exit: Add or extend regression coverage. (verified CI 52)
 - [ ] 631. heading: Refine visual hierarchy and spacing.
 - [ ] 632. heading: Verify accessible names and keyboard focus.
 - [ ] 633. heading: Check 320px and large-text layout.
@@ -654,7 +654,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 637. heading: Test rapid repeated interaction.
 - [ ] 638. heading: Check offline or unavailable-service behavior where applicable.
 - [ ] 639. heading: Verify privacy and medical wording.
-- [ ] 640. heading: Add or extend regression coverage.
+- [x] 640. heading: Add or extend regression coverage. (verified CI 52)
 - [ ] 641. surface wash: Refine visual hierarchy and spacing.
 - [ ] 642. surface wash: Verify accessible names and keyboard focus.
 - [ ] 643. surface wash: Check 320px and large-text layout.
@@ -704,7 +704,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 687. reduced motion: Test rapid repeated interaction.
 - [ ] 688. reduced motion: Check offline or unavailable-service behavior where applicable.
 - [ ] 689. reduced motion: Verify privacy and medical wording.
-- [ ] 690. reduced motion: Add or extend regression coverage.
+- [x] 690. reduced motion: Add or extend regression coverage. (verified CI 52)
 - [ ] 691. rapid navigation: Refine visual hierarchy and spacing.
 - [ ] 692. rapid navigation: Verify accessible names and keyboard focus.
 - [ ] 693. rapid navigation: Check 320px and large-text layout.
@@ -714,7 +714,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 697. rapid navigation: Test rapid repeated interaction.
 - [ ] 698. rapid navigation: Check offline or unavailable-service behavior where applicable.
 - [ ] 699. rapid navigation: Verify privacy and medical wording.
-- [ ] 700. rapid navigation: Add or extend regression coverage.
+- [x] 700. rapid navigation: Add or extend regression coverage. (verified CI 52)
 
 ## Privacy
 - [ ] 701. vault setup: Refine visual hierarchy and spacing.
