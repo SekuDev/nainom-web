@@ -530,3 +530,16 @@ body[data-theme=night] .home-summary #selectedDay{background:var(--paper);color:
 #careConfirmAccept{background:#944716;color:white;border:1px solid #944716}
 .care-danger-action{color:var(--ink);border-style:dashed}
 @media(max-width:350px){#smartOfflineGuide .smart-medicine-list{grid-template-columns:1fr}#careConfirm{padding:16px}.care-confirm-actions{grid-template-columns:1fr}#today .home-summary .statline>div{padding:8px 3px}}
+
+/* Unified guide and combination review. */
+#explore #smartOfflineGuide .guide-list{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+#explore #smartOfflineGuide .guide-list>p{grid-column:1/-1;padding:12px;line-height:1.5;min-width:0}
+#explore #smartOfflineGuide .guide-list .medicine-row{width:100%;min-width:0;max-width:100%;text-align:left}
+#explore #smartOfflineGuide .guide-search input{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.smart-profile-dialog .smart-guide-detail,.smart-combo-fields,.smart-combo-result{display:grid;gap:10px;min-width:0}
+.smart-profile-dialog .label-section{display:grid;gap:7px;overflow-wrap:anywhere}
+.smart-profile-dialog :is(p,h3){margin:0;line-height:1.5}
+.smart-profile-dialog .smart-combo-fields label{display:grid;gap:5px}
+.smart-profile-dialog .smart-combo-fields input{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--edge);border-radius:13px;padding:12px;background:var(--paper);color:var(--ink);font:inherit;min-height:44px}
+.smart-profile-dialog>button,.care-combo-launch{min-height:44px;margin-top:8px}
+#cabinetList .care-danger-action{border:1px solid var(--edge);color:var(--ink);min-height:44px;font-weight:650}
