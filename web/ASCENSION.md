@@ -11,3 +11,5 @@ Final experience refinement: explicit custom day intervals (1–90 days), origin
 Care agenda: a local dashboard and paginated review of upcoming/past appointment, refill, expiry and example care-task dates. Temporary session-only hiding for one hour; no changes to schedule, no background delivery or medication alarm. Tests cover due-date selection and hide/reveal. Baseline run 49261650911 passed; this follow-up requires CI.
 
 Refinement: selectable print summaries with category counts and bounded date range for measurements and care notes; no sensitive categories included by default. Health journal lists load older entries in groups of 40 instead of silently omitting records beyond the first 100. No actual patient data or sharing enabled.
+
+Planner refinement: paginated appointment, refill, expense and stock history lists load 40 entries initially and reveal all saved entries on demand; preserve recent selectable report and health-journal changes. 125-expense browser regression added. Pending CI.
