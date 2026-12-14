@@ -356,3 +356,17 @@ body[data-theme=night] .home-summary .statline>div{background:#142238d9;border-r
 #dock .nav:focus-visible,#side .nav:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
 #dock .nav{min-width:0;min-height:44px}
 #dock .nav span{white-space:normal;line-height:1.2;overflow-wrap:normal}
+
+/* Appearance Studio: accurate contrast preview and resilient compact controls. */
+.apex-design-preview{grid-template-columns:minmax(0,1fr) 72px;min-height:152px;padding:20px;gap:12px}
+.apex-design-preview>div:first-child{min-width:0}.apex-design-preview strong{overflow-wrap:anywhere}
+.apex-design-preview[data-contrast=true]{background:var(--preview-deep);border:2px solid #e3eaff;color:white}
+.apex-design-preview[data-contrast=true] small,.apex-design-preview[data-contrast=true] span{color:white}
+.apex-design-preview[data-contrast=true] .apex-preview-orb{border-color:#ffffff75;border-top-color:#a4ead5;box-shadow:none}
+.apex-design-preview[data-contrast=true] .apex-preview-mini i{background:#ffffff70}
+.apex-design-preview:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ely-design-note{color:var(--soft);line-height:1.5;padding:11px 13px;background:var(--apex-surface);border-radius:12px}
+#ascShortcutChoices label{min-height:44px;padding:8px;border:1px solid var(--edge);border-radius:11px;overflow-wrap:anywhere}
+#ascShortcutChoices input{flex-shrink:0;width:18px!important}
+#ascSaveDesign{min-height:46px}
+@media(max-width:360px){.apex-design-preview{padding:15px;grid-template-columns:minmax(0,1fr) 52px}.apex-preview-orb{width:48px;height:48px;border-width:5px}#ascShortcutChoices{grid-template-columns:1fr}}

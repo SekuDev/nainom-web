@@ -112,3 +112,6 @@ State audit run 7 passed all 99 scenarios, including the eight newly scoped repa
 
 ## UpdateCore reliability
 Improved update controls, focus restoration, busy announcements, compact reading surfaces and wording distinguishing app updates from medical instructions. Extended real worker update test with offline checks, repeated requests, action focus, 320px layout, dark contrast, reduced motion, single activation, and cached new-release verification. New CI pending; no additional checks recorded.
+
+## Appearance preview fidelity
+Added immediate contrast preview, accessible preview focus/status, compact shortcut layout and clearer wording about appearance-only changes. State audit now exercises empty and populated workspaces across themes, reading, glass/solid, palette, contrast and layout, with care records compared before/after. No new verification counted until CI.
