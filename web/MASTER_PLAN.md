@@ -97,3 +97,6 @@ Replace independent card staggers with one cohesive incoming surface: 115 ms out
 
 ## Flow 2 cinematic interface transitions
 Stronger 165 ms departure and 640 ms continuous directional arrival, with independent 680 ms optical beam, heading reveal and measured glass lens. Native history.pushState for tab intent avoids browser anchor scroll; back/forward remain supported. Dialogs use one 410 ms entrance instead of overlapping CSS and JS motion; custom pickers use a 340 ms reveal. Reduce touch scaling and preserve stable controls. Motion cancels on hidden document, viewport change and reduced-motion preference; no changes to medical data or storage. Tests check bounded timing, real surface and sweep animations, route history, rapid switching, motion off and previous regression suite. Device performance remains unverified.
+
+## Foundation batch 1
+Multiple daily times, last scheduled date, supply overview, reading mode, local package photo inspection, encrypted backup/restore. Preserve legacy primary record IDs and use separate time-specific IDs for additional slots. Review scheduling migration, privacy and backup format; no medical recommendations or changes to data handling restrictions. No additional dependencies. CI and physical testing required.

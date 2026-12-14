@@ -134,3 +134,6 @@ Scope: guide and organization aid, not diagnosis, prescribing, or emergency moni
 
 ## Release gates
 Public guidance: source verification, label selection, network failure, accessibility. Personal records: documented scope, privacy/legal review, threat model, audited storage and consent, security tests. Clinical features: qualified review, source coverage, version control and appropriate validation. Notifications must not be the sole reminder. No claims of certification without documentation.
+
+## Foundation batch 1
+Implemented in source, pending CI/device review: multiple daily times (same user-entered amount, independent record slots), inclusive last scheduled date, upcoming supply dates, larger reading mode, encrypted passphrase backup and restore to an empty local workspace, local package-photo inspection plus manual medicine-name lookup. Live storage remains unencrypted. No automated recognition, personal health vault, sharing, public registration or reliable push notifications claimed.
