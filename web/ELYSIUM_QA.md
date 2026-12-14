@@ -94,3 +94,6 @@ Added browser tests for compact/large text, keyboard focus, reduced motion, repe
 
 ## Recovery milestone evidence
 State audit run 4 passed all 65 scenarios. Recorded 22 newly verified checklist items, total 618/1000. Included unit regression for bounded version chain (build 75) and browser regression coverage for local JSON exports. Left broader wording checks 199 and 799 open because their tests did not explicitly establish the full wording requirement. Build 76 pending.
+
+## Local deletion and offline encrypted restore
+Builds 76 and 77 passed. Clear-records now stages deletion until persistence succeeds, prevents repeated empty deletion, retains local encryption and presentation/privacy settings, and explicitly distinguishes downloaded copies and separate cloud preview data. Added real encrypted offline export/restore scenarios and independent synthetic deletion tests. External review/approval reported by user; document scope not inspected. No compliance or clinical approval asserted. Pending new CI.

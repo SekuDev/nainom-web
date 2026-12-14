@@ -340,3 +340,11 @@ body[data-theme=night] .home-summary .statline>div{background:#142238d9;border-r
 .ely-version-list .asc-row{position:relative;border-left:3px solid var(--edge);padding:14px;min-width:0}
 .ely-version-list .asc-row[data-version=selected]{border-left-color:var(--accent);background:var(--apex-surface)}
 #elyVersionNotice{line-height:1.5}
+
+/* Separate destructive local actions from export and ordinary settings. */
+#settings .setting-row:has([data-do=reset]),#settings .setting-row:has(#exportRecords){align-items:center;gap:12px;padding-block:14px}
+#settings .setting-row:has([data-do=reset]){border-left:3px solid #ae695b}
+#settings .setting-row:has(#exportRecords){border-left:3px solid var(--accent)}
+#settings :is([data-do=reset],#exportRecords){min-height:44px;min-width:76px}
+#settings .setting-row:has([data-do=reset]) .setting-label small,#settings .setting-row:has(#exportRecords) .setting-label small{line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:360px){#settings .setting-row:has([data-do=reset]),#settings .setting-row:has(#exportRecords){flex-wrap:wrap}}
