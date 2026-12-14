@@ -17,3 +17,6 @@ Escapes standalone carriage returns, strips invalid control characters, folds lo
 
 ## Motion continuity batch
 Builds 50 and 51 passed. Removed the page-wide luminous optical sweep and opacity dips from route arrivals, departures, headings and dialog surfaces. Preserved coordinated spatial motion and reduced-motion behavior. Static care-sheet backdrops avoid a second luminance ramp. Updated unit and browser assertions; physical-device verification remains necessary for the reported flash.
+
+## Stable canvas and evidence tracking
+Pinned the ambient gradient to the small viewport height so route length cannot rescale its lighting; the background retains a solid fallback on longer pages. Removed obsolete optical sweep CSS. Added night-theme navigation assertions. Recorded only specific regression-coverage items already evidenced by successful builds 49–51 in the 1,000-point ledger; remaining items stay open. Build and Android screen verification pending.

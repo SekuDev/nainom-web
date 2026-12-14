@@ -169,3 +169,6 @@ body[data-route=settings]{--ely-tone:#65728e;--ely-rgb:101,114,142}
 @media(max-width:360px){.cinema-app-header h1{overflow-wrap:anywhere}.ely-cabinet-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 
 .ely-header-accent{display:block;box-sizing:border-box;inset:auto auto 0 12px;transform:none;flex:none;margin:0;padding:0;border:0;z-index:1}
+
+/* Elysium continuity: anchor the ambient gradient to the viewport rather than the changing route document height. Solid fallback also covers long scrolls. */
+body,body[data-theme=night]{background-size:100% 100vh;background-size:100% 100svh;background-repeat:no-repeat;background-color:var(--bg)}

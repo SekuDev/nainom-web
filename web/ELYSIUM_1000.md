@@ -266,7 +266,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 257. health measurements: Test rapid repeated interaction.
 - [ ] 258. health measurements: Check offline or unavailable-service behavior where applicable.
 - [ ] 259. health measurements: Verify privacy and medical wording.
-- [ ] 260. health measurements: Add or extend regression coverage.
+- [x] 260. health measurements: Add or extend regression coverage. (verified CI 50)
 - [ ] 261. care notes: Refine visual hierarchy and spacing.
 - [ ] 262. care notes: Verify accessible names and keyboard focus.
 - [ ] 263. care notes: Check 320px and large-text layout.
@@ -276,7 +276,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 267. care notes: Test rapid repeated interaction.
 - [ ] 268. care notes: Check offline or unavailable-service behavior where applicable.
 - [ ] 269. care notes: Verify privacy and medical wording.
-- [ ] 270. care notes: Add or extend regression coverage.
+- [x] 270. care notes: Add or extend regression coverage. (verified CI 49)
 - [ ] 271. family tasks: Refine visual hierarchy and spacing.
 - [ ] 272. family tasks: Verify accessible names and keyboard focus.
 - [ ] 273. family tasks: Check 320px and large-text layout.
@@ -296,7 +296,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 287. care planner: Test rapid repeated interaction.
 - [ ] 288. care planner: Check offline or unavailable-service behavior where applicable.
 - [ ] 289. care planner: Verify privacy and medical wording.
-- [ ] 290. care planner: Add or extend regression coverage.
+- [x] 290. care planner: Add or extend regression coverage. (verified CI 49)
 - [ ] 291. print report: Refine visual hierarchy and spacing.
 - [ ] 292. print report: Verify accessible names and keyboard focus.
 - [ ] 293. print report: Check 320px and large-text layout.
@@ -930,7 +930,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 907. appointment form: Test rapid repeated interaction.
 - [ ] 908. appointment form: Check offline or unavailable-service behavior where applicable.
 - [ ] 909. appointment form: Verify privacy and medical wording.
-- [ ] 910. appointment form: Add or extend regression coverage.
+- [x] 910. appointment form: Add or extend regression coverage. (verified CI 49)
 - [ ] 911. expense form: Refine visual hierarchy and spacing.
 - [ ] 912. expense form: Verify accessible names and keyboard focus.
 - [ ] 913. expense form: Check 320px and large-text layout.
@@ -940,7 +940,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 917. expense form: Test rapid repeated interaction.
 - [ ] 918. expense form: Check offline or unavailable-service behavior where applicable.
 - [ ] 919. expense form: Verify privacy and medical wording.
-- [ ] 920. expense form: Add or extend regression coverage.
+- [x] 920. expense form: Add or extend regression coverage. (verified CI 49)
 - [ ] 921. calendar picker: Refine visual hierarchy and spacing.
 - [ ] 922. calendar picker: Verify accessible names and keyboard focus.
 - [ ] 923. calendar picker: Check 320px and large-text layout.
@@ -970,7 +970,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 947. measurement form: Test rapid repeated interaction.
 - [ ] 948. measurement form: Check offline or unavailable-service behavior where applicable.
 - [ ] 949. measurement form: Verify privacy and medical wording.
-- [ ] 950. measurement form: Add or extend regression coverage.
+- [x] 950. measurement form: Add or extend regression coverage. (verified CI 50)
 - [ ] 951. family workspace: Refine visual hierarchy and spacing.
 - [ ] 952. family workspace: Verify accessible names and keyboard focus.
 - [ ] 953. family workspace: Check 320px and large-text layout.
@@ -1000,7 +1000,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 977. calendar export: Test rapid repeated interaction.
 - [ ] 978. calendar export: Check offline or unavailable-service behavior where applicable.
 - [ ] 979. calendar export: Verify privacy and medical wording.
-- [ ] 980. calendar export: Add or extend regression coverage.
+- [x] 980. calendar export: Add or extend regression coverage. (verified CI 51)
 - [ ] 981. notification test: Refine visual hierarchy and spacing.
 - [ ] 982. notification test: Verify accessible names and keyboard focus.
 - [ ] 983. notification test: Check 320px and large-text layout.
