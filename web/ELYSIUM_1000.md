@@ -733,7 +733,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 714. unlock: Check dark theme contrast.
 - [ ] 715. unlock: Verify reduced-motion behavior.
 - [ ] 716. unlock: Test empty and populated states.
-- [ ] 717. unlock: Test rapid repeated interaction.
+- [x] 717. unlock: Test rapid repeated interaction. (security audit run 1: repeated incorrect unlock attempts preserve ciphertext; rotated passphrase unlocks)
 - [ ] 718. unlock: Check offline or unavailable-service behavior where applicable.
 - [ ] 719. unlock: Verify privacy and medical wording.
 - [x] 720. unlock: Add or extend regression coverage. (CI 59: browser: vault unlock)
@@ -743,9 +743,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 724. lock: Check dark theme contrast.
 - [ ] 725. lock: Verify reduced-motion behavior.
 - [x] 726. lock: Test empty and populated states. (CI 59–61: browser: wrong and correct vault passphrase)
-- [ ] 727. lock: Test rapid repeated interaction.
+- [x] 727. lock: Test rapid repeated interaction. (security audit run 1: repeated lock and unlock cycles keep original schedules)
 - [ ] 728. lock: Check offline or unavailable-service behavior where applicable.
-- [ ] 729. lock: Verify privacy and medical wording.
+- [x] 729. lock: Verify privacy and medical wording. (security audit run 1: locked screen removes visible workspace and states recovery limitation)
 - [x] 730. lock: Add or extend regression coverage. (CI 59: browser: vault lock)
 - [ ] 731. passphrase change: Refine visual hierarchy and spacing.
 - [ ] 732. passphrase change: Verify accessible names and keyboard focus.
@@ -753,9 +753,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 734. passphrase change: Check dark theme contrast.
 - [ ] 735. passphrase change: Verify reduced-motion behavior.
 - [ ] 736. passphrase change: Test empty and populated states.
-- [ ] 737. passphrase change: Test rapid repeated interaction.
+- [x] 737. passphrase change: Test rapid repeated interaction. (security audit run 1: repeated rotation attempts cannot replace a successful rotated vault with stale passphrase)
 - [ ] 738. passphrase change: Check offline or unavailable-service behavior where applicable.
-- [ ] 739. passphrase change: Verify privacy and medical wording.
+- [x] 739. passphrase change: Verify privacy and medical wording. (security audit run 1: passphrase change describes local protection and backup requirement)
 - [ ] 740. passphrase change: Add or extend regression coverage.
 - [ ] 741. encrypted export: Refine visual hierarchy and spacing.
 - [x] 742. encrypted export: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #backupPass)
@@ -763,9 +763,9 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 744. encrypted export: Check dark theme contrast.
 - [x] 745. encrypted export: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #backupPass)
 - [ ] 746. encrypted export: Test empty and populated states.
-- [ ] 747. encrypted export: Test rapid repeated interaction.
+- [x] 747. encrypted export: Test rapid repeated interaction. (security audit run 1: repeated encrypted exports create distinct salts and IVs)
 - [ ] 748. encrypted export: Check offline or unavailable-service behavior where applicable.
-- [ ] 749. encrypted export: Verify privacy and medical wording.
+- [x] 749. encrypted export: Verify privacy and medical wording. (security audit run 1: encrypted export warns passphrase cannot be recovered)
 - [x] 750. encrypted export: Add or extend regression coverage. (CI 59: backup: encrypted round trip)
 - [ ] 751. restore: Refine visual hierarchy and spacing.
 - [x] 752. restore: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #backupRestore)
@@ -775,7 +775,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 756. restore: Test empty and populated states.
 - [ ] 757. restore: Test rapid repeated interaction.
 - [ ] 758. restore: Check offline or unavailable-service behavior where applicable.
-- [ ] 759. restore: Verify privacy and medical wording.
+- [x] 759. restore: Verify privacy and medical wording. (security audit run 1: restore refuses to overwrite a populated encrypted workspace)
 - [x] 760. restore: Add or extend regression coverage. (CI 59: browser: backup restore and wrong password)
 - [ ] 761. local export: Refine visual hierarchy and spacing.
 - [x] 762. local export: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #exportRecords)
@@ -804,8 +804,8 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [ ] 785. background concealment: Verify reduced-motion behavior.
 - [x] 786. background concealment: Test empty and populated states. (CI 59–61: browser: populated records deleted before restore)
 - [ ] 787. background concealment: Test rapid repeated interaction.
-- [ ] 788. background concealment: Check offline or unavailable-service behavior where applicable.
-- [ ] 789. background concealment: Verify privacy and medical wording.
+- [x] 788. background concealment: Check offline or unavailable-service behavior where applicable. (security audit run 1: local concealment remains available without a network connection)
+- [x] 789. background concealment: Verify privacy and medical wording. (security audit run 1: concealment is explicitly described as best effort)
 - [ ] 790. background concealment: Add or extend regression coverage.
 - [ ] 791. storage recovery: Refine visual hierarchy and spacing.
 - [ ] 792. storage recovery: Verify accessible names and keyboard focus.

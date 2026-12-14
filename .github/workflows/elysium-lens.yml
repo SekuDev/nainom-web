@@ -1,0 +1,27 @@
+name: Elysium lens and network audit
+on:
+  push:
+    branches: [main]
+    paths: ['web/elysium-lens.test.mjs', 'web/guide.mjs', 'web/ascension.mjs', '.github/workflows/elysium-lens.yml']
+  workflow_dispatch:
+jobs:
+  lens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node web/build.mjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium
+      - run: |
+          python web/pages-test-server.py > /tmp/nainom-lens-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/app > /dev/null && break; sleep 1; done
+          node web/elysium-lens.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: elysium-lens-evidence
+          path: artifacts/elysium-lens.json
+          if-no-files-found: ignore

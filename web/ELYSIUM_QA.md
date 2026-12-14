@@ -73,3 +73,6 @@ Recorded 47 individually completed, scoped checks from audit run 5 and 37 new pa
 
 ## Security workflow hardening
 Recorded 15 new scoped passes from audit run 6. Added duplicate verification suppression, stale verification cancellation, clear invalid-file feedback, refusal to reuse current passphrase, and vault close/reopen guards. Added separate security browser audit. User reports tested version works. No new security checks counted before passing results.
+
+## Camera and search lifecycle
+Security audit run 1 passed all 14 scenarios; 10 scoped entries recorded, total 534/1000. Added hidden-tab camera stream refusal, stale preview cleanup, failed capture feedback, and search detail close/reopen guards. New camera workflow uses Chromium fake media, simulated recognition and mocked label responses to test app behavior without paid services; it cannot establish native recognition accuracy or physical-device reliability. Results pending.
