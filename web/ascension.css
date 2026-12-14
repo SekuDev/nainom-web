@@ -42,3 +42,57 @@
 @media(max-width:850px){main{padding-top:14px;padding-bottom:calc(124px + env(safe-area-inset-bottom))}.cinema-app-header h1{font-size:31px}.cinema-app-header .header-actions .round{width:44px;height:44px}.home-summary .instrument{max-width:122px}.home-summary{grid-template-columns:minmax(0,1fr) minmax(90px,122px);padding:14px}.asc-care-hub button{min-height:92px}.asc-care-hub{gap:8px}.asc-quick{gap:8px}}
 @media(max-width:380px){.cinema-app-header h1{font-size:28px}.cinema-app-header .header-actions{gap:5px}.home-summary{grid-template-columns:minmax(0,1fr) minmax(86px,106px)}.home-summary h2{font-size:24px}.home-summary .statline .micro{font-size:8px}.asc-cabinet-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.settings-page .setting-row{padding:9px;gap:7px}.settings-page .setting-icon{width:29px;height:29px;flex-basis:29px}.settings-page .setting-row>button,.settings-page .setting-control>button{padding:8px}.settings-page .setting-segment button{padding:7px 8px}.settings-page .setting-detail{padding-left:45px}.settings-page .account-strip{flex-wrap:wrap}.settings-page .setting-label strong{font-size:13px}}
 body[data-reading=large] .settings-page .setting-label strong{font-size:17px}body[data-reading=large] .settings-page .setting-label small{font-size:14px}body[data-reading=large] .asc-care-hub strong,body[data-reading=large] .asc-quick-tile strong{font-size:16px}body[data-reading=large] .asc-care-hub small{font-size:14px}
+
+/* Device-video follow-up: atomic theme colors and dedicated reading / scan surfaces. */
+body.theme-changing *,body.theme-changing *::before,body.theme-changing *::after{transition:none!important}
+#medicineSheet[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;height:min(88dvh,820px);max-height:90dvh;padding:15px 18px 12px;gap:8px}
+#medicineSheet .sheet-grip{display:none}
+#medicineSheet .sheet-head{min-width:0;align-items:center;border-bottom:1px solid var(--edge);padding:0 0 9px}
+#medicineSheet .sheet-head>div{min-width:0}
+#medicineSheet .sheet-head h2{font-size:clamp(23px,5vw,30px);line-height:1.1;margin:4px 0}
+#medicineSheet .sheet-head small{font-size:11px;color:var(--soft);letter-spacing:.05em}
+.medicine-reader{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:10px;overflow-wrap:anywhere;padding:0 3px 9px}
+.medicine-reader:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+#medicineMeta{margin:2px 0 10px;line-height:1.45;font-size:13px;color:var(--soft)}
+.medicine-reference-actions{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.medicine-reference-actions button{flex:1 1 140px;min-height:44px;font-size:12px;white-space:normal}
+#labelCopyStatus:empty{display:none}
+#medicineDetails .label-section-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+#medicineDetails .label-section-nav button{min-height:44px;white-space:normal;font-size:12px;padding:8px 10px}
+#medicineDetails .label-text{line-height:1.7;overflow-wrap:anywhere}
+#medicineDetails .label-section{margin:10px 0;padding:14px}
+.medicine-source-footer{padding:8px 0 0;border-top:1px solid var(--edge);background:var(--paper)}
+.medicine-source-footer a:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-radius:13px;padding:10px 13px;background:var(--stage);color:var(--ink);font-size:13px;font-weight:680;text-decoration:none}
+.medicine-source-footer a[hidden],.medicine-reference-actions button[hidden]{display:none!important}
+#lensSheet{width:min(540px,calc(100% - 24px))}
+#lensSheet .lens-stage{min-height:176px;aspect-ratio:16/9;max-height:290px;background:radial-gradient(ellipse at 50% 40%,#536ba4,#1a2946 65%,#0e172a);border:1px solid #9eb4e04d}
+#lensSheet .lens-stage #ascVideo:not([hidden]){display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;z-index:2;border-radius:0}
+#lensSheet .lens-stage:has(#ascVideo:not([hidden])) #lensEmpty,#lensSheet .lens-stage:has(#ascVideo:not([hidden])) #lensPhoto{visibility:hidden}
+#lensSheet .lens-frame{z-index:3;inset:13px;pointer-events:none}
+#lensSheet .lens-privacy{font-size:12px;line-height:1.6;color:var(--soft);margin:10px 0}
+.lens-input-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lens-input-actions>button,.lens-file-button{min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--edge);border-radius:14px;background:var(--stage);color:var(--ink);padding:10px 8px;font-size:13px;font-weight:650;text-align:center;cursor:pointer}
+.lens-file-button{position:relative;overflow:hidden}
+.lens-file-button #lensFile{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer;margin:0;padding:0}
+.lens-file-button:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.lens-input-actions svg{width:19px;height:19px;flex:0 0 19px;color:var(--accent)}
+#ascCapture:not([hidden]){grid-column:1/-1;background:linear-gradient(145deg,#716cdd,#4c48b5);color:#fff}
+#ascCapture[hidden],#ascVideo[hidden],#ascOCR[hidden]{display:none!important}
+#lensSheet .asc-lens-controls{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+#lensSheet .asc-lens-controls button{min-height:44px;flex:1 1 100px;font-size:12px}
+#lensSheet .asc-lens-controls button[aria-pressed=true]{background:var(--stage);color:var(--accent);border-color:var(--accent)}
+.lens-text-step,.lens-name-step{display:grid;gap:9px;background:color-mix(in srgb,var(--paper) 88%,var(--stage));border:1px solid var(--edge);border-radius:17px;padding:13px;margin:10px 0}
+.lens-text-step h3,.lens-name-step h3{font-size:16px;line-height:1.25;margin:0;color:var(--ink)}
+.lens-text-step label,.lens-name-step label{display:grid;gap:5px;min-width:0;font-size:12px;color:var(--soft)}
+.lens-text-step textarea,.lens-name-step input{width:100%;min-width:0;padding:10px 12px;color:var(--ink);border:1px solid var(--edge);background:var(--paper);font-size:14px}
+.lens-text-step textarea{min-height:90px;line-height:1.5}
+#lensSheet .lens-name-step .primary,#lensSheet .lens-text-step button{width:100%;min-height:44px}
+#lensSheet [role=status]:empty{display:none}
+.care-sheet form label:has(> input:not([type=checkbox]):not([type=radio]):not([type=hidden])),.care-sheet form label:has(> textarea),.care-sheet form label:has(> select){display:grid;gap:6px;min-width:0;align-content:start;font-size:13px;line-height:1.4}
+.care-sheet form label[hidden]{display:none!important}
+.care-sheet form label>input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.care-sheet form label>textarea,.care-sheet form label>select{width:100%;min-width:0;max-width:100%;padding:10px 12px;border:1px solid var(--edge);color:var(--ink);font-size:14px}
+.care-sheet form .formrow{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.care-sheet form .asc-picker-button{width:100%;min-height:44px;margin:0;font-size:12px}
+@media(max-width:850px){#medicineSheet[open]{height:88dvh;padding:13px 14px calc(12px + env(safe-area-inset-bottom))}#lensSheet{width:100%;max-width:100%}}
+@media(max-width:360px){.medicine-reference-actions button{flex-basis:100%}.care-sheet form label>input:not([type=checkbox]):not([type=radio]):not([type=hidden]){padding:9px 8px}.lens-input-actions{gap:6px}.lens-input-actions>button,.lens-file-button{font-size:12px}}
+body[data-reading=large] #medicineDetails .label-text,body[data-reading=large] #medicineMeta{font-size:16px}body[data-reading=large] .lens-text-step label,body[data-reading=large] .lens-name-step label,body[data-reading=large] .care-sheet form label{font-size:15px}
