@@ -175,3 +175,6 @@ Added explicit external-label offline fallback, cancellation scope, feedback lim
 
 ## Final encryption, recovery and update batch
 Added tests for vault setup on empty and populated workspaces, duplicate restore requests, dark storage and version history readability, offline corrupt-storage preservation, empty and populated repair, and actual release activation in both workspace states. Added restore dialog guard. Pending CI, no advance checklist credit.
+
+## Final motion and source evidence
+State audit 15 passed 287/287, guide audit 2 passed 35/35. 29 matched entries recorded (989/1000). Final encrypted recovery and update tests pending.

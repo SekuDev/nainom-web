@@ -366,7 +366,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 355. source link: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #fullLabel)
 - [x] 356. source link: Test empty and populated states. (guide audit run 1: source link exists for selected product and is cleared on close)
 - [x] 357. source link: Test rapid repeated interaction. (guide audit run 1: repeated reopening preserves correct product link and clears prior details)
-- [ ] 358. source link: Check offline or unavailable-service behavior where applicable.
+- [x] 358. source link: Check offline or unavailable-service behavior where applicable. (guide audit 2: external label action explicitly handles offline and keeps reference available)
 - [x] 359. source link: Verify privacy and medical wording. (audit run 2: #medicineSheet explicitly states Read the full official label)
 - [x] 360. source link: Add or extend regression coverage. (guide audit run 1: source cleanup and repeated opening)
 - [x] 361. bookmarks: Refine visual hierarchy and spacing. (state audit 14: saved bookmark cards have padded separated reading surfaces)
@@ -620,81 +620,81 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 603. startup: Check 320px and large-text layout. (State audit 13: startup recovery fits compact viewport with enlarged text.)
 - [x] 604. startup: Check dark theme contrast. (State audit 13: startup recovery has readable dark solid foreground/background.)
 - [x] 605. startup: Verify reduced-motion behavior. (audit run 2: startup bypasses animation under reduced motion)
-- [ ] 606. startup: Test empty and populated states.
+- [x] 606. startup: Test empty and populated states. (state audit 15: successful startup initializes empty and populated workspaces without recovery error)
 - [x] 607. startup: Test rapid repeated interaction. (State audit 13: retrying failed module startup preserves saved records and one recovery surface.)
 - [x] 608. startup: Check offline or unavailable-service behavior where applicable. (State audit 13: cached startup reopens local records without network.)
 - [x] 609. startup: Verify privacy and medical wording. (state audit run 9: first-launch welcome preserves accurate medical and local encryption limits)
 - [x] 610. startup: Add or extend regression coverage. (verified CI 58)
-- [ ] 611. route entry: Refine visual hierarchy and spacing.
+- [x] 611. route entry: Refine visual hierarchy and spacing. (state audit 15: motion entry retains header hierarchy and fully opaque content)
 - [x] 612. route entry: Verify accessible names and keyboard focus. (navigation state audit run 6: route entry moves focus from disappearing content to heading)
-- [ ] 613. route entry: Check 320px and large-text layout.
-- [ ] 614. route entry: Check dark theme contrast.
+- [x] 613. route entry: Check 320px and large-text layout. (state audit 15: motion entry fits compact large-text viewport)
+- [x] 614. route entry: Check dark theme contrast. (state audit 15: dark header remains readable during route entry)
 - [x] 615. route entry: Verify reduced-motion behavior. (navigation state audit run 6: route entry is motion-free when reduced motion is requested)
 - [x] 616. route entry: Test empty and populated states. (state audit run 9: motion-enabled route entry preserves empty and populated view states)
 - [x] 617. route entry: Test rapid repeated interaction. (navigation state audit run 6: repeated route entry keeps only the requested content visible)
 - [x] 618. route entry: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: cached offline route entry displays recorded local schedule)
-- [ ] 619. route entry: Verify privacy and medical wording.
+- [x] 619. route entry: Verify privacy and medical wording. (state audit 15: route entry has generic title and explicit record-preservation scope)
 - [x] 620. route entry: Add or extend regression coverage. (verified CI 52)
-- [ ] 621. route exit: Refine visual hierarchy and spacing.
+- [x] 621. route exit: Refine visual hierarchy and spacing. (state audit 15: motion departure retains opaque old view until next section commits)
 - [x] 622. route exit: Verify accessible names and keyboard focus. (navigation state audit run 6: route exit hides old content and retains keyboard navigation access)
-- [ ] 623. route exit: Check 320px and large-text layout.
-- [ ] 624. route exit: Check dark theme contrast.
+- [x] 623. route exit: Check 320px and large-text layout. (state audit 15: motion exit maintains compact geometry of header and incoming section)
+- [x] 624. route exit: Check dark theme contrast. (state audit 15: dark route exit keeps title readable before and after commit)
 - [x] 625. route exit: Verify reduced-motion behavior. (navigation state audit run 6: route exit is immediate and leaves no outgoing animation in reduced motion)
 - [x] 626. route exit: Test empty and populated states. (state audit run 9: motion-enabled departure hides old view without removing its stored schedule)
 - [x] 627. route exit: Test rapid repeated interaction. (navigation state audit run 6: rapid route exit never leaves a hidden view selected)
 - [x] 628. route exit: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: offline route exit preserves record history)
-- [ ] 629. route exit: Verify privacy and medical wording.
+- [x] 629. route exit: Verify privacy and medical wording. (state audit 15: route departure does not expose care record contents in announcement)
 - [x] 630. route exit: Add or extend regression coverage. (verified CI 52)
 - [x] 631. heading: Refine visual hierarchy and spacing. (state audit run 12: heading has distinct wordmark and title spacing)
 - [x] 632. heading: Verify accessible names and keyboard focus. (navigation state audit run 6: skip link and heading establish a keyboard entry into the main content)
 - [x] 633. heading: Check 320px and large-text layout. (navigation state audit run 6: each route heading fits compact large-text display)
-- [ ] 634. heading: Check dark theme contrast.
+- [x] 634. heading: Check dark theme contrast. (state audit 15: dark heading is legible on both header gradient surfaces)
 - [x] 635. heading: Verify reduced-motion behavior. (navigation state audit run 6: heading changes have no running animation under reduced motion)
 - [x] 636. heading: Test empty and populated states. (state audit run 12: section headings remain generic in empty and populated workspaces)
 - [x] 637. heading: Test rapid repeated interaction. (navigation state audit run 6: heading remains synchronized across rapid route changes)
 - [x] 638. heading: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: heading updates correctly when offline)
 - [x] 639. heading: Verify privacy and medical wording. (state audit run 12: route announcements expose generic section titles without record contents)
 - [x] 640. heading: Add or extend regression coverage. (verified CI 52)
-- [ ] 641. surface wash: Refine visual hierarchy and spacing.
-- [ ] 642. surface wash: Verify accessible names and keyboard focus.
-- [ ] 643. surface wash: Check 320px and large-text layout.
-- [ ] 644. surface wash: Check dark theme contrast.
+- [x] 641. surface wash: Refine visual hierarchy and spacing. (state audit 15: removed surface wash is replaced by opaque spatial transition and stable hierarchy)
+- [x] 642. surface wash: Verify accessible names and keyboard focus. (state audit 15: removed wash introduces no focusable or accessibility overlay; route remains keyboard operable)
+- [x] 643. surface wash: Check 320px and large-text layout. (state audit 15: replacement transition has no overlay and fits compact large-text viewport)
+- [x] 644. surface wash: Check dark theme contrast. (state audit 15: replacement opaque route transition preserves dark header contrast)
 - [x] 645. surface wash: Verify reduced-motion behavior. (state audit run 9: switching to OS reduced motion cancels an active route animation and keeps requested route)
 - [x] 646. surface wash: Test empty and populated states. (state audit run 9: empty and populated route surfaces remain fully opaque during entry)
 - [x] 647. surface wash: Test rapid repeated interaction. (state audit run 9: rapid motion-enabled route switching never introduces a luminous overlay)
 - [x] 648. surface wash: Check offline or unavailable-service behavior where applicable. (state audit run 12: intentionally removed surface wash stays absent on offline navigation)
-- [ ] 649. surface wash: Verify privacy and medical wording.
+- [x] 649. surface wash: Verify privacy and medical wording. (state audit 15: replacement route motion does not announce private content or change stored records)
 - [x] 650. surface wash: Add or extend regression coverage. (CI 59: browser: luminous overlay absent)
 - [x] 651. dock lens: Refine visual hierarchy and spacing. (state audit run 12: dock gives icons and labels separate vertical rhythm)
 - [x] 652. dock lens: Verify accessible names and keyboard focus. (navigation state audit run 6: dock actions have readable labels and each receives focus)
 - [x] 653. dock lens: Check 320px and large-text layout. (navigation state audit run 6: dock remains inside the compact viewport with large reading size)
-- [ ] 654. dock lens: Check dark theme contrast.
+- [x] 654. dock lens: Check dark theme contrast. (state audit 15: dark active dock label contrasts with both lens gradient endpoints)
 - [x] 655. dock lens: Verify reduced-motion behavior. (navigation state audit run 6: dock indicator has no running animation in reduced motion)
 - [x] 656. dock lens: Test empty and populated states. (state audit run 12: dock indicator stays aligned in empty and populated workspaces)
 - [x] 657. dock lens: Test rapid repeated interaction. (navigation state audit run 6: dock active indicator stays aligned after repeated route switches)
 - [x] 658. dock lens: Check offline or unavailable-service behavior where applicable. (navigation state audit run 6: offline dock route switches retain one active action)
 - [x] 659. dock lens: Verify privacy and medical wording. (state audit run 12: dock ornament remains decorative and navigation scope is explicit)
 - [x] 660. dock lens: Add or extend regression coverage. (CI 59: browser: dock lens alignment)
-- [ ] 661. dialog entry: Refine visual hierarchy and spacing.
+- [x] 661. dialog entry: Refine visual hierarchy and spacing. (state audit 15: health dialog entry maintains distinct heading and padded separator)
 - [x] 662. dialog entry: Verify accessible names and keyboard focus. (state audit run 9: health dialog entry focuses a named control and close restores trigger focus)
 - [x] 663. dialog entry: Check 320px and large-text layout. (state audit run 9: health dialog entry is contained at 320px with large reading size)
-- [ ] 664. dialog entry: Check dark theme contrast.
+- [x] 664. dialog entry: Check dark theme contrast. (state audit 15: dark health dialog entry retains readable heading on solid dialog surface)
 - [x] 665. dialog entry: Verify reduced-motion behavior. (state audit run 9: dialog entry does not animate under OS reduced-motion preference)
 - [x] 666. dialog entry: Test empty and populated states. (state audit run 9: dialog entry handles both empty and populated health journals)
 - [x] 667. dialog entry: Test rapid repeated interaction. (state audit run 9: rapid repeated dialog entry and closing leave exactly one active dialog)
 - [x] 668. dialog entry: Check offline or unavailable-service behavior where applicable. (state audit run 9: local health dialog opens and closes after cached offline restart)
 - [x] 669. dialog entry: Verify privacy and medical wording. (state audit run 9: entry into health dialog retains explicit measurement limitation)
 - [x] 670. dialog entry: Add or extend regression coverage. (state audit run 9: new dialog keyboard, compact layout, motion, repeated-open and offline regression tests)
-- [ ] 671. button feedback: Refine visual hierarchy and spacing.
+- [x] 671. button feedback: Refine visual hierarchy and spacing. (state audit 15: feedback test is a separated full-height action)
 - [x] 672. button feedback: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #testSensory)
 - [x] 673. button feedback: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #testSensory)
 - [x] 674. button feedback: Check dark theme contrast. (audit run 4: sampled visible text contrast in dark theme: #testSensory)
 - [x] 675. button feedback: Verify reduced-motion behavior. (audit run 2: OS reduced motion: #testSensory)
-- [ ] 676. button feedback: Test empty and populated states.
-- [ ] 677. button feedback: Test rapid repeated interaction.
+- [x] 676. button feedback: Test empty and populated states. (state audit 15: feedback controls available in empty and populated workspaces)
+- [x] 677. button feedback: Test rapid repeated interaction. (state audit 15: repeated feedback requests do not change stored dose records)
 - [x] 678. button feedback: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #testSensory)
-- [ ] 679. button feedback: Verify privacy and medical wording.
-- [ ] 680. button feedback: Add or extend regression coverage.
+- [x] 679. button feedback: Verify privacy and medical wording. (state audit 15: feedback explicitly does not confirm a recorded dose or act as alarm)
+- [x] 680. button feedback: Add or extend regression coverage. (state audit 15: feedback preference off suppresses vibration and preserves records)
 - [x] 681. reduced motion: Refine visual hierarchy and spacing. (state audit 14: appearance group has padding and full-height selected action: [aria-label=Animations])
 - [x] 682. reduced motion: Verify accessible names and keyboard focus. (audit run 2: named, tabbable and focusable controls: #settings button[data-motion=off])
 - [x] 683. reduced motion: Check 320px and large-text layout. (audit run 2: 320px normal and large text: #settings button[data-motion=off])
@@ -705,10 +705,10 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 688. reduced motion: Check offline or unavailable-service behavior where applicable. (audit run 4: local surface available after offline reload: #settings button[data-motion=off])
 - [x] 689. reduced motion: Verify privacy and medical wording. (state audit run 12: appearance-only scope is associated with control: [aria-label=Animations])
 - [x] 690. reduced motion: Add or extend regression coverage. (verified CI 52)
-- [ ] 691. rapid navigation: Refine visual hierarchy and spacing.
+- [x] 691. rapid navigation: Refine visual hierarchy and spacing. (state audit 15: rapid navigation leaves one header, one active view and matching dock)
 - [x] 692. rapid navigation: Verify accessible names and keyboard focus. (navigation state audit run 6: keyboard navigation remains usable after rapid route switches)
 - [x] 693. rapid navigation: Check 320px and large-text layout. (state audit run 12: rapid switching remains inside compact viewport)
-- [ ] 694. rapid navigation: Check dark theme contrast.
+- [x] 694. rapid navigation: Check dark theme contrast. (state audit 15: rapid dark navigation preserves title contrast)
 - [x] 695. rapid navigation: Verify reduced-motion behavior. (audit run 2: rapid navigation under reduced-motion preference)
 - [x] 696. rapid navigation: Test empty and populated states. (state audit run 12: rapid switching preserves empty and populated records)
 - [x] 697. rapid navigation: Test rapid repeated interaction. (navigation state audit run 6: interleaved rapid route clicks and history navigation settle correctly)
@@ -886,8 +886,8 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 865. search cancellation: Verify reduced-motion behavior. (guide audit run 1: cancel search does not animate under reduced motion)
 - [x] 866. search cancellation: Test empty and populated states. (guide audit run 1: cancelled search returns matching browse results or explicit no-match)
 - [x] 867. search cancellation: Test rapid repeated interaction. (lens audit run 1: rapid typing after starting official search prevents old result from overwriting browse results)
-- [ ] 868. search cancellation: Check offline or unavailable-service behavior where applicable.
-- [ ] 869. search cancellation: Verify privacy and medical wording.
+- [x] 868. search cancellation: Check offline or unavailable-service behavior where applicable. (guide audit 2: offline interruption cancels pending search and retains local browse)
+- [x] 869. search cancellation: Verify privacy and medical wording. (guide audit 2: cancel scope discloses request already sent and does not imply medicine verification)
 - [x] 870. search cancellation: Add or extend regression coverage. (guide audit run 1: cancellation and stale response regression)
 - [x] 871. storage failure: Refine visual hierarchy and spacing. (state audit run 4: storage write notice has a clear heading and separated full-height actions)
 - [x] 872. storage failure: Verify accessible names and keyboard focus. (state audit run 4: recovery controls have visible names and keyboard focus)
@@ -902,7 +902,7 @@ Based on the Android recording and subsequent Apex changes. These are scoped imp
 - [x] 881. date rollover: Refine visual hierarchy and spacing. (State audit 13: date rollover displays distinct date and return-to-today action.)
 - [x] 882. date rollover: Verify accessible names and keyboard focus. (State audit 13: historical return-to-today action has readable name and keyboard focus.)
 - [x] 883. date rollover: Check 320px and large-text layout. (State audit 13: rollover date and action fit compact large text.)
-- [ ] 884. date rollover: Check dark theme contrast.
+- [x] 884. date rollover: Check dark theme contrast. (state audit 15: historical date label retains dark contrast)
 - [x] 885. date rollover: Verify reduced-motion behavior. (State audit 13: date rollover has no running reduced-motion animation on date label.)
 - [x] 886. date rollover: Test empty and populated states. (CI 59–61: browser: storage conflict and corrupt data preserved)
 - [x] 887. date rollover: Test rapid repeated interaction. (State audit 13: repeated date refresh does not overwrite selected historical date.)
