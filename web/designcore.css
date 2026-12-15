@@ -1,0 +1,138 @@
+/* DesignCore 1.0 — shared tokens, optical composition and readable care surfaces.
+   Enhancements are progressive. Critical content never depends on masks, blending or motion. */
+:root{
+ --dc-hue:263;--dc-chroma:.105;--dc-radius:24px;--dc-inset:12px;
+ --dc-inner-radius:calc(var(--dc-radius) - var(--dc-inset));
+ --dc-ease:cubic-bezier(.22,.72,.22,1);--dc-fast:160ms;--dc-medium:260ms;
+ --dc-focus:#514bc0;--dc-shadow:0 8px 24px rgba(37,48,91,.09);
+ --dc-border:rgba(83,99,156,.18);--dc-surface:#f9faff;--dc-recess:#edf0fb;
+}
+body[data-asc-palette=ocean]{--dc-hue:215;--dc-chroma:.08}
+body[data-asc-palette=orchid]{--dc-hue:306;--dc-chroma:.085}
+body[data-theme=night]{--dc-focus:#c6ceff;--dc-shadow:0 8px 24px rgba(4,10,30,.36);--dc-border:rgba(190,207,255,.19);--dc-surface:#1c263b;--dc-recess:#141d30}
+@supports(color:oklch(.5 .1 260)){
+ html[data-entry=app] body{
+  --bg:oklch(.959 .012 var(--dc-hue));--paper:oklch(.991 .004 var(--dc-hue));
+  --ink:oklch(.258 .038 var(--dc-hue));--soft:oklch(.435 .036 var(--dc-hue));
+  --stage:oklch(.929 .034 var(--dc-hue));--accent:oklch(.48 var(--dc-chroma) var(--dc-hue));
+  --edge:oklch(.49 .055 var(--dc-hue)/.2);
+  --dc-focus:oklch(.48 var(--dc-chroma) var(--dc-hue));--dc-border:var(--edge);
+  --dc-surface:var(--paper);--dc-recess:oklch(.947 .021 var(--dc-hue));
+  --dc-shadow:0 8px 24px oklch(.32 .07 var(--dc-hue)/.10);
+  --glass-solid:oklch(.976 .013 var(--dc-hue));
+  --glass-tint:oklch(.983 .013 var(--dc-hue)/.82);
+ }
+ html[data-entry=app] body[data-theme=night]{
+  --bg:oklch(.211 .026 var(--dc-hue));--paper:oklch(.282 .032 var(--dc-hue));
+  --ink:oklch(.96 .013 var(--dc-hue));--soft:oklch(.80 .035 var(--dc-hue));
+  --stage:oklch(.352 .055 var(--dc-hue));--accent:oklch(.84 .08 var(--dc-hue));
+  --edge:oklch(.80 .04 var(--dc-hue)/.21);
+  --dc-focus:var(--accent);--dc-border:var(--edge);--dc-surface:var(--paper);
+  --dc-recess:oklch(.24 .028 var(--dc-hue));--dc-shadow:0 10px 26px oklch(.11 .03 var(--dc-hue)/.42);
+  --glass-solid:oklch(.30 .04 var(--dc-hue));--glass-tint:oklch(.28 .04 var(--dc-hue)/.86);
+ }
+ html[data-entry=landing] body{--ink:oklch(.26 .035 263);--muted:oklch(.43 .035 263);--accent:oklch(.49 .13 263);--line:oklch(.46 .06 263/.18)}
+}
+@supports(background:linear-gradient(145deg in oklch,red,blue)){
+ html[data-entry=app] body .cinema-app-header{
+  background:radial-gradient(ellipse at 88% 8%,oklch(.49 .11 var(--dc-hue)/.8),transparent 69%),linear-gradient(145deg in oklch,oklch(.32 .07 var(--dc-hue)),oklch(.29 .065 var(--dc-hue)) 38%,oklch(.25 .05 var(--dc-hue)) 72%,oklch(.22 .04 var(--dc-hue)));
+  box-shadow:0 14px 30px oklch(.22 .07 var(--dc-hue)/.21);
+ }
+ html[data-entry=app] body .primary:not(:disabled),html[data-entry=landing] .cta{
+  background:linear-gradient(145deg in oklch,oklch(.51 .14 var(--dc-hue)),oklch(.49 .14 var(--dc-hue)) 32%,oklch(.46 .14 var(--dc-hue)) 67%,oklch(.42 .13 var(--dc-hue)));
+  color:#fff;box-shadow:inset 0 1px 1px #ffffff35,0 6px 16px oklch(.39 .13 var(--dc-hue)/.24);
+ }
+}
+/* Stable readable alignment; avoid clipping content to hide layout defects. */
+html[data-entry=app] main{min-width:0}
+html[data-entry=app] :is(.panel,.medicine-card,.medicine-guide,.care-tools,.setting-group,.cinema-collection){border-color:var(--dc-border);box-shadow:var(--dc-shadow);min-width:0}
+html[data-entry=app] :is(.medicine-card,.medicine-guide,.care-tools,.cinema-collection){border-radius:var(--dc-radius)}
+html[data-entry=app] :is(.medicine-card-art,.med-art,.setting-icon,.guide-pill,.account-avatar){border-radius:var(--dc-inner-radius);border-color:var(--dc-border)}
+html[data-entry=app] :is(.medicine-card,.panel,.asc-row,.guide-row-copy,.dose-copy,.setting-label,.smart-info-card) :is(p,small,strong){overflow-wrap:anywhere}
+html[data-entry=app] :is(.home-actions,.smart-combo-actions,.home-links,.sheet-actions)>button{min-width:0;min-height:44px;white-space:normal;text-wrap:pretty}
+html[data-entry=app] :is(.smart-combo-fields,.smart-combo-result,.smart-guide-detail,.guide-list,.setting-list,.journal-controls){min-width:0}
+html[data-entry=app] :is(input:not([type=checkbox]):not([type=radio]),textarea,select){max-width:100%;min-width:0}
+html[data-entry=app] :is(.guide-row-copy small,.setting-label small,.smart-info-card p,.combination-scope,.dose-review-card p,.combination-pair-card p,.combination-verdict p,.label-text,.safety-profile-form p){font-size:max(14px,.875rem);line-height:1.55}
+html[data-entry=app] :is(.guide-row-copy strong,.smart-info-card h4,.dose-review-card strong,.combination-pair-card h4){font-size:max(15px,.9375rem);font-weight:680;letter-spacing:-.012em;line-height:1.38}
+html[data-entry=app] body[data-reading=large] :is(.guide-row-copy small,.setting-label small,.smart-info-card p,.combination-scope,.dose-review-card p,.combination-pair-card p,.combination-verdict p,.label-text,.safety-profile-form p){font-size:17px}
+html[data-entry=app] #smartOfflineGuide .guide-list .medicine-row{background:var(--paper);border:1px solid var(--dc-border);border-radius:var(--dc-inner-radius);padding:11px 12px;min-height:66px;gap:12px;box-shadow:none}
+html[data-entry=app] #smartOfflineGuide .guide-list .medicine-row:focus-visible{outline-offset:2px}
+html[data-entry=app] #smartOfflineGuide .guide-list .medicine-row .guide-pill{background:var(--dc-recess);color:var(--accent);border-radius:10px;box-shadow:none;font-weight:700}
+html[data-entry=app] .guide-row-copy small{color:var(--soft)}
+html[data-entry=app] .smart-profile-dialog .smart-info-card{border-radius:var(--dc-inner-radius);background:var(--paper);box-shadow:none;padding:14px}
+html[data-entry=app] .smart-profile-dialog .smart-info-card.info-alert{border-left-width:4px}
+html[data-entry=app] .smart-profile-dialog .smart-info-card.info-alert p{color:var(--ink)}
+html[data-entry=app] :is(.combination-verdict,.combination-urgent,.dose-review-card,.combination-pair-card,.boxed-label){isolation:isolate;mix-blend-mode:normal;filter:none}
+html[data-entry=app] :is(.combination-verdict,.combination-pair-card,.dose-review-card) :is(h3,h4,strong,p){color:var(--ink)}
+html[data-entry=app] .combination-urgent{border-left-width:4px}
+html[data-entry=app] .combination-urgent p{font-weight:550;color:var(--ink)}
+html[data-entry=app] :is(.smart-close,.sheet-head button){flex-shrink:0}
+html[data-entry=app] :is(.apex-search-tabs,.apex-sheet-index,.smart-combo-actions){gap:8px}
+html[data-entry=app] :is(.safety-profile-form,.history-intake,.setting-detail){min-width:0;overflow-wrap:anywhere}
+html[data-entry=app] :is(.smart-info-card,.dose-review-card,.combination-amount-details) summary{min-height:44px;align-content:center}
+html[data-entry=app] :is(.dock,.dock-lens){border-radius:28px}
+html[data-entry=app] .dock-lens{border-radius:23px;transition-timing-function:var(--dc-ease)}
+html[data-entry=app] .dock .nav svg{stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-entry=app] :is(.header-actions,.setting-icon,.medicine-card-art,.med-art) svg{stroke-linecap:round;stroke-linejoin:round}
+html[data-entry=app] body[data-theme=night] :is(.panel,.setting-list,.medicine-guide,.care-tools){box-shadow:var(--dc-shadow)}
+html[data-entry=app] body[data-theme=night] .smart-profile-dialog .smart-info-card{background:var(--paper)}
+html[data-entry=app] :is(.home-summary,.cinema-app-header,.journal-week,.explore-intro) :is(p,small){text-wrap:pretty}
+html[data-entry=app] :is(.stock-date,.history,.schedule-preview,.instrument-copy,.statline){font-variant-numeric:tabular-nums}
+:where(code,kbd,samp,pre){font-variant-numeric:slashed-zero tabular-nums;overflow-wrap:anywhere}
+:where(blockquote){hanging-punctuation:first last}
+@supports not (hanging-punctuation:first){blockquote{margin-inline-start:0;padding-inline-start:1em;text-indent:-.35em}}
+/* Focus is visible even when selected controls already have outlines. */
+html :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--dc-focus);outline-offset:3px}
+html[data-entry=app] body[data-theme=night] :is(.dock,.care-sheet) :focus-visible{outline-color:var(--dc-focus)}
+/* Decorative masks, not scroll fades over text or controls. Group overlapping ornament only. */
+@supports(mask-image:linear-gradient(#000,transparent)){
+ .app-header-orbit,.explore-constellation,.instrument-light{mask-image:linear-gradient(120deg,transparent 0%,#000 24%,#000 70%,transparent 100%)}
+ .app-header-orbit,.explore-constellation{isolation:isolate}
+}
+@media(prefers-color-scheme:light){
+ html[data-entry=landing] .stage:before{mix-blend-mode:multiply}
+}
+html[data-entry=landing] :is(.stage,.milestone-band){border-radius:var(--dc-radius);border-color:var(--dc-border)}
+html[data-entry=landing] .device{border-radius:calc(var(--dc-radius) + 6px)}
+html[data-entry=landing] :is(.top,.hero,.band){min-width:0}
+html[data-entry=landing] .origin{hanging-punctuation:first}
+html[data-entry=landing] :is(.cta,.nav-install){min-height:44px}
+html[data-entry=landing] :is(.band,.feature,.origin) p{line-height:1.6}
+@supports(height:100svh){html[data-entry=app] .shell,html[data-entry=landing] .cinema-gate{min-height:100svh}}
+@supports(max-height:100dvh){html[data-entry=app] .smart-profile-dialog{max-height:92dvh}}
+@media(max-width:380px){
+ html[data-entry=app] .smart-combo-actions{grid-template-columns:1fr}
+ html[data-entry=app] .guide-row-copy strong{font-size:15px}
+ html[data-entry=app] body[data-reading=large] .guide-row-copy strong{font-size:17px}
+}
+@media(hover:hover) and (pointer:fine){
+ html[data-entry=app] #smartOfflineGuide .guide-list .medicine-row:hover{background:var(--dc-recess)}
+}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){
+ html[data-entry=app] :is(.dock,.care-sheet,.panel,.medicine-card){background-color:var(--paper);border-color:var(--soft)}
+ .app-header-orbit,.explore-constellation,.instrument-light{mask-image:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html :is(.dock-lens,.guide-pill,.app-header-orbit,.explore-constellation){transition:none!important;animation:none!important}
+}
+body[data-motion=off] :is(.dock-lens,.guide-pill,.app-header-orbit,.explore-constellation){transition:none!important;animation:none!important}
+
+/* Page-specific refinements: one strong alignment axis per content group. */
+html[data-entry=app] #cabinetList .medicine-card{border-radius:var(--dc-radius);padding:var(--dc-inset);box-shadow:var(--dc-shadow)}
+html[data-entry=app] #cabinetList .medicine-card .medicine-card-art{border-radius:var(--dc-inner-radius)}
+html[data-entry=app] .settings-page .setting-list{border-radius:var(--dc-radius);border-color:var(--dc-border);box-shadow:none}
+html[data-entry=app] .settings-page .setting-group h2{padding-inline-start:var(--dc-inset);font-size:14px;letter-spacing:0;line-height:1.45}
+html[data-entry=app] .settings-page .setting-label strong{font-size:15px;line-height:1.4}
+html[data-entry=app] .settings-page .setting-detail p{font-size:14px;line-height:1.55}
+html[data-entry=app] .settings-page .setting-detail{padding-block:10px}
+html[data-entry=app] .journal-summary .panel{border-radius:var(--dc-radius);padding:var(--dc-inset)}
+html[data-entry=app] .journal-summary #heat button{font-weight:650;font-size:12px}
+html[data-entry=app] .journal-week .week-track{border-radius:var(--dc-inner-radius)}
+html[data-entry=app] .asc-quick-tile,html[data-entry=app] .asc-care-hub button{border-radius:var(--dc-radius);border-color:var(--dc-border)}
+html[data-entry=app] .cinema-app-header :focus-visible,html[data-entry=app] .home-summary :focus-visible,html[data-entry=landing] .cinema-gate :focus-visible{outline-color:#f0f4ff}
+html[data-entry=app] #nextDoseRisk:not([hidden]){font-size:14px;font-weight:680;line-height:1.45}
+html[data-entry=app] body[data-reading=large] #nextDoseRisk:not([hidden]){font-size:17px}
+html[data-entry=app] body[data-reading=large] .settings-page .setting-label strong{font-size:17px}
+html[data-entry=app] body[data-reading=large] .settings-page .setting-detail p{font-size:17px}
+html[data-entry=app] .combination-verdict:focus{outline-offset:4px}
+@media(max-width:380px){html[data-entry=app] .settings-page .setting-row{gap:7px;padding-inline:9px}html[data-entry=app] .settings-page .setting-detail{padding-inline:12px}}
