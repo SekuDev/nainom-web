@@ -116,3 +116,23 @@ html[data-entry=landing] :is(.band,.feature,.origin) p{line-height:1.6}
  html :is(.dock-lens,.guide-pill,.app-header-orbit,.explore-constellation){transition:none!important;animation:none!important}
 }
 body[data-motion=off] :is(.dock-lens,.guide-pill,.app-header-orbit,.explore-constellation){transition:none!important;animation:none!important}
+
+/* Page-specific refinements: one strong alignment axis per content group. */
+html[data-entry=app] #cabinetList .medicine-card{border-radius:var(--dc-radius);padding:var(--dc-inset);box-shadow:var(--dc-shadow)}
+html[data-entry=app] #cabinetList .medicine-card .medicine-card-art{border-radius:var(--dc-inner-radius)}
+html[data-entry=app] .settings-page .setting-list{border-radius:var(--dc-radius);border-color:var(--dc-border);box-shadow:none}
+html[data-entry=app] .settings-page .setting-group h2{padding-inline-start:var(--dc-inset);font-size:14px;letter-spacing:0;line-height:1.45}
+html[data-entry=app] .settings-page .setting-label strong{font-size:15px;line-height:1.4}
+html[data-entry=app] .settings-page .setting-detail p{font-size:14px;line-height:1.55}
+html[data-entry=app] .settings-page .setting-detail{padding-block:10px}
+html[data-entry=app] .journal-summary .panel{border-radius:var(--dc-radius);padding:var(--dc-inset)}
+html[data-entry=app] .journal-summary #heat button{font-weight:650;font-size:12px}
+html[data-entry=app] .journal-week .week-track{border-radius:var(--dc-inner-radius)}
+html[data-entry=app] .asc-quick-tile,html[data-entry=app] .asc-care-hub button{border-radius:var(--dc-radius);border-color:var(--dc-border)}
+html[data-entry=app] .cinema-app-header :focus-visible,html[data-entry=app] .home-summary :focus-visible,html[data-entry=landing] .cinema-gate :focus-visible{outline-color:#f0f4ff}
+html[data-entry=app] #nextDoseRisk:not([hidden]){font-size:14px;font-weight:680;line-height:1.45}
+html[data-entry=app] body[data-reading=large] #nextDoseRisk:not([hidden]){font-size:17px}
+html[data-entry=app] body[data-reading=large] .settings-page .setting-label strong{font-size:17px}
+html[data-entry=app] body[data-reading=large] .settings-page .setting-detail p{font-size:17px}
+html[data-entry=app] .combination-verdict:focus{outline-offset:4px}
+@media(max-width:380px){html[data-entry=app] .settings-page .setting-row{gap:7px;padding-inline:9px}html[data-entry=app] .settings-page .setting-detail{padding-inline:12px}}
