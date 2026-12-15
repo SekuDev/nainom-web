@@ -37,3 +37,14 @@ arcoty.pe, screensdesign.com, iconly.design, bencho.dev, collectui.com, motionsi
 These are inspiration bookmarks supplied by the user, not dependencies or licensed assets. Verify licensing before reusing any resource. This implementation uses original code and existing Nainom assets.
 ## Release gates
 Run existing automated tests, browser widths 320/390/768/1280, focus/contrast and reduced motion checks; verify actual device performance and physical-device readability before claiming FPS or visual completion. No changes to clinical rules or user records.
+
+## DesignCore 2.0 — Care Atlas
+Recomposition based on the five actual mobile screenshots provided after V1.
+- Shared: card-free compact editorial header with unchanged search/account/theme controls; lower-profile measured optical dock.
+- Today: compact clinical progress instrument, unboxed metrics, primary actions before schedule, smaller empty-state panel; retain all dose-status semantics.
+- Medicines: unified filter/search workspace, differentiated inventory cards, clearer empty safety check (no results cannot imply clearance).
+- Journal: weekly overview before tool collection, compact icon-led rows and calendar.
+- Explore: directory first, dividers instead of individual outlined cards; secondary knowledge tools after the catalogue in DOM and visual order.
+- Settings: grouped categories and flatter preference rows; security status moved to Backup & privacy, retaining all backup/encryption wording.
+- Preserve V1 token and motion implementation, focus rings, fallback colors, offline release hashing, original preview assets, all 93 directory names and existing medicine logic. Actual FPS and device rendering must be verified; 24 FPS is a floor target, 60 FPS preferred.
+- All 27 principles and seven inspiration resources above remain standing standards. No unverified third-party assets imported.

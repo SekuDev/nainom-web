@@ -136,3 +136,164 @@ html[data-entry=app] body[data-reading=large] .settings-page .setting-label stro
 html[data-entry=app] body[data-reading=large] .settings-page .setting-detail p{font-size:17px}
 html[data-entry=app] .combination-verdict:focus{outline-offset:4px}
 @media(max-width:380px){html[data-entry=app] .settings-page .setting-row{gap:7px;padding-inline:9px}html[data-entry=app] .settings-page .setting-detail{padding-inline:12px}}
+
+/* DesignCore V2: Care Atlas. Editorial shell, clinical instrument, compact workspace.
+   Intentional differences in composition, not merely new colors. */
+html[data-entry=app] body{--dc2-space:clamp(14px,3.8vw,28px);--dc2-line:var(--edge);--dc2-route:var(--accent);--dc2-tint:var(--stage)}
+html[data-entry=app] body[data-route=cabinet]{--dc2-route:#13786d;--dc2-tint:#d9efea}
+html[data-entry=app] body[data-route=records]{--dc2-route:#7551a1;--dc2-tint:#eee6fa}
+html[data-entry=app] body[data-route=explore]{--dc2-route:#126b8a;--dc2-tint:#dceff5}
+html[data-entry=app] body[data-theme=night]{--dc2-route:var(--accent);--dc2-tint:var(--stage)}
+html[data-entry=app] body[data-asc-contrast=true]:not([data-theme=night]){--ink:#111827;--soft:#344154;--edge:#53647f}
+html[data-entry=app] body[data-asc-contrast=true][data-theme=night]{--ink:#fff;--soft:#e8efff;--edge:#b9c7e7}
+html[data-entry=app] body main{padding-inline:var(--dc2-space)}
+html[data-entry=app] body .dc2-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "heading heading";align-items:center;gap:8px 12px;min-height:0;padding:3px 0 13px!important;margin:0 0 17px;background:none;box-shadow:none;border:0;border-bottom:1px solid var(--dc2-line);border-radius:0;overflow:visible;color:var(--ink)}
+html[data-entry=app] .dc2-header .app-wordmark{grid-area:brand;display:flex;align-items:center;gap:5px;white-space:nowrap;margin:0;color:var(--ink);font-size:20px;letter-spacing:-.055em}
+html[data-entry=app] .dc2-header .app-wordmark img{width:25px;height:25px;border-radius:8px}
+html[data-entry=app] .dc2-header .app-wordmark span{color:var(--dc2-route)}
+html[data-entry=app] .dc2-header .page-heading{grid-area:heading;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 14px;flex-direction:row-reverse;justify-content:space-between}
+html[data-entry=app] body .dc2-header #title{font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.055em;flex:1 1 auto;min-width:0;color:var(--ink)}
+html[data-entry=app] body .dc2-header #date{font-size:12px;color:var(--soft);margin:0;font-weight:550;line-height:1.4}
+html[data-entry=app] .dc2-header .header-actions{grid-area:actions;align-self:center;display:flex;gap:4px;padding:0;margin:0}
+html[data-entry=app] body .dc2-header .header-actions .round{width:44px;height:44px;min-height:44px;flex:0 0 44px;border:0;background:transparent;color:var(--ink);box-shadow:none;border-radius:15px}
+html[data-entry=app] .dc2-header .header-actions .round:focus-visible{outline-color:var(--dc-focus)}
+html[data-entry=app] .dc2-header .app-header-orbit{display:none}
+html[data-entry=app] .dc2-header .ely-header-accent{left:0;bottom:-1px;border-radius:4px;background:var(--dc2-route)}
+html[data-entry=app] .dc2-header :focus-visible{outline-color:var(--dc-focus)}
+/* Today: a data-first instrument with quiet numeric readout, not a giant splash card. */
+html[data-entry=app] #today .asc-brief{margin:0 0 12px;gap:8px;align-items:center}
+html[data-entry=app] #today .asc-brief-copy h2{font-size:clamp(22px,5vw,32px);letter-spacing:-.045em;margin:0 0 3px}
+html[data-entry=app] #today .asc-search-launch{border:0;background:var(--dc2-tint);border-radius:14px;min-width:44px;box-shadow:none;padding:8px 10px;font-size:20px;color:var(--ink)}
+html[data-entry=app] #today .asc-search-launch span{font-size:12px;font-weight:650}
+html[data-entry=app] body #today .dc2-instrument{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,114px);min-height:0;align-items:center;gap:8px 12px;padding:18px;margin:0 0 10px;border-radius:24px;background:radial-gradient(ellipse at 100% 0,#35568a 0,transparent 65%),linear-gradient(145deg,#142a4d,#172946 55%,#0c2335);border:1px solid #7893bc65;color:#f5f8ff;box-shadow:0 10px 24px #12244928;isolation:isolate}
+html[data-entry=app] #today .dc2-instrument .stage-copy{padding:0;min-width:0}
+html[data-entry=app] #today .dc2-instrument .stage-copy h2{font-size:clamp(24px,5.5vw,33px);margin:6px 0;line-height:1.08}
+html[data-entry=app] #today .dc2-instrument .stage-copy p{color:#dce6fb;font-size:14px;line-height:1.45;margin:0}
+html[data-entry=app] #today .dc2-instrument #selectedDay{color:#c9ddff;font-size:13px;background:none;padding:0}
+html[data-entry=app] #today .dc2-instrument .hero-constellation{opacity:.26}
+html[data-entry=app] #today .dc2-instrument .instrument-light{opacity:.24}
+html[data-entry=app] #today .dc2-instrument .instrument{width:100%;max-width:114px;justify-self:end;filter:none}
+html[data-entry=app] #today .dc2-instrument .instrument-copy{background:#152b49df;color:#fff;box-shadow:none;border-radius:50%}
+html[data-entry=app] #today .dc2-instrument .instrument-copy span{font-size:10px;color:#e1ebff;line-height:1.15}
+html[data-entry=app] #today .dc2-instrument .statline{grid-column:1/-1;border:0;border-top:1px solid #b4c6e742;padding:12px 0 0;gap:0;background:none}
+html[data-entry=app] #today .dc2-instrument .statline>div{display:flex;flex-direction:column-reverse;justify-content:center;align-items:flex-start;text-align:left;gap:4px;border:0;border-radius:0;min-height:0;background:none;padding:0 10px}
+html[data-entry=app] #today .dc2-instrument .statline>div:first-child{padding-left:0}
+html[data-entry=app] #today .dc2-instrument .statline>div+div{border-left:1px solid #b4c6e742}
+html[data-entry=app] #today .dc2-instrument .statline .micro{display:block;min-height:0;font-size:12px;line-height:1.3;color:#dce6fb}
+html[data-entry=app] #today .dc2-instrument .statline strong{font-size:30px;color:#fff}
+html[data-entry=app] #today .dc2-instrument #taken{color:#9bf1d8}
+html[data-entry=app] #today .home-actions{margin:12px 0 17px;gap:8px}
+html[data-entry=app] #today .home-actions .quick-action{min-height:48px;border-radius:15px;box-shadow:none}
+html[data-entry=app] #today .home-schedule-head{margin:14px 0 8px;align-items:center}
+html[data-entry=app] #today .home-schedule-head h2{font-size:23px;line-height:1.15;letter-spacing:-.035em}
+html[data-entry=app] #today #openScheduleTools{min-height:44px;border:0;background:var(--dc2-tint);box-shadow:none;color:var(--ink);border-radius:12px;font-size:12px}
+html[data-entry=app] #today .schedule-empty{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:5px 12px;text-align:left;padding:14px;border:1px solid var(--dc2-line);border-radius:17px;box-shadow:none;background:var(--paper)}
+html[data-entry=app] #today .schedule-empty .empty-mark{grid-row:1/3;width:44px;height:44px;margin:0;border-radius:13px}
+html[data-entry=app] #today .schedule-empty strong{font-size:16px;line-height:1.35}
+html[data-entry=app] #today .schedule-empty p{grid-column:2;margin:0;font-size:13px}
+html[data-entry=app] #today .schedule-empty button{grid-column:2;justify-self:start;margin-top:5px;min-height:44px}
+html[data-entry=app] #today .care-combo-launch{margin-top:12px;border-radius:16px;box-shadow:none}
+html[data-entry=app] #today .asc-quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-entry=app] #today .asc-quick-tile{min-height:86px;border-radius:17px;box-shadow:none}
+/* Medicines: inventory workspace, unified controls, minimal chrome. */
+html[data-entry=app] :is(#cabinet,#records) .cinema-collection{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 14px;margin:0;border:0;border-bottom:1px solid var(--dc2-line);border-radius:0;background:none;box-shadow:none}
+html[data-entry=app] :is(#cabinet,#records) .cinema-collection h2{font-size:clamp(21px,5vw,30px);letter-spacing:-.04em;line-height:1.15;margin:0 0 4px;color:var(--ink)}
+html[data-entry=app] :is(#cabinet,#records) .cinema-collection p{font-size:14px;line-height:1.4;margin:0;color:var(--soft)}
+html[data-entry=app] :is(#cabinet,#records) .cinema-collection .collection-orbit{display:none}
+html[data-entry=app] :is(#cabinet,#records) .cinema-collection .primary{min-height:44px;white-space:nowrap;border-radius:14px;flex:none}
+html[data-entry=app] #cabinet .dc2-cabinet-controls{display:grid;gap:9px;margin:14px 0;padding:13px;background:var(--paper);border:1px solid var(--dc2-line);border-radius:19px;min-width:0}
+html[data-entry=app] #cabinet .dc2-cabinet-controls>*{margin:0;min-width:0;max-width:100%}
+html[data-entry=app] #cabinet .cabinet-search{width:100%;min-height:46px;border-radius:12px;background:var(--dc-recess);border:1px solid var(--edge);box-shadow:none}
+html[data-entry=app] #cabinet .cabinet-search input{font-size:15px}
+html[data-entry=app] #cabinet .medicine-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;padding:3px;gap:3px;background:var(--dc-recess);border-radius:12px}
+html[data-entry=app] #cabinet .medicine-filter button{min-height:44px;min-width:0;white-space:normal;padding:6px 3px;font-size:13px;border-radius:9px}
+html[data-entry=app] #cabinet .medicine-filter button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #17263b18;font-weight:700}
+html[data-entry=app] #cabinet .ely-form-note{padding:0 2px;border:0;background:none;font-size:12px;line-height:1.5}
+html[data-entry=app] #cabinet .asc-cabinet-tools{gap:8px}
+html[data-entry=app] #cabinet .asc-cabinet-tools button,html[data-entry=app] #cabinet .collection-select,html[data-entry=app] #cabinet .ely-cabinet-toolbar select{border-radius:11px;min-height:44px}
+html[data-entry=app] #cabinet #smartSafetyReview{background:var(--paper);border:1px solid var(--dc2-line);border-left:4px solid var(--dc2-route);border-radius:16px;padding:14px;gap:9px;box-shadow:none}
+html[data-entry=app] #cabinet #smartSafetyReview h3{font-size:19px;letter-spacing:-.025em}
+html[data-entry=app] #cabinet #smartSafetyReview>div{gap:6px}
+html[data-entry=app] #cabinet #smartSafetyReview p{margin:0;line-height:1.5;font-size:14px}
+html[data-entry=app] #cabinetList .medicine-card{border-radius:16px;box-shadow:none;border-left:3px solid var(--dc2-route)}
+/* Journal: editorial overview and compact tool rows, not four oversized tiles. */
+html[data-entry=app] #records .journal-week{margin:14px 0;padding:16px;border-radius:22px;background:radial-gradient(ellipse at 100% 0,#614784,transparent 70%),linear-gradient(145deg,#292b50,#18273f);box-shadow:0 8px 20px #26204023;color:#f5f5ff}
+html[data-entry=app] #records .journal-week-head h3{font-size:22px;letter-spacing:-.035em}
+html[data-entry=app] #records .journal-week #weekRatio{font-size:36px}
+html[data-entry=app] #records .journal-week .week-track{border-radius:6px}
+html[data-entry=app] #records .journal-week .week-fill{background:linear-gradient(0deg,#9096d7,#b3e7e5)}
+html[data-entry=app] #records .asc-care-hub,html[data-entry=app] #explore .dc2-explore-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 0 14px;padding:3px 10px;border:1px solid var(--dc2-line);border-radius:17px;background:var(--paper);box-shadow:none}
+html[data-entry=app] #records .asc-care-hub button,html[data-entry=app] #explore .dc2-explore-tools button{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;gap:2px 8px;min-height:72px;padding:9px 6px;background:none;border:0;border-radius:0;box-shadow:none;color:var(--ink);overflow:visible}
+html[data-entry=app] #records .asc-care-hub button:nth-child(n+3){border-top:1px solid var(--dc2-line)}
+html[data-entry=app] #records .asc-care-hub button:after,html[data-entry=app] #explore .dc2-explore-tools button:after{display:none}
+html[data-entry=app] :is(#records .asc-care-hub,#explore .dc2-explore-tools) .hub-icon{grid-row:1/3;width:32px;height:32px;margin:0;align-self:center;border-radius:10px}
+html[data-entry=app] :is(#records .asc-care-hub,#explore .dc2-explore-tools) strong{font-size:13px;font-weight:700;line-height:1.25}
+html[data-entry=app] :is(#records .asc-care-hub,#explore .dc2-explore-tools) small{font-size:12px;line-height:1.3;color:var(--soft)}
+html[data-entry=app] #records .journal-summary .panel{border-radius:17px;box-shadow:none}
+html[data-entry=app] #records .journal-summary #heat{gap:4px}
+html[data-entry=app] #records .journal-summary #heat button{border:0;border-radius:9px;min-height:44px}
+/* Explore: search-first reference catalogue. */
+html[data-entry=app] #explore .explore-intro{min-height:0;padding:12px 0;margin:0 0 10px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px}
+html[data-entry=app] #explore .explore-intro h2{font-size:clamp(22px,5vw,31px);color:var(--ink);line-height:1.14;margin:0 0 5px;letter-spacing:-.045em}
+html[data-entry=app] #explore .explore-intro p{color:var(--soft);font-size:14px;margin:0}
+html[data-entry=app] #explore .explore-constellation{display:none}
+html[data-entry=app] #explore .explore-orb{width:44px;height:44px;background:var(--dc2-tint);color:var(--dc2-route);border-radius:13px;border:0;box-shadow:none}
+html[data-entry=app] #explore .dc2-explore-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+html[data-entry=app] #explore .dc2-explore-tools{order:1;grid-column:1/-1;margin:0}
+html[data-entry=app] #explore .explore-help{order:2}
+html[data-entry=app] #explore #smartOfflineGuide{order:-1;display:grid;gap:12px;padding:14px;border-radius:19px;border:1px solid var(--dc2-line);box-shadow:none}
+html[data-entry=app] #explore #smartOfflineGuide .online-head{margin:0}
+html[data-entry=app] #explore #smartOfflineGuide .online-head h3{font-size:22px;line-height:1.2}
+html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions{gap:7px}
+html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions button{min-height:47px;border-radius:12px;box-shadow:none;padding:8px;font-size:13px}
+html[data-entry=app] #explore #guideQuery{background:var(--dc-recess);border-radius:12px;font-size:16px;min-height:48px}
+html[data-entry=app] #explore #guideList{display:grid;gap:0;border-top:1px solid var(--dc2-line)}
+html[data-entry=app] #explore #smartOfflineGuide #guideList .medicine-row{min-height:62px;padding:9px 2px;border:0;border-bottom:1px solid var(--dc2-line);border-radius:0;background:none;box-shadow:none;gap:10px}
+html[data-entry=app] #explore #smartOfflineGuide #guideList .medicine-row .guide-pill{width:38px;height:38px;border:0;border-radius:11px;background:var(--dc2-tint);color:var(--dc2-route)}
+html[data-entry=app] #explore #guideList .guide-row-copy strong{font-size:16px}
+html[data-entry=app] #explore #guideList .guide-row-copy small{font-size:13px;line-height:1.4}
+html[data-entry=app] #explore #guideList .guide-row-copy small{font-size:14px}
+html[data-entry=app] #explore #guideList .guide-chevron{font-size:21px;color:var(--soft)}
+/* Settings: categorized index, flatter rows, explicit local security status. */
+html[data-entry=app] #settings .account-strip{padding:13px;border-radius:19px;box-shadow:none;border:1px solid var(--dc2-line);background:var(--paper);gap:8px}
+html[data-entry=app] #settings .account-avatar{width:42px;height:42px;border-radius:14px}
+html[data-entry=app] #settings .account-text h2{font-size:19px;letter-spacing:-.03em}
+html[data-entry=app] #settings .account-text p{font-size:13px}
+html[data-entry=app] #settings #openLogin{border-radius:13px;min-height:44px;white-space:nowrap}
+html[data-entry=app] #settings .settings-network{font-size:12px;margin:7px 2px 12px}
+html[data-entry=app] #settings .apex-settings-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:var(--dc-recess);border-radius:15px;margin:0 0 15px}
+html[data-entry=app] #settings .apex-settings-index button{border:0;background:var(--paper);font-size:12px;font-weight:650;border-radius:10px;min-height:44px;box-shadow:none}
+html[data-entry=app] #settings .setting-group{margin:20px 0 10px;background:none;border:0;box-shadow:none}
+html[data-entry=app] #settings .setting-group h2{font-size:18px;letter-spacing:-.025em;padding:0;margin:0 0 8px}
+html[data-entry=app] #settings .setting-list{border:1px solid var(--dc2-line);border-radius:16px;background:var(--paper);box-shadow:none}
+html[data-entry=app] #settings .setting-row{min-height:63px;padding:10px}
+html[data-entry=app] #settings .setting-icon{background:var(--dc-recess);border:0;border-radius:10px;box-shadow:none}
+html[data-entry=app] #settings .ely-form-note{background:none;border:0;padding:0 2px;font-size:13px;line-height:1.5}
+html[data-entry=app] #settings #smartSecurityStatus{border-radius:16px;padding:14px;gap:9px;box-shadow:none;margin:12px 0;background:var(--paper);border-left:4px solid var(--dc2-route)}
+html[data-entry=app] #settings #smartSecurityStatus h3{font-size:19px;letter-spacing:-.025em}
+html[data-entry=app] #settings #smartSecurityStatus p{margin:0;font-size:14px;line-height:1.45}
+html[data-entry=app] #settings #smartSecurityStatus>div{gap:6px}
+/* Navigation: lower profile optical rail; geometry still follows live measured buttons. */
+@media(max-width:850px){
+ html[data-entry=app] body #dock{padding:4px;gap:0;border-radius:23px;bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 6px 22px #1d305226,inset 0 1px 1px #ffffff45}
+ html[data-entry=app] body #dock .nav{min-height:54px;border-radius:18px;padding:5px 1px;gap:3px;font-size:11px;line-height:1.25}
+ html[data-entry=app] body #dock .nav svg{width:22px;height:22px}
+ html[data-entry=app] body #dock .nav[aria-current=page]{font-weight:750;color:var(--ink)}
+ html[data-entry=app] body #dock .dock-lens{top:4px;bottom:4px;border-radius:18px}
+ html[data-entry=app] body main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ html[data-entry=app] .dc2-header .page-heading{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+ html[data-entry=app] body .dc2-header #title{font-size:27px}
+ html[data-entry=app] #today .dc2-instrument{padding:14px;grid-template-columns:minmax(0,1fr) 88px}
+ html[data-entry=app] #today .dc2-instrument .statline>div{padding-inline:7px}
+ html[data-entry=app] #today .dc2-instrument .statline .micro{font-size:11px}
+ html[data-entry=app] #records .asc-care-hub,html[data-entry=app] #explore .dc2-explore-tools{grid-template-columns:1fr}
+ html[data-entry=app] #records .asc-care-hub button+button,html[data-entry=app] #explore .dc2-explore-tools button+button{border-top:1px solid var(--dc2-line)}
+ html[data-entry=app] #settings .account-strip{gap:6px}
+}
+html[data-entry=app] body[data-reading=large] :is(#explore #guideList .guide-row-copy strong,#settings .setting-label strong){font-size:18px}
+html[data-entry=app] body[data-reading=large] :is(#explore #guideList .guide-row-copy small,#settings .setting-label small,#cabinet #smartSafetyReview p,#settings #smartSecurityStatus p,#today .schedule-empty p){font-size:17px}
+html[data-entry=app] body[data-reading=large] :is(#records .asc-care-hub,#explore .dc2-explore-tools) strong{font-size:16px}
+html[data-entry=app] body[data-reading=large] :is(#records .asc-care-hub,#explore .dc2-explore-tools) small{font-size:14px}
+@media(prefers-contrast:more){html[data-entry=app] body .dc2-header{border-bottom:2px solid var(--ink)}}
