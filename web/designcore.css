@@ -686,3 +686,91 @@ html[data-entry=app] #settings .account-strip{display:grid;grid-template-columns
 #apexDesignPreview[data-preview=ocean]{--deep:#073947}
 #apexDesignPreview[data-preview=orchid]{--deep:#382259}
 #apexDesignPreview[data-contrast=true] .day-art,body[data-asc-contrast=true] #today .day-art{background:var(--deep)}
+
+/* Search, suggestions and sheets. A sticky keyboard and a long product name
+   must both leave the next field reachable. */
+#explore .browse-links{display:flex;align-items:center;gap:8px;margin-bottom:13px}
+#explore .browse-links button{min-height:44px;border:1px solid var(--edge);border-radius:14px;color:var(--accent);background:var(--paper);font-size:14px;font-weight:700;flex:1;padding:5px 6px}
+#explore .browse-links button:first-child{background:var(--stage)}
+html[data-entry=app] #explore #smartOfflineGuide{padding:16px;border-radius:22px;gap:14px;background:var(--paper);box-shadow:var(--rest)}
+#explore #smartOfflineGuide .online-head{align-items:start;gap:9px}
+#explore #smartOfflineGuide .online-head .source-tag{background:var(--tint);color:var(--mark);border:none;padding:7px 11px;font-weight:700;font-size:13px}
+html[data-entry=app] #explore #smartOfflineGuide .online-head h3{font-size:25px;letter-spacing:-.04em}
+#explore #smartOfflineGuide .online-head p{font-size:14px;line-height:1.4;margin-top:4px}
+#explore #smartOfflineGuide .medicine-guide-actions svg{flex-shrink:0;width:21px;height:21px}
+html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:15px;font-size:14px}
+html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions .lens-launch{background:var(--deep)}
+html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions .lens-launch strong{font-size:14px}
+html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions .lens-launch span:last-child{display:none}
+html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions .lens-launch span:nth-child(2){flex:0 1 auto}
+html[data-entry=app] #explore #smartOfflineGuide .guide-search{font-size:14px;font-weight:700;color:var(--ink);gap:8px}
+html[data-entry=app] #explore #guideQuery{font-weight:400;background:var(--dc-recess);border-radius:15px;min-height:50px;color:var(--ink);border-color:var(--edge)}
+#explore #guideCount{font-size:14px}
+#explore #apexLetter{min-height:44px}
+html[data-entry=app] #explore #smartOfflineGuide #guideList{border:0;border-top:1px solid var(--edge);gap:0;grid-template-columns:minmax(0,1fr);border-radius:0}
+html[data-entry=app] #explore #smartOfflineGuide #guideList .medicine-row{padding:12px 0;gap:12px}
+html[data-entry=app] #explore #smartOfflineGuide #guideList .medicine-row .guide-pill{background:var(--stage);color:var(--accent);font-size:18px;border-radius:13px}
+html[data-entry=app] #explore #guideList .guide-row-copy small{font-weight:400;color:var(--soft)}
+#explore #guideList .guide-row-copy strong{font-size:17px}
+@media(min-width:700px){
+ html[data-entry=app] #explore #smartOfflineGuide #guideList{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+ #explore .browse-links{max-width:480px}
+}
+@media(max-width:365px){
+ html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions{grid-template-columns:minmax(0,1fr)}
+ html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions button{min-height:46px}
+}
+html[data-entry=app] body :is(.care-sheet,.smart-profile-dialog){
+ background:var(--paper);color:var(--ink);border-color:var(--edge);
+ box-shadow:0 20px 80px #0a173947;scroll-padding-block:14px 24px;
+}
+:is(.care-sheet,.smart-profile-dialog)::backdrop{background:#07173766}
+#editor .editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#editor .editor-head h2{margin:0;font-size:27px;line-height:1.1;letter-spacing:-.04em}
+#editor .editor-head button{flex:none;width:44px;border-radius:50%;border:0;background:var(--dc-recess);font-size:24px;min-height:44px;padding:0}
+#editor #medForm>.editor-head+p{font-size:14px;line-height:1.5;margin:0;color:var(--soft)}
+#editor #medForm{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#editor #medForm>label,#editor #medForm .formrow label{display:grid;gap:7px;font-size:15px;line-height:1.4;min-width:0;font-weight:700;margin:0}
+#editor #medForm label small,#editor #medForm fieldset p{font-size:14px;line-height:1.45;font-weight:400;color:var(--soft)}
+#editor #medForm .form-part{font-size:20px;margin:3px 0 0;border-top:1px solid var(--edge);padding-top:16px;letter-spacing:-.025em}
+#editor #medForm :is(input:not([type=checkbox]),textarea,select,.picker-trigger),#smartComboDialog input:not([type=checkbox]){
+ font-size:16px;min-height:48px;background:var(--dc-recess);font-weight:400;
+ border:1px solid var(--edge);border-radius:14px;color:var(--ink);margin:0;
+}
+#editor #medForm .actions button{min-height:48px}
+#editor #medForm fieldset{min-inline-size:0;border-radius:16px}
+#editor #medForm .foundation-times button{min-height:44px;font-weight:700;color:var(--accent)}
+#editor #medForm #smartMedicinePreview:empty{display:none}
+html[data-entry=app] .medicine-suggest-list{margin:0;padding:4px;border-radius:16px;background:var(--paper);border-color:var(--edge);box-shadow:var(--rest)}
+html[data-entry=app] .medicine-suggest-list .medicine-suggest-option{border:0;background:none;color:var(--ink);min-height:46px;padding:10px 12px;border-radius:12px;font-size:15px;font-weight:700}
+html[data-entry=app] .medicine-suggest-list .medicine-suggest-option:is(:first-child,:hover,:focus-visible){background:var(--stage);color:var(--accent)}
+html[data-entry=app] body .medicine-complete-button{min-height:44px;line-height:1.35}
+#smartComboDialog :is(.combination-verdict,.combination-urgent,.dose-review-card,.combination-pair-card){box-shadow:none;line-height:1.52;padding:14px;border-radius:16px}
+#smartComboDialog .combination-urgent{border-inline-start-width:5px}
+html[data-entry=app] body[data-reading=large] :is(#medForm label,#medForm small,#settings .setting-row .setting-label small,#editor #medForm>label,#today .day-caption,#today #stageText,#today .dose-copy small,#today #nextDoseTime,#today .dose button,#today #nextDoseMark,#today .home-actions .quick-action>span:last-child){font-size:17px}
+
+#theme .sun,body[data-theme=night] #theme .moon{display:none}
+body[data-theme=night] #theme .sun{display:inline}
+@media(max-width:420px){
+ html[data-entry=app] #settings .setting-row:has(.setting-segment){flex-wrap:wrap}
+ html[data-entry=app] #settings .setting-row .setting-control:has(.setting-segment){flex:1 1 100%;width:100%;max-width:none;min-width:0}
+ html[data-entry=app] #settings .setting-row .setting-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ html[data-entry=app] #settings .setting-segment button{min-width:0;max-width:none;padding:6px;font-size:14px}
+}
+:is(#welcomeNotice,#releaseTour) .milestone-art{
+ background:#0b1c46 url(./lake.webp) 80% 50%/cover no-repeat;
+ border-radius:20px;border:0;min-height:clamp(110px,18svh,172px)
+}
+:is(#welcomeNotice,#releaseTour) .milestone-art>svg{display:none}
+:is(#welcomeNotice,#releaseTour) .milestone-art>img{left:9%;width:62px;height:62px;box-shadow:0 10px 24px #07132c4d}
+:is(#welcomeNotice,#releaseTour) p{font-size:15px;line-height:1.5}
+body[data-motion=off] #today #arcValue{transition:none}
+@media(prefers-reduced-motion:reduce){#today #arcValue{transition:none}}
+@media(prefers-reduced-transparency:reduce){
+ html[data-entry=app] body :is(.dc2-header .header-actions,.bottom-nav,.care-sheet,.smart-profile-dialog){background:var(--paper);backdrop-filter:none}
+}
+@media(forced-colors:active){
+ #today .day-art{display:none}
+ #today .home-summary,#monthDays button,#sceneChoices label i{border:1px solid CanvasText}
+ #monthDays [aria-pressed=true],#sceneChoices input:checked+i{outline:2px solid Highlight}
+}
