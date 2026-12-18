@@ -1,3 +1,4 @@
+import './calendar.test.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {dayNumber,shift,scheduled,schedule,validate,progress,logKey} from './engine.mjs';
 const m={id:'sample',name:'Sample medicine',dose:'1 fictional unit',time:'08:00',start:'2026-12-13',interval:2};
 test('valid calendar dates only',()=>{assert.ok(Number.isFinite(dayNumber('2024-02-29')));for(const d of ['2026-02-29','2026-02-31','2026-13-01','not a date'])assert.ok(Number.isNaN(dayNumber(d)))});
