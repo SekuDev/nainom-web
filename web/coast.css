@@ -488,3 +488,43 @@ html[data-entry=app] body #explore #smartOfflineGuide{gap:13px}
 @media(max-width:365px){
  html[data-entry=app] body[data-route=today] .shell .dc2-header{--calendar-slot:48px}
 }
+
+/* Keep the moving highlight inside its track, including on narrow phones. */
+html[data-entry=app] body #dock .dock-lens{
+ overflow:hidden;transition:transform .38s cubic-bezier(.19,.85,.24,1),width .26s ease;
+ background:radial-gradient(ellipse 84% 52% at 28% 0%,#bcf9ff59,transparent),
+ linear-gradient(158deg,var(--primary-top),var(--primary-bottom) 88%);
+ box-shadow:inset 0 1px 2px #ffffff9c,inset 0 -2px 4px #10368545,0 4px 10px #1648a633;
+}
+html[data-entry=app] body #dock .dock-lens:after{
+ content:"";position:absolute;inset:1px 15% auto;height:1px;
+ background:linear-gradient(90deg,transparent,#ffffff94,transparent);
+}
+html[data-entry=app] body #dock .nav svg{transform-origin:center;stroke-width:1.85}
+html[data-entry=app] body #dock .nav.active svg{stroke-width:2.05}
+html[data-entry=app] body #dock .nav span{letter-spacing:-.02em}
+@media(max-width:359px){
+ html[data-entry=app] body #dock .nav span{letter-spacing:-.045em;font-size:9.6px}
+}
+#ascReminder .alert-panel{
+ padding:16px;border:1px solid var(--rim);border-radius:24px;
+ background:linear-gradient(148deg,#5799ff19,transparent),var(--fog);
+ display:grid;gap:12px;margin-block:14px 24px;
+}
+#ascReminder .alert-panel :is(p,h3,label){margin:0}
+#ascReminder .alert-panel small{display:block;line-height:1.45;margin-top:3px}
+#ascReminder .bell-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#ascReminder .bell-actions a{color:inherit;padding:12px 4px;font-weight:700}
+#alertStatus{font-size:.88rem;line-height:1.45}
+html[data-entry=app] body #dock .nav.active svg{
+ transform:translateY(-1px) scale(1.07);
+}
+html[data-entry=app] body #dock .nav.active span{font-weight:700}
+html[data-entry=app] body:not([data-glass=off]) #dock .dock-lens{
+ border-radius:20px 20px 23px 23px;
+ border:1px solid #ffffff42;
+}
+html[data-entry=app] body:not([data-glass=off]) #dock .dock-lens:before{
+ content:"";position:absolute;inset:0 0 44%;border-radius:inherit;
+ background:linear-gradient(175deg,#fff2,transparent 88%);pointer-events:none;
+}

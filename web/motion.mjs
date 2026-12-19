@@ -20,11 +20,24 @@ export function initVisualMotion(root=document){
  const observer=typeof MutationObserver==='function'?new MutationObserver(records=>{for(const r of records){const dialog=r.target;if(dialog.open&&motionAllowed())play(dialog,dialog.dataset.ascMorph==='true'?[{opacity:1,translate:'0 15px',scale:'.94'},{opacity:1,translate:'0 2px',scale:'.99',offset:.62},{opacity:1,translate:'0 0',scale:'1'}]:[{opacity:1,translate:'0 26px'},{opacity:1,translate:'0 4px',offset:.55},{opacity:1,translate:'0 0'}],{duration:FLOW_TIMING.dialog,easing:'cubic-bezier(.16,.78,.22,1)'});else activeEffects.get(dialog)?.cancel()}}):null;
  root.querySelectorAll('dialog').forEach(d=>observer?.observe(d,{attributes:true,attributeFilter:['open']}));
  // The tab icon lifts and settles. Its label and focus target stay still.
- const iconObserver=typeof MutationObserver==='function'?new MutationObserver(records=>{for(const {target} of records){if(target.getAttribute('aria-current')!=='page'||!motionAllowed())continue;const icon=target.querySelector('svg');if(icon)play(icon,[
-  {translate:'0 0',scale:'1'}, {translate:'0 1px',scale:'1.04 .92',offset:.14},
-  {translate:'0 -3px',scale:'.98 1.06',offset:.46}, {translate:'0 .5px',scale:'1.015 .99',offset:.78},
-  {translate:'0 0',scale:'1'}
- ],{duration:350,easing:'ease-out'})}}):null;
+ const accents={
+  today:['rotate(-28deg) scale(.88)','rotate(12deg) scale(1.13)'],
+  cabinet:['translate(-3px,3px) rotate(-22deg)','translate(2px,-2px) rotate(11deg)'],
+  records:['perspective(80px) rotateY(-62deg)','perspective(80px) rotateY(14deg)'],
+  explore:['rotate(-115deg)','rotate(16deg)'],
+  settings:['scaleX(.62) translateX(-2px)','scaleX(1.13) translateX(1px)']
+ };
+ const iconObserver=typeof MutationObserver==='function'?new MutationObserver(records=>{
+  for(const {target} of records){
+   const icon=target.querySelector('svg'),label=target.querySelector('span');
+   for(const el of [icon,label])activeEffects.get(el)?.cancel();
+   if(!target.matches('[aria-current=page]')||!target.offsetWidth||!motionAllowed())continue;
+   const [start,peak]=accents[target.dataset.nav];
+   play(icon,[{transform:start},{transform:peak,offset:.5},{transform:target.closest('#dock')?'translateY(-1px) scale(1.07)':'none'}],
+    {duration:460,easing:'cubic-bezier(.24,.72,.27,1)'});
+   play(label,[{translate:'0 2px'},{translate:'0 0'}],{duration:300,easing:'ease-out'});
+  }
+ }):null;
  root.querySelectorAll('.nav').forEach(nav=>iconObserver?.observe(nav,{attributes:true,attributeFilter:['aria-current']}));
  // Decorative overlapping orbits are composited as a group; route surfaces stay opaque.
  const headerArt=root.querySelector('.app-header-orbit');if(headerArt&&motionAllowed())play(headerArt,[{opacity:.45},{opacity:1}],{duration:260,easing:'ease-out'});
