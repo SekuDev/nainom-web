@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#8d9aff"/><stop offset="1" stop-color="#4f53c8"/></linearGradient></defs><rect width="192" height="192" rx="48" fill="#e5eaff"/><circle cx="96" cy="96" r="65" fill="none" stroke="#b8c3ff" stroke-width="2" stroke-dasharray="3 7"/><path d="M62 125V67l68 58V67" fill="none" stroke="url(#g)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="48" r="12" fill="#8bdfc3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+ <defs>
+  <linearGradient id="sea" x2=".7" y2="1"><stop stop-color="#60ceff"/><stop offset=".42" stop-color="#346bea"/><stop offset="1" stop-color="#0a2984"/></linearGradient>
+  <linearGradient id="frost" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#bff7ff"/><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="#c0dcff"/></linearGradient>
+ </defs>
+ <rect width="192" height="192" rx="48" fill="url(#sea)"/>
+ <path d="M0 137C70 73 116 123 192 42v102a48 48 0 0 1-48 48H48a48 48 0 0 1-48-48Z" fill="#002c98" opacity=".16"/>
+ <rect x="3" y="3" width="186" height="186" rx="45" fill="none" stroke="#e2faff" stroke-width="3" stroke-opacity=".36"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M47 147V63q0-16 12-3l74 81q12 13 12-3V86" stroke="#08379e" stroke-width="24" stroke-opacity=".42"/>
+  <path d="M47 141V57q0-16 12-3l74 81q12 13 12-3V80" stroke="url(#frost)" stroke-width="24"/>
+  <path d="m123 45 12 12 23-24" stroke="#74ffda" stroke-width="13"/>
+ </g>
+</svg>

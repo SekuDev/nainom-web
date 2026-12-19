@@ -1,3 +1,4 @@
+import './week.test.mjs';
 import './calendar.test.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {dayNumber,shift,scheduled,schedule,validate,progress,logKey} from './engine.mjs';
 const m={id:'sample',name:'Sample medicine',dose:'1 fictional unit',time:'08:00',start:'2026-12-13',interval:2};
