@@ -26,7 +26,9 @@ export async function exerciseCoast(browser){
         ['.apex-date-rail','#today .home-actions',8],
       ] : [['#cabinet .cinema-collection','#openSupply',10]];
       for(const [top,bottom,minGap] of pairs){
-        const a=await $(top).boundingBox(),b=await $(bottom).boundingBox();
+        // Read both rectangles in the same animation frame during route motion.
+        const [a,b]=await page.evaluate(selectors=>selectors.map(selector=>
+          document.querySelector(selector).getBoundingClientRect().toJSON()),[top,bottom]);
         assert.ok(b.y-a.y-a.height>=minGap-0.5,top+' overlaps '+bottom);
         assert.ok(Math.abs(a.x-b.x)<1&&Math.abs(a.width-b.width)<1,top+' edges');
       }
