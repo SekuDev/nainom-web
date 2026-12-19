@@ -32,6 +32,8 @@ export function initVisualMotion(root=document){
    const icon=target.querySelector('svg'),label=target.querySelector('span');
    for(const el of [icon,label])activeEffects.get(el)?.cancel();
    if(!target.matches('[aria-current=page]')||!target.offsetWidth||!motionAllowed())continue;
+   const lens=target.closest('#dock')?.querySelector('.dock-lens');
+   if(lens)play(lens,[{opacity:.16},{opacity:.16,offset:.55},{opacity:1}],{duration:390,easing:'linear'});
    const [start,peak]=accents[target.dataset.nav];
    play(icon,[{transform:start},{transform:peak,offset:.5},{transform:target.closest('#dock')?'translateY(-1px) scale(1.07)':'none'}],
     {duration:460,easing:'cubic-bezier(.24,.72,.27,1)'});

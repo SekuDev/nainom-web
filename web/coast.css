@@ -528,3 +528,14 @@ html[data-entry=app] body:not([data-glass=off]) #dock .dock-lens:before{
  content:"";position:absolute;inset:0 0 44%;border-radius:inherit;
  background:linear-gradient(175deg,#fff2,transparent 88%);pointer-events:none;
 }
+/* Keep text on a solid backing while the glass reflection slides between tabs. */
+@media(max-width:850px){
+ html[data-entry=app] body #dock .nav{transition-property:transform,scale}
+ html[data-entry=app] body #dock .nav[aria-current=page]{
+  border-radius:20px 20px 23px 23px;
+  background:radial-gradient(ellipse 90% 60% at 28% 0%,#bcf9ff55,transparent),
+   linear-gradient(158deg,var(--primary-top),var(--primary-bottom) 88%);
+  box-shadow:inset 0 1px 2px #ffffff9c,inset 0 -2px 4px #10368545;
+ }
+ html[data-entry=app] body[data-glass=off] #dock .nav[aria-current=page]{background:var(--deep);box-shadow:none}
+}
