@@ -277,6 +277,15 @@ initOnline({getPreferences:()=>({theme:state.theme,motion:state.motion}),applyPr
 
 import {initGuide} from './guide.mjs';
 import {initMedicineIntelligence,identifyMedicine,reviewDose,reviewUpcomingDose} from './medicine-intelligence.mjs';
+function openOfflineGuide(name){
+ if(!medicineIntelligence)return;
+ medicineIntelligence.openProfile(name);
+ const badge=$('#smartProfileDialog .smart-offline-label'),pin=guideUI.bookmark(name);
+ if(badge&&pin){
+   const bar=node('div','guide-save-line');
+   badge.replaceWith(bar);bar.append(badge,pin);
+ }
+}
 guideUI=initGuide({
  getPins:()=>vaultEnvelope&&!vaultSession?[]:state.ascension.guidePins,
  togglePin:name=>{
@@ -285,7 +294,7 @@ guideUI=initGuide({
   if(index<0)pins.push(name);else pins.splice(index,1);
   change(index<0?'Guide saved':'Guide removed from saved');return true;
  },
- identify:identifyMedicine,openOffline:name=>medicineIntelligence?.openProfile(name),addSample:name=>{navigate('cabinet');editor();const f=$('#medForm');f.elements.name.value=('Example: '+name).slice(0,80);f.elements.dose.value='';f.elements.time.value='';f.elements.dose.focus()}});
+ identify:identifyMedicine,openOffline:openOfflineGuide,addSample:name=>{navigate('cabinet');editor();const f=$('#medForm');f.elements.name.value=('Example: '+name).slice(0,80);f.elements.dose.value='';f.elements.time.value='';f.elements.dose.focus()}});
 medicineIntelligence=initMedicineIntelligence({getRecords:()=>state.meds,getLogs:()=>state.logs,getSafetyProfile:()=>state.ascension.safetyProfile,saveSafetyProfile:async p=>{if(!mayChangeCare()||!validateSafetyProfile(p))return false;state.ascension.safetyProfile=p;const ok=await save();render();return ok},openEditor:name=>{navigate('cabinet');editor();const f=$('#medForm');f.elements.name.value=name;f.elements.dose.value='';f.elements.time.value='';medicineIntelligence?.refreshEditor();f.elements.dose.focus()},today:dayKey,isLocked:()=>!!vaultEnvelope&&!vaultSession||storageIssue==='unreadable'||storageIssue==='conflict',getSecurity:()=>({encrypted:!!vaultEnvelope,backup:state.ascension.lastBackup,verified:state.ascension.lastVerified,rotation:state.ascension.lastRotation})});
 document.querySelectorAll('[data-close-sheet]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.closeSheet==='backupSheet'&&backupBusy||b.dataset.closeSheet==='ascSecurity'&&vaultBusy)return;document.getElementById(b.dataset.closeSheet).close()}));
 
@@ -413,7 +422,7 @@ $('#ascGroupFilter').addEventListener('change',filterCabinet);
 const canUseAscension=()=>!clearBusy&&!vaultBusy&&!(vaultEnvelope&&!vaultSession)&&storageIssue!=='unreadable'&&storageIssue!=='conflict';
 async function rotateAscensionPass(oldPass,nextPass){if(!vaultSession||vaultBusy||pendingWrites||storageUnsaved||storageIssue||backupBusy)throw Error('Finish saving first');vaultBusy=true;paintVaultSave();const snapshot=JSON.stringify(state);try{await unlockVault(vaultEnvelope,oldPass);const rotated=JSON.parse(snapshot);rotated.ascension.lastRotation=dayKey();const next=await createVault(rotated,nextPass);if(JSON.stringify(state)!==snapshot||!commitRaw(JSON.stringify(next.envelope)))throw Error('Workspace changed');vaultEnvelope=next.envelope;vaultSession=next.session;state=rotated;lastActivity=Date.now()}finally{vaultBusy=false;paintVaultSave();paintStorageStatus()}}
 function updatePrivacyCurtain(){const concealed=!!vaultSession&&state.ascension.privacy&&document.hidden;document.body.classList.toggle('asc-privacy',concealed);$('#ascPrivacyCurtain').setAttribute('aria-hidden',String(!concealed))}document.addEventListener('visibilitychange',updatePrivacyCurtain);
-ascensionUI=initAscension({getState:()=>state,commit:change,navigate,editor,notify,uid,canUse:canUseAscension,hasVault:()=>!!vaultSession,rotatePass:rotateAscensionPass,getMetrics:()=>({...localMetrics}),openLens:()=>$('#openLens').click()});
+ascensionUI=initAscension({getState:()=>state,commit:change,navigate,editor,notify,uid,canUse:canUseAscension,hasVault:()=>!!vaultSession,rotatePass:rotateAscensionPass,getMetrics:()=>({...localMetrics}),openGuide:openOfflineGuide,openLens:()=>$('#openLens').click()});
 // Separate package records: counted units are independent of the stock counter.
 const packageSheet=$('#packageSheet'),packageForm=$('#packageForm');let packageMedicine=null;
 function packageEditable(){const m=state.meds.find(m=>m.id===packageMedicine);return canUseAscension()&&m&&!scheduleEnded(m,dayKey())?m:null}

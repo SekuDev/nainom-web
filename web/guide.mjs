@@ -55,20 +55,33 @@ let browseLimit=12,guideMode='browse';const letter=$('#apexLetter'),reset=$('#ap
 let savedOnly=false,pinSignature='';
 const pins=()=>new Set(getPins().filter(name=>MEDICINES.includes(name)));
 const saved=$('#pinnedGuide'),allNames=$('#allGuide');
-function pinRow(name,selected){
+function bookmark(name,group=null){
+ if(!MEDICINES.includes(name))return null;
+ const pin=make('button',undefined,'save-guide');
+ pin.type='button';pin.dataset.pin=name;
+ pin.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg>';
+ const label=make('span');if(!group)pin.append(label);
+ function refresh(){
+   const selected=pins().has(name);
+   pin.setAttribute('aria-pressed',String(selected));
+   pin.setAttribute('aria-label',(selected?'Remove saved guide for ':'Save guide for ')+name);
+   label.textContent=selected?'Saved':'Save guide';
+ }
+ refresh();
+ pin.addEventListener('click',()=>{
+   if(!togglePin(name))return;
+   if(!group){refresh();return}
+   if(!group.isConnected)([...list.querySelectorAll('[data-pin]')].find(b=>b.dataset.pin===name)||saved).focus({preventScroll:true});
+ });
+ return pin;
+}
+function pinRow(name){
  const group=make('div',undefined,'directory-line');
  const profile=identify(name);
  const alt=profile&&nameKey(profile.name)!==nameKey(name)?profile.name:'';
  const item=row(name,profile?(alt?'See '+alt:'Offline summary'):'Name only · guide not ready',()=>openOffline(name));
  if(profile&&!alt)item.classList.add('simple-name');
- const pin=make('button',undefined,'save-guide');
- pin.type='button';pin.dataset.pin=name;
- pin.setAttribute('aria-pressed',String(selected));pin.setAttribute('aria-label',(selected?'Remove saved guide for ':'Save guide for ')+name);
- pin.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg>';
- pin.addEventListener('click',()=>{
-   if(!togglePin(name))return;
-   if(!group.isConnected)([...list.querySelectorAll('[data-pin]')].find(b=>b.dataset.pin===name)||saved).focus({preventScroll:true});
- });
+ const pin=bookmark(name,group);
  group.append(item,pin);return group;
 }
 function browseRows(){
@@ -80,7 +93,7 @@ function browseRows(){
    (n.toLowerCase().includes(q)||lookupName(n).toLowerCase().includes(q)))
    .sort((a,b)=>q?Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q)||Number(b.toLowerCase().startsWith(q))-Number(a.toLowerCase().startsWith(q))||a.localeCompare(b):0);
  const visible=matches.slice(0,browseLimit);
- list.replaceChildren(...visible.map(n=>pinRow(n,chosen.has(n))));
+ list.replaceChildren(...visible.map(n=>pinRow(n)));
  const summaries=matches.filter(n=>identify(n)).length;
  count.textContent=matches.length+' '+(matches.length===1?'medicine':'medicines')+' · '+summaries+' '+(summaries===1?'summary':'summaries');
  $('#guidePageStatus').textContent=matches.length?'Showing '+visible.length+' of '+matches.length:'';
@@ -102,5 +115,5 @@ function findPassages(){const q=find.value.trim().toLocaleLowerCase();labelMatch
 find.addEventListener('input',findPassages);next.addEventListener('click',moveMatch);$('#apexReaderTop').addEventListener('click',()=>{reader.scrollTop=0});
 async function show(r){find.value='';find.disabled=true;findPassages();cancelDetail();const n=++detailSequence,request=boundedRequest();detailRequest=request.controller;selected=null;title.textContent=r.brand;meta.textContent=[r.generic,r.manufacturer,r.route,'US product label'].filter(Boolean).join(' · ');details.replaceChildren(make('p','Loading the exact product label…'));full.href=r.url;full.hidden=false;copyLink.hidden=false;copyStatus.textContent='';add.hidden=true;if(!sheet.open)sheet.showModal();$('#medicineReader').scrollTop=0;try{const data=await getLabel(r.id,{signal:request.controller.signal});if(n!==detailSequence||!sheet.open)return;details.replaceChildren();meta.textContent+=' · Updated '+data.date;details.append(make('p','Check the product, strength and manufacturer on the full label. Follow your prescription. This is reference information, not a personal dosing recommendation.','guide-foot'));const sectionNav=make('nav',undefined,'label-section-nav');sectionNav.setAttribute('aria-label','Label sections');details.append(sectionNav);for(const group of data.sections){if(!group.parts.length&&group.title==='Serious warnings')continue;const box=make('section',undefined,'label-section');const heading=make('h3',group.title);heading.tabIndex=-1;box.append(heading);if(group.title==='Serious warnings')box.classList.add('boxed-label');if(!group.parts.length)box.append(make('p','Not provided in this API record. Check the full label.'));else for(const part of group.parts){const p=make('p',part.text);p.className='label-text';box.append(p)}details.append(box);const jump=make('button',group.title);jump.type='button';jump.addEventListener('click',()=>{const reader=$('#medicineReader');reader.scrollTop+=box.getBoundingClientRect().top-reader.getBoundingClientRect().top-8;heading.focus({preventScroll:true});});sectionNav.append(jump)}selected=r;add.hidden=false;find.disabled=false;updateReaderProgress();const bookmark=make('button','Save official label link');bookmark.type='button';bookmark.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('nainom:bookmark',{detail:{id:r.id,title:r.brand,generic:r.generic,manufacturer:r.manufacturer,route:r.route}})));details.prepend(bookmark)}catch{if(n===detailSequence&&sheet.open)details.replaceChildren(make('p','Details could not be loaded. Read the full label directly. Missing information does not mean a medicine is safe.'))}finally{request.done();if(n===detailSequence)detailRequest=null}}
 const searchSuggestions=attachMedicineSuggestions(query,{identify,dropdown:false});document.addEventListener('nainom:routechange',event=>{if(event.detail?.id!=='explore'){searchSuggestions.hide();if(searchRequest)browse()}});query.addEventListener('input',e=>{if(!e.isTrusted&&document.activeElement!==query)savedOnly=false;letter.value='';browse()});query.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();browse()}});$('#guideOnline').addEventListener('click',()=>search(query.value));sheet.addEventListener('close',()=>{if(sheet.open)return;find.value='';find.disabled=true;findPassages();cancelDetail();++detailSequence;selected=null;copyStatus.textContent='';copyLink.hidden=true;full.hidden=true;full.removeAttribute('href');add.hidden=true;details.replaceChildren();meta.textContent='';title.textContent='Medicine information'});copyLink.addEventListener('click',async()=>{const token=detailSequence;if(!sheet.open||full.hidden)return;try{await navigator.clipboard.writeText(full.href);if(token===detailSequence&&sheet.open)copyStatus.textContent='Official label link copied.'}catch{if(token===detailSequence&&sheet.open)copyStatus.textContent='Copy unavailable. Open the full label link instead.'}});add.addEventListener('click',()=>{if(!selected)return;const name=selected.generic||selected.brand;sheet.close();addSample(name)});browse();
- return {refreshPins(){if(guideMode==='browse'&&JSON.stringify([...pins()])!==pinSignature)browseRows()}};
+ return {bookmark,refreshPins(){if(guideMode==='browse'&&JSON.stringify([...pins()])!==pinSignature)browseRows()}};
 }

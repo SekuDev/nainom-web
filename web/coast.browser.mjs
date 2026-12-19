@@ -77,6 +77,19 @@ export async function exerciseCoast(browser){
     assert.equal(await pin.getAttribute('data-pin'),name);
     await click('#guideList .medicine-row');await $('#smartProfileDialog').waitFor();
     assert.equal(await $('#smartProfileTitle').textContent(),name);
+    const save='#smartProfileDialog .save-guide';
+    assert.equal(await $(save).getAttribute('aria-pressed'),'true');
+    await click(save);assert.equal(await $(save).getAttribute('aria-pressed'),'false');
+    await click(save);await page.keyboard.press('Escape');
+    await visit('today');await click('#apexGlobalSearch');
+    await click('[data-apex-search=guides]');await $('#ascQuery').fill(name);
+    assert.ok(await $('#ascSearchResults button').first().innerText().then(s=>s.includes('Saved')));
+    await capture('search');
+    await $('#ascSearchResults button').first().click();
+    assert.equal(await $('#smartProfileTitle').textContent(),name);
+    await page.keyboard.press('Escape');
+    await click('#apexGlobalSearch');await $('#ascQuery').fill('Week at a glance');
+    await $('#ascSearchResults button').first().click();await $('#weekSheet').waitFor();
     assert.deepEqual(errors,[]);
     console.log('Coast week, journal, stock, page help, scenes and offline bookmarks passed');
   }finally{await context.close()}

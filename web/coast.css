@@ -410,3 +410,20 @@ html[data-entry=app] body #cabinet #smartSafetyReview p{line-height:1.52}
 html[data-entry=app] body[data-theme=night] .dc2-header .header-actions .round{background:none}
 html[data-entry=app] body #settings .account-strip #networkStatus{justify-content:flex-start}
 @media(min-width:851px){#toast{bottom:26px}}
+/* Global search includes the same, locally bundled directory as Explore. */
+#ascSearch .apex-search-tabs{grid-template-columns:.7fr .9fr 1.4fr 1fr 1fr;gap:3px;background:var(--dc-recess);border-radius:18px;padding:4px}
+#ascSearch .apex-search-tabs button{padding:4px 1px;line-height:1.15;letter-spacing:-.02em;font-size:clamp(11px,3.13vw,14px);border:none;background:transparent;color:var(--soft);box-shadow:none}
+#ascSearch .apex-search-tabs button[aria-pressed=true]{background:var(--paper);box-shadow:0 2px 5px #17346116;color:var(--accent);border-radius:14px}
+#ascSearchResults .apex-search-result{padding:11px;border-radius:19px;gap:12px;background:linear-gradient(140deg,var(--paper),var(--dc-recess));box-shadow:none}
+#ascSearchResults .apex-search-result>span:first-child{--size:43px;min-height:var(--size);width:var(--size);background:transparent}
+#ascSearchResults .apex-search-result strong{color:var(--ink);font-size:15px;text-align:left}
+#ascSearchResults .apex-search-result small{color:var(--soft);font-size:13px;text-align:left;margin-top:4px;line-height:1.35}
+#smartProfileDialog .guide-save-line{display:flex;gap:5px 9px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#smartProfileDialog .guide-save-line .smart-offline-label{margin:0;font-size:13px}
+#smartProfileDialog .save-guide{display:flex;gap:6px;align-items:center;justify-content:center;border-radius:23px;min-height:44px;padding:6px 11px;background:var(--stage);color:var(--accent);font-size:13px;border:none}
+#smartProfileDialog .save-guide[aria-pressed=true] svg{fill:currentColor}
+html[data-entry=app] body[data-reading=large] :is(.coast-sheet small,.coast-sheet .scope-line,.plan-entry,.coast-sheet .help-path strong,#ascSearchResults .apex-search-result strong,#stockRows strong){font-size:17px}
+@media(max-width:359px){
+ #ascSearch .apex-search-tabs{display:flex;flex-wrap:wrap}
+ #ascSearch .apex-search-tabs button{flex:1 0 30%;font-size:13px}
+}
