@@ -20,13 +20,30 @@ export async function exerciseCoast(browser){
     const close=id=>click('#'+id+' [data-close-sheet]');
     const ready=async()=>page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');
     await page.goto('http://127.0.0.1:8080/app');await ready();
+    async function checkSpacing(id){
+      const pairs=id==='today' ? [
+        ['#today .dc2-instrument','.apex-date-rail',10],
+        ['.apex-date-rail','#today .home-actions',8],
+      ] : [['#cabinet .cinema-collection','#openSupply',10]];
+      for(const [top,bottom,minGap] of pairs){
+        const a=await $(top).boundingBox(),b=await $(bottom).boundingBox();
+        assert.ok(b.y-a.y-a.height>=minGap-0.5,top+' overlaps '+bottom);
+        assert.ok(Math.abs(a.x-b.x)<1&&Math.abs(a.width-b.width)<1,top+' edges');
+      }
+      if(id==='today'){
+        const calendar=await $('.dc2-header .month-open').boundingBox();
+        const heading=await $('.dc2-header .page-heading').boundingBox();
+        assert.ok(heading.x+heading.width<=calendar.x,'Calendar has its own space');
+      }
+    }
     await capture('today');
     // Check the in-between phone sizes as well as the standard devices.
-    for(const width of [380,412,420,481]){
+    for(const width of [320,365,366,380,412,420,481]){
       await page.setViewportSize({width,height:866});
       for(const id of ['today','cabinet','records','explore','settings']){
         await visit(id);
         await page.evaluate(()=>document.fonts.ready);
+        if(id==='today'||id==='cabinet')await checkSpacing(id);
         if(width===420)await capture('phone-'+id);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflows at '+width);
         assert.ok(await page.evaluate(()=>{
@@ -71,6 +88,15 @@ export async function exerciseCoast(browser){
     await click('.sample-start');
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     await capture('scheduled');
+    await checkSpacing('today');
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    for(const id of ['cabinet','today']){
+      await visit(id);
+      await checkSpacing(id);
+      await page.waitForFunction(route=>document.getElementById(route).getAnimations().length===0,id);
+      await checkSpacing(id);
+    }
+    await page.emulateMedia({reducedMotion:'reduce'});
     const persisted=()=>page.evaluate(()=>localStorage.getItem('nainom.web.sample.v1'));
     const initial=await persisted();
     await click('#openWeek');

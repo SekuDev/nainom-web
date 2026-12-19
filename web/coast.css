@@ -108,8 +108,8 @@ html[data-entry=app] .shell .dc2-header .month-open{grid-column:2/4;grid-row:2;j
 [data-scene=flora]{--scenery:repeating-radial-gradient(ellipse at 109% 145%,transparent 0 13px,#eafff52b 15px,transparent 17px 27px),radial-gradient(ellipse at 80% 12%,#7ae9ac,#056b6d 49%,#082749)}
 [data-scene=aurora]{--scenery:linear-gradient(128deg,#0a113a 18%,#34206955 44%,transparent 80%),conic-gradient(from 170deg at 112% -4%,#123774,#82ffe1,#2e8292,#98aeff,#392982,#081830 25%)}
 html[data-entry=app] body #today .dc2-instrument{
- min-height:clamp(198px,56vw,300px);border-radius:29px;overflow:hidden;
- padding:clamp(20px,5vw,32px) clamp(19px,5.4vw,36px) 48px;gap:13px;
+ min-height:clamp(172px,47vw,264px);border-radius:29px;overflow:hidden;
+ padding:clamp(20px,5vw,32px) clamp(19px,5.4vw,36px);gap:13px;
  box-shadow:0 16px 27px -12px #0f356b47,inset 0 0 0 1px #ffffff1c;
 }
 #today .day-art{inset:-3px}
@@ -121,12 +121,12 @@ html[data-entry=app] body #today .dc2-instrument{
 #today .dc2-instrument .day-track-line{height:6px;background:#00163b70;box-shadow:0 0 0 1px #ffffff44}
 #today .day-track-copy{font-weight:700}
 #today #sceneButton{
- position:absolute;right:13px;top:23%;translate:0 -50%;border:1px solid #ffffff69;width:44px;height:44px;
+ position:absolute;right:13px;top:calc(50% - 22px);border:1px solid #ffffff69;width:44px;height:44px;
  display:grid;place-items:center;border-radius:50%;padding:0;background:#031c46a8;
  color:white;box-shadow:inset 0 1px 1px #ffffff54;backdrop-filter:blur(10px);
 }
 #today #sceneButton:focus-visible{outline:3px solid white}
-#today .apex-date-rail{position:relative;z-index:1;padding:6px;margin:-34px 9px 0;isolation:isolate;background:var(--fog);border:1px solid var(--rim);border-radius:23px;box-shadow:0 7px 23px #132d6514,inset 0 1px 0 #ffffff6b;backdrop-filter:blur(18px) saturate(150%)}
+#today .apex-date-rail{position:relative;z-index:1;padding:6px;margin:12px 0 0;isolation:isolate;background:var(--fog);border:1px solid var(--rim);border-radius:23px;box-shadow:0 7px 23px #132d6514,inset 0 1px 0 #ffffff6b;backdrop-filter:blur(18px) saturate(150%)}
 #today .apex-date-heading{display:none}
 #today #week{gap:1px;margin:0}
 #today #week .day{min-height:57px;gap:2px;grid-template-rows:15px 19px 6px;background:none;border-radius:17px;padding:6px 0 3px;min-width:0;font-variant-numeric:tabular-nums}
@@ -173,7 +173,7 @@ html[data-entry=app] body #cabinet #cabinetSummary{font-size:14px;line-height:1.
 html[data-entry=app] body #cabinet .collection-head button.primary{color:#05495d;background:#f5fffd;padding:8px 14px;box-shadow:inset 0 0 0 2px #ffffff82,0 4px 12px #0a214832;border-radius:24px;min-height:45px}
 #cabinet .supply-dates-link{
  background:var(--paper);display:flex;align-items:center;text-align:left;color:var(--ink);gap:12px;
- margin:-5px 9px 15px;padding:12px 15px 10px;width:calc(100% - 18px);border-radius:0 0 20px 20px;box-shadow:var(--rest);border:1px solid var(--edge);border-top:0;
+ margin:12px 0 15px;padding:12px 15px;width:100%;border-radius:20px;box-shadow:var(--rest);border:1px solid var(--edge);
 }
 .supply-dates-link>span:nth-child(2){display:grid;gap:3px;flex-grow:1}
 .supply-dates-link span:first-child{color:var(--mark)}
@@ -406,7 +406,21 @@ html[data-entry=app] :is(#releaseTour,#welcomeDialog) .milestone-art{background:
 #today #returnToday:not([hidden]){margin-top:13px;padding-block:11px;border-radius:21px}
 #toast{pointer-events:none;bottom:calc(88px + env(safe-area-inset-bottom));border-radius:20px;line-height:1.35}
 html[data-entry=app] body #today .day-art:after{background:linear-gradient(95deg,#001735b5,#03173952 50%,transparent 78%),linear-gradient(0deg,#04142fbd,transparent 44%)}
-#today .day-copy{overflow-wrap:anywhere}
+#today .day-copy{overflow-wrap:anywhere;max-width:calc(100% - 48px)}
+#today .dc2-instrument:not([data-progress=empty]) #sceneButton{top:13px}
+#today #week .day.selected:not(:focus-visible){outline:none}
+#today #week .day:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+@media(max-width:850px){
+ html[data-entry=app] body[data-route=today] .shell .dc2-header{
+  /* The two right tracks together match the 134px toolbar on every tab. */
+  --calendar-slot:110px;
+  grid-template-columns:minmax(0,1fr) 44px calc(130px - var(--calendar-slot)) var(--calendar-slot);
+  grid-template-areas:"brand help actions actions" "heading heading heading calendar";
+ }
+ html[data-entry=app] body[data-route=today] .shell .dc2-header .header-actions{grid-area:actions}
+ html[data-entry=app] body[data-route=today] .shell .dc2-header .month-open{grid-area:calendar}
+ html[data-entry=app] body[data-route=today] .shell .dc2-header .page-heading{margin-right:0;min-width:0}
+}
 html[data-entry=app] body #cabinet #smartSafetyReview p{line-height:1.52}
 html[data-entry=app] body[data-theme=night] .dc2-header .header-actions .round{background:none}
 html[data-entry=app] body #settings .account-strip #networkStatus{justify-content:flex-start}
@@ -469,4 +483,8 @@ html[data-entry=app] body #explore #smartOfflineGuide{gap:13px}
  html[data-entry=app] body :is(#records .asc-care-hub,#explore .dc2-explore-tools) button{
   display:grid;grid-template-rows:44px auto 1fr;align-items:start;row-gap:6px;padding:14px
  }
+}
+
+@media(max-width:365px){
+ html[data-entry=app] body[data-route=today] .shell .dc2-header{--calendar-slot:48px}
 }
