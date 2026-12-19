@@ -389,3 +389,24 @@ html[data-entry=app] body[data-glass=off] :is(#today .apex-date-rail,.dc2-header
  html[data-entry=app] body :is(.dc2-instrument,.journal-week,#stylePreview,.cinema-collection,.coast-strip){border:1px solid CanvasText}
  html[data-entry=app] .selected,html[data-entry=app] [aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
 }
+
+/* Carry the time-of-day artwork into the introduction and install pages. */
+html[data-entry=landing] #cinemaGate .cinema-atmosphere{background:linear-gradient(#031126bf,#04172c88 55%,#021027cc),url(./bay-night.webp) 67% center/cover}
+html[data-entry=landing] #cinemaGate .cinema-halo{opacity:.5}
+html[data-entry=landing] #cinemaYes,html[data-entry=landing] #cinemaAgain{background:linear-gradient(135deg,#f9feff,#c6e7ff);color:#06204e}
+html[data-entry=landing] #experience{background:linear-gradient(#061939b3,#133b6a21 35%,#07225366 78%,#061939cf),url(./bay-day.webp) 74% center/cover}
+html[data-entry=landing] #experience .device{background:linear-gradient(150deg,#fffffffc,#eaf5ffe8);backdrop-filter:blur(16px);border-color:#f3fbffaf}
+html[data-entry=landing] #experience .device h2{font:700 clamp(23px,6.2vw,28px)/1.16 var(--title-face);letter-spacing:-.05em}
+html[data-entry=landing] #experience .gauge .arc{stroke:#1a63d9}
+html[data-entry=landing] .hero .cta,html[data-entry=landing] #install .cta{background:linear-gradient(160deg,#286be7,#113ca0);color:white}
+html[data-entry=landing] #landingHeader .brand img{border-radius:11px}
+html[data-entry=app] :is(#releaseTour,#welcomeDialog) .milestone-art{background:linear-gradient(135deg,#102d633b,#0a286480),url(./bay-dawn.webp) 60% 56%/cover}
+#today #returnToday:not([hidden]){margin-top:13px;padding-block:11px;border-radius:21px}
+#toast{pointer-events:none;bottom:calc(88px + env(safe-area-inset-bottom));border-radius:20px;line-height:1.35}
+html[data-entry=app] body #today .day-art:after{background:linear-gradient(95deg,#001735b5,#03173952 50%,transparent 78%),linear-gradient(0deg,#04142fbd,transparent 44%)}
+#today #sceneButton{right:13px;top:23%;transform:translateY(-50%);background:#031c46a8}
+#today .day-copy{overflow-wrap:anywhere}
+html[data-entry=app] body #cabinet #smartSafetyReview p{line-height:1.52}
+html[data-entry=app] body[data-theme=night] .dc2-header .header-actions .round{background:none}
+html[data-entry=app] body #settings .account-strip #networkStatus{justify-content:flex-start}
+@media(min-width:851px){#toast{bottom:26px}}

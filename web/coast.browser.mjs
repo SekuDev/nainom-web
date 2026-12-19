@@ -36,6 +36,8 @@ export async function exerciseCoast(browser){
     await click('#pageHelp');await capture('help');await $('#howSheet .help-path').first().click();
     assert.equal(await $('#weekRows details').count(),7);
     await close('weekSheet');
+    await $('#week .day').first().click();
+    await click('#returnToday');assert.ok(await $('#returnToday').isHidden());
     await click('.sample-start');
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     await capture('scheduled');
