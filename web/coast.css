@@ -113,7 +113,6 @@ html[data-entry=app] body #today .dc2-instrument{
  box-shadow:0 16px 27px -12px #0f356b47,inset 0 0 0 1px #ffffff1c;
 }
 #today .day-art{inset:-3px}
-#today .day-art:after{background:linear-gradient(90deg,#04183495,#041d4240 45%,transparent 72%),linear-gradient(0deg,#031b41b3,transparent 41%)}
 #today :is(.day-copy,.day-track){text-shadow:0 2px 12px #051b4899}
 #today .dc2-instrument[data-progress=empty] :is(#ascGreeting,#selectedDay){font-size:clamp(32px,11.6cqi,55px);line-height:1.02;letter-spacing:-.04em}
 #today .dc2-instrument[data-progress=empty] #stageText{font:550 14px/1.35 var(--body-face);margin:10px 0 0;max-width:none}
@@ -122,8 +121,8 @@ html[data-entry=app] body #today .dc2-instrument{
 #today .dc2-instrument .day-track-line{height:6px;background:#00163b70;box-shadow:0 0 0 1px #ffffff44}
 #today .day-track-copy{font-weight:700}
 #today #sceneButton{
- position:absolute;right:13px;top:13px;border:1px solid #ffffff69;width:44px;height:44px;
- display:grid;place-items:center;border-radius:50%;padding:0;background:#0a26526e;
+ position:absolute;right:13px;top:23%;translate:0 -50%;border:1px solid #ffffff69;width:44px;height:44px;
+ display:grid;place-items:center;border-radius:50%;padding:0;background:#031c46a8;
  color:white;box-shadow:inset 0 1px 1px #ffffff54;backdrop-filter:blur(10px);
 }
 #today #sceneButton:focus-visible{outline:3px solid white}
@@ -211,9 +210,9 @@ html[data-entry=app] #records .journal-week{
 #records .journal-week[data-empty=true] .journal-week-head{padding-right:68px;min-height:66px}
 html[data-entry=app] body #records .journal-week #rangeTitle{font:700 24px/1.18 var(--title-face);color:white}
 #records .journal-week #rangeDates{font-size:13px;margin:7px 0 0;color:#eef5ff;font-weight:550}
-#records .journal-week .week-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#records .journal-week .week-bars{display:grid;gap:clamp(3px,1vw,7px);grid-template-columns:repeat(7,minmax(0,1fr))}
 html[data-entry=app] body #records #weekBars .week-col{grid-template-rows:auto 56px 17px 24px;padding:5px 1px;gap:5px;border-radius:16px;position:relative;align-items:center}
-html[data-entry=app] body #records .journal-week[data-empty=true] #weekBars button.week-col{grid-template-rows:18px 25px;min-height:65px;background:#bddaff1a;border:1px solid #ffffff26}
+html[data-entry=app] body #records .journal-week[data-empty=true] #weekBars button.week-col{grid-template-rows:18px 23px;min-height:60px;justify-items:center;background:#bddaff1a;border:1px solid #ffffff26}
 html[data-entry=app] body #records .journal-week[data-empty=true] #weekBars :is(.week-total,.week-track){display:none}
 #records #weekBars button .week-number{font-size:15px;line-height:1.3;color:white;letter-spacing:-.03em}
 #records #weekBars .week-col.has-note:after{position:absolute;content:"";width:5px;height:5px;background:#ffe0a2;bottom:2px;left:calc(50% - 2px);border-radius:50%}
@@ -232,7 +231,7 @@ html[data-entry=app] #records .asc-care-hub button,html[data-entry=app] #explore
  background:linear-gradient(142deg,var(--paper),color-mix(in srgb,var(--stage) 55%,var(--paper)));
  border:1px solid var(--rim);border-radius:22px;padding:14px;gap:5px 11px;
 }
-html[data-entry=app] body #records .asc-care-hub button .hub-icon,html[data-entry=app] body #explore .dc2-explore-tools button .hub-icon{--size:48px;background:none}
+html[data-entry=app] body #records .asc-care-hub button .hub-icon,html[data-entry=app] body #explore .dc2-explore-tools button .hub-icon{--size:44px;background:none;margin:0;justify-self:start}
 #records .history .note-actions{display:flex;flex-wrap:wrap;gap:6px}
 #records .note-actions button{min-height:44px;font-weight:700;font-size:14px}
 #records .note-actions [data-do=edit-note]{background:var(--stage);color:var(--accent)}
@@ -247,6 +246,7 @@ html[data-entry=app] body #records .asc-care-hub button .hub-icon,html[data-entr
 }
 @media(max-width:380px){
  html[data-entry=app] body :is(#records .asc-care-hub,#explore .dc2-explore-tools) button{grid-template-columns:44px minmax(0,1fr)}
+ html[data-entry=app] body :is(#records .asc-care-hub,#explore .dc2-explore-tools) .hub-icon{grid-row:1/3;align-self:center}
  html[data-entry=app] body #records .asc-care-hub button .hub-icon,html[data-entry=app] body #explore .dc2-explore-tools button .hub-icon{--size:44px}
  #records #weekBars .week-col small{font-size:11px}
 }
@@ -262,7 +262,7 @@ html[data-entry=app] body #explore #smartOfflineGuide .medicine-guide-actions bu
 #explore .medicine-guide-actions #openLens:before{--row:50%}
 #explore #smartOfflineGuide .medicine-guide-actions button span{min-width:0;overflow-wrap:normal}
 #explore #smartOfflineGuide .medicine-guide-actions #openLens{background:linear-gradient(120deg,#145882,#12295b);color:white}
-#smartOfflineGuide .guide-views{margin:14px 0 10px;border-radius:18px;background:var(--dc-recess);padding:4px}
+#smartOfflineGuide .guide-views{margin:0;border-radius:18px;background:var(--dc-recess);padding:4px}
 #smartOfflineGuide .guide-views button{background:none;padding:8px 4px;font-size:14px}
 #smartOfflineGuide .guide-views button[aria-pressed=true]{background:var(--paper);box-shadow:0 2px 7px #0b285819;color:var(--accent)}
 .guide-views #pinnedGuide svg{flex:none;width:17px}
@@ -277,8 +277,10 @@ html[data-entry=app] body #explore #smartOfflineGuide #guideList .directory-line
 #smartOfflineGuide #guideList .directory-line button.save-guide{display:grid;place-items:center;width:44px;height:44px;padding:0;border:none;background:none;box-shadow:none;color:var(--soft);border-radius:14px;flex:none}
 #smartOfflineGuide #guideList .directory-line button.save-guide[aria-pressed=true]{color:var(--accent);background:var(--stage)}
 #smartOfflineGuide .save-guide[aria-pressed=true] svg{fill:currentColor}
-@media(max-width:410px){
+@media(max-width:480px){
  html[data-entry=app] body #explore #smartOfflineGuide .medicine-guide-actions button{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;font-size:13px}
+}
+@media(max-width:399px){
  html[data-entry=app] body #explore #smartOfflineGuide .online-head{grid-template-columns:49px minmax(0,1fr);gap:4px 10px}
  #smartOfflineGuide>.online-head:before{--size:49px;grid-row:1/3}
  #smartOfflineGuide .online-head .source-tag{grid-column:2;justify-self:start}
@@ -404,7 +406,6 @@ html[data-entry=app] :is(#releaseTour,#welcomeDialog) .milestone-art{background:
 #today #returnToday:not([hidden]){margin-top:13px;padding-block:11px;border-radius:21px}
 #toast{pointer-events:none;bottom:calc(88px + env(safe-area-inset-bottom));border-radius:20px;line-height:1.35}
 html[data-entry=app] body #today .day-art:after{background:linear-gradient(95deg,#001735b5,#03173952 50%,transparent 78%),linear-gradient(0deg,#04142fbd,transparent 44%)}
-#today #sceneButton{right:13px;top:23%;transform:translateY(-50%);background:#031c46a8}
 #today .day-copy{overflow-wrap:anywhere}
 html[data-entry=app] body #cabinet #smartSafetyReview p{line-height:1.52}
 html[data-entry=app] body[data-theme=night] .dc2-header .header-actions .round{background:none}
@@ -426,4 +427,46 @@ html[data-entry=app] body[data-reading=large] :is(.coast-sheet small,.coast-shee
 @media(max-width:359px){
  #ascSearch .apex-search-tabs{display:flex;flex-wrap:wrap}
  #ascSearch .apex-search-tabs button{flex:1 0 30%;font-size:13px}
+}
+
+/* Reserve the bottom edge of the viewport for navigation, including when
+   the browser scrolls an input or keyboard focus into view. */
+.dock-base{display:none}
+@media screen and (max-width:850px){
+ html[data-entry=app]{scroll-padding-block:12px calc(100px + env(safe-area-inset-bottom))}
+ html[data-entry=app] .dock-base{
+  display:block;position:fixed;inset:auto 0 0;z-index:4;pointer-events:none;
+  height:calc(96px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,var(--bg) 19px,var(--bg));
+ }
+}
+#cabinet .cabinet-result[hidden],#cabinet #cabinetList:empty{display:none}
+html[data-entry=app] #cabinet .asc-cabinet-tools .collection-select{
+ padding:0;border:0;box-shadow:none;background:none;height:100%
+}
+html[data-entry=app] #cabinet .collection-select #ascGroupFilter{
+ padding-inline:11px 28px;border:1px solid var(--edge);border-radius:17px;
+ background:var(--paper);height:100%;color:var(--ink)
+}
+#cabinet .collection-select svg{right:10px}
+#cabinet .supply-dates-link>span:nth-child(2){min-width:0}
+#cabinet .supply-dates-link>span:first-child{display:grid;place-items:center;flex:none}
+#records .week-shift.at-latest :is(#weekNewer,#weekCurrent){display:none}
+#records .week-shift.at-latest #weekOlder{flex:1}
+#records .week-shift:not(.at-latest) #weekOlder span{display:none}
+#records .week-shift.at-latest #weekOlder svg{width:18px}
+#records .week-shift button{line-height:1.3}
+html[data-entry=app] body #explore #smartOfflineGuide{gap:13px}
+#explore #smartOfflineGuide .guide-results-head{margin:0}
+#explore #smartOfflineGuide .guide-views button{min-height:44px}
+#explore #smartOfflineGuide .medicine-guide-actions button{line-height:1.3}
+@media(min-width:366px) and (max-width:480px){
+ html[data-entry=app] body #explore #smartOfflineGuide .medicine-guide-actions button{padding:9px 3px;gap:5px}
+ #explore .medicine-guide-actions button:before{--size:36px}
+ html[data-entry=app] #explore #smartOfflineGuide .medicine-guide-actions .lens-launch strong{font-size:inherit}
+}
+@media(min-width:381px) and (max-width:639px){
+ html[data-entry=app] body :is(#records .asc-care-hub,#explore .dc2-explore-tools) button{
+  display:grid;grid-template-rows:44px auto 1fr;align-items:start;row-gap:6px;padding:14px
+ }
 }

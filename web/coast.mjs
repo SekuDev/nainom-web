@@ -34,12 +34,13 @@ export function journalWeek(state,end,visit,clock) {
   const taken=days.reduce((n,d)=>n+d.taken,0),notes=days.reduce((n,d)=>n+d.notes,0);
   $('#rangeTitle').textContent=end===dayKey()?'Last 7 days':'Earlier week';
   $('#rangeDates').textContent=period(days[0].day,end);
-  $('#journalCount').textContent=qty(notes,'note')+' · '+qty(taken,'dose record');
+  $('#journalCount').textContent=notes||taken?qty(notes,'note')+' · '+qty(taken,'dose record'):'No notes or doses recorded';
   $('.journal-week').dataset.empty=String(!total);
   $('#weekRatio').textContent=total?taken+'/'+total:'';
   $('#weekSummary').textContent=total?taken+' of '+total+' scheduled doses marked taken. A blank record does not prove a missed dose.':'No doses scheduled. Select a date to open its schedule.';
   $('#weekOlder').disabled=dayNumber(end)-dayNumber(firstDay)<13;
   $('#weekCurrent').disabled=$('#weekNewer').disabled=end>=dayKey();
+  $('#weekOlder').closest('.week-shift').classList.toggle('at-latest',end>=dayKey());
   $('#weekBars').replaceChildren(...days.map(d=>{
     const col=action('',()=>visit(d.day),'week-col');
     col.dataset.weekDate=d.day;

@@ -21,6 +21,36 @@ export async function exerciseCoast(browser){
     const ready=async()=>page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');
     await page.goto('http://127.0.0.1:8080/app');await ready();
     await capture('today');
+    // Check the in-between phone sizes as well as the standard devices.
+    for(const width of [380,412,420,481]){
+      await page.setViewportSize({width,height:866});
+      for(const id of ['today','cabinet','records','explore','settings']){
+        await visit(id);
+        await page.evaluate(()=>document.fonts.ready);
+        if(width===420)await capture('phone-'+id);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflows at '+width);
+        assert.ok(await page.evaluate(()=>{
+          const dock=document.querySelector('#dock').getBoundingClientRect();
+          return parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)>=innerHeight-dock.top;
+        }),'Reserve room for the floating navigation');
+        if(id==='cabinet'){
+          assert.ok(await $('.cabinet-result').isHidden());
+          await $('#search').fill('No match');
+          assert.ok(await $('.cabinet-result').isVisible());
+          await click('#quickReset');
+        }
+        if(id==='records'){
+          assert.ok(await $('#weekNewer').isHidden());
+          await click('#weekOlder');await click('#weekCurrent');
+        }
+        if(id==='explore'){
+          const heights=await $('.medicine-guide-actions button').evaluateAll(nodes=>nodes.map(n=>n.offsetHeight));
+          assert.equal(heights[0],heights[1]);
+        }
+      }
+    }
+    await page.setViewportSize({width:390,height:844});
+    await visit('today');
     for(const id of ['cabinet','records','explore','settings']){
       await visit(id);await capture(id);
       await click('#pageHelp');await $('#howSheet').waitFor();
