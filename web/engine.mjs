@@ -11,7 +11,35 @@ export function progressForSlots(slots,logs,day){let taken=0;for(const m of slot
 export function progress(meds,logs,day){return progressForSlots(schedule(meds,day),logs,day)}
 export function recordedDays(logs){const days=new Set();for(const key of Object.keys(logs)){const i=key.indexOf('|');if(i===10)days.add(key.slice(0,i))}return days}
 
-export function validStock(s){return !!s&&[s.remaining,s.threshold].every(n=>Number.isInteger(n)&&n>=0&&n<=100000)&&['refill','expiry'].every(k=>s[k]==null||s[k]===''||typeof s[k]==='string'&&Number.isFinite(dayNumber(s[k])))}
+export function validStock(s){return !!s&&(s.perDose===undefined||Number.isInteger(s.perDose)&&s.perDose>=0&&s.perDose<=100000)&&(s.countId===undefined||typeof s.countId==='string'&&/^[a-zA-Z0-9-]{1,100}$/.test(s.countId))&&[s.remaining,s.threshold].every(n=>Number.isInteger(n)&&n>=0&&n<=100000)&&['refill','expiry'].every(k=>s[k]==null||s[k]===''||typeof s[k]==='string'&&Number.isFinite(dayNumber(s[k])))}
+// Follow schedule edits only within this medicine's chain. Stock moves to the new version.
+export function trackedStock(meds,slotId){
+ let med=meds.find(m=>m.id===slotId.split('@')[0]);
+ const visited=new Set();
+ while(med&&!visited.has(med.id)){
+  if(validStock(med.stock))return med.stock;
+  visited.add(med.id);
+  med=meds.find(m=>m.previousId===med.id);
+ }
+ return null;
+}
+
+// Keep the exact change with its dose. A new physical count supersedes prior adjustments.
+export function adjustDoseStock(stock,log,undo,today,newId){
+ if(!validStock(stock))return null;
+ if(undo){
+  if(!log.stockCountId||log.stockCountId!==stock.countId||!Number.isInteger(log.stockUsed)||log.stockUsed<=0||log.stockUsed>100000-stock.remaining)return null;
+  stock.remaining+=log.stockUsed;
+ }else{
+  if(log.day!==today||log.stockCountId||stock.perDose===0)return null;
+  stock.countId??=newId();
+  log.stockCountId=stock.countId;
+  log.stockUsed=Math.min(stock.remaining,stock.perDose??1);
+  stock.remaining-=log.stockUsed;
+ }
+ return stock.remaining;
+}
+
 export function stockLevel(s){return !validStock(s)?'unknown':s.remaining===0?'empty':s.remaining<=s.threshold?'low':'ok'}
 export function weeklyRecords(meds,logs,end){return Array.from({length:7},(_,i)=>{const day=shift(end,i-6);return {day,...progress(meds,logs,day)}})}
 
