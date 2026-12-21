@@ -11,7 +11,7 @@ test('date scoped journal and empty progress',()=>{const day=m.start,logs={[logK
 test('timeline sorting',()=>{assert.deepEqual(schedule([m,{...m,id:'early',time:'06:00'}],m.start).map(x=>x.id),['early','sample'])});
 
 import {validStock,stockLevel,weeklyRecords} from './engine.mjs';
-test('stock is counted only and validates whole nonnegative quantities',()=>{assert.equal(stockLevel({remaining:0,threshold:0}),'empty');assert.equal(stockLevel({remaining:5,threshold:5}),'low');assert.equal(stockLevel({remaining:6,threshold:5}),'ok');assert.equal(stockLevel({remaining:-1,threshold:5}),'unknown');assert.equal(validStock({remaining:1.2,threshold:5}),false);assert.equal(stockLevel(null),'unknown')});
+test('stock validates whole nonnegative quantities',()=>{assert.equal(stockLevel({remaining:0,threshold:0}),'empty');assert.equal(stockLevel({remaining:5,threshold:5}),'low');assert.equal(stockLevel({remaining:6,threshold:5}),'ok');assert.equal(stockLevel({remaining:-1,threshold:5}),'unknown');assert.equal(validStock({remaining:1.2,threshold:5}),false);assert.equal(stockLevel(null),'unknown')});
 test('weekly records include seven dates without treating missing logs as missed doses',()=>{const m={id:'a',name:'Sample',dose:'1 sample unit',time:'08:00',start:'2026-12-10',interval:1};const rows=weeklyRecords([m],{'2026-12-12|a':{}},'2026-12-13');assert.equal(rows.length,7);assert.equal(rows.reduce((n,x)=>n+x.total,0),4);assert.equal(rows.reduce((n,x)=>n+x.taken,0),1)});
 
 import {repeatLabel,upcomingDates,stockDates} from './engine.mjs';
@@ -34,3 +34,33 @@ import {progressForSlots,recordedDays} from './engine.mjs';
 test('single schedule pass produces identical progress and indexed recorded days',()=>{const meds=[{...m,interval:1,extraTimes:['13:00','20:00']}],logs={[logKey(m.start,'sample')]:{},[logKey(m.start,'sample@20:00')]:{},[logKey(shift(m.start,1),'sample')]:{}};assert.deepEqual(progressForSlots(schedule(meds,m.start),logs,m.start),progress(meds,logs,m.start));assert.deepEqual([...recordedDays(logs)],[m.start,shift(m.start,1)]);assert.equal(progressForSlots(schedule(meds,m.start),logs,m.start).taken,2)});
 
 test('custom day intervals are bounded and remain anchored to the entered start',()=>{const custom={...m,interval:90};assert.equal(validate(custom),true);assert.equal(validate({...custom,interval:91}),false);assert.equal(validate({...custom,interval:1.5}),false);assert.deepEqual(upcomingDates(custom,custom.start),[custom.start,shift(custom.start,90),shift(custom.start,180)]);assert.equal(scheduled(custom,shift(custom.start,89)),false);assert.equal(scheduled(custom,shift(custom.start,90)),true)});
+
+import {trackedStock,adjustDoseStock} from './engine.mjs';
+test('stock follows a scheduled time across versions, with exact undo after a partial or zero deduction',()=>{
+ const stock={remaining:3,threshold:1,perDose:2},meds=[{id:'a'},{id:'b',previousId:'a',stock}];
+ assert.equal(trackedStock(meds,'a@12:00'),stock);
+ const day='2026-12-21',a={day},b={day},c={day};
+ const apply=(log,undo=false)=>adjustDoseStock(stock,log,undo,day,()=> 'count1');
+ assert.equal(apply(a),1);
+ assert.equal(stockLevel(stock),'low');
+ assert.equal(apply(a),null);
+ assert.equal(apply(b),0);
+ assert.equal(apply(c),0);
+ assert.equal(apply(c,true),null);
+ assert.equal(apply(b,true),1);
+ stock.perDose=1;
+ assert.equal(apply(a,true),3);
+});
+test('manual stock, previous dates, legacy logs and recounts stay independent',()=>{
+ const stock={remaining:8,threshold:2},log={day:'2026-12-20'};
+ const apply=(l,undo=false)=>adjustDoseStock(stock,l,undo,'2026-12-20',()=> 'baseline');
+ assert.equal(apply({day:'2026-12-19'}),null);
+ assert.equal(apply({...log},true),null);
+ assert.equal(apply(log),7);
+ stock.countId='recount';stock.remaining=20;
+ assert.equal(apply(log,true),null);
+ stock.perDose=0;
+ assert.equal(apply({day:log.day}),null);
+ assert.equal(stock.remaining,20);
+ assert.equal(validStock({...stock,perDose:-1}),false);
+});

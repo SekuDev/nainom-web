@@ -539,3 +539,9 @@ html[data-entry=app] body:not([data-glass=off]) #dock .dock-lens:before{
  }
  html[data-entry=app] body[data-glass=off] #dock .nav[aria-current=page]{background:var(--deep);box-shadow:none}
 }
+
+#cabinet .today-doses{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-block:10px;font-size:.875rem}
+#cabinet .today-doses strong{margin-right:2px}
+:is(#today,#cabinet) .dose-status{display:inline-block;max-width:100%;border-radius:12px;padding:4px 9px;background:var(--stage);color:var(--ink);line-height:1.4;font-size:.85rem;font-weight:700}
+:is(#today,#cabinet) .dose-status.recorded{background:color-mix(in srgb,var(--green) 13%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 35%,transparent)}
+#today .dose-copy .dose-status{display:table;margin-top:6px}

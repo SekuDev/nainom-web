@@ -1,3 +1,4 @@
+import {exerciseTaken} from './taken.browser.mjs';
 import {exerciseCoast} from './coast.browser.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
@@ -6,6 +7,7 @@ import {mkdir,readFile} from 'node:fs/promises';
 await mkdir('artifacts',{recursive:true});
 const browser=await chromium.launch({headless:true});
 try {
+ await exerciseTaken(browser);
  await exerciseCoast(browser);
  for(const width of [320,390,768,1280]){
   const context=await browser.newContext({viewport:{width,height:844},reducedMotion:width===390||width===1280?'no-preference':'reduce'});
@@ -107,7 +109,12 @@ const accent=await page.locator('.ely-header-accent').evaluate(el=>{const r=el.g
   await page.locator('#kapAction').click();await page.locator('#records').waitFor();assert.equal(await page.locator('#weekBars .week-col').count(),7);
   await page.locator(nav+' [data-nav=today]').click();await page.locator('#today').waitFor();
   assert.ok(Number(await page.locator('#total').textContent())>=2);
-  assert.equal(await page.locator('#timeline [data-do=take]').evaluateAll(bs=>bs.some(b=>b.dataset.id===document.querySelector('#nextDoseMark').dataset.id)),false);await page.locator('#nextDoseMark').evaluate(b=>{b.click();b.click()});assert.equal(await page.locator('#taken').textContent(),'1');assert.equal(await page.locator('.home-summary').getAttribute('data-progress'),'active');
+  assert.equal(await page.locator('#timeline [data-do=take]').evaluateAll(bs=>bs.some(b=>b.dataset.id===document.querySelector('#nextDoseMark').dataset.id)),false);await page.locator('#nextDoseMark').evaluate(b=>{b.click();b.click()});
+  await page.locator('#careConfirm').waitFor();
+  assert.ok((await page.locator('#careConfirmSubject').textContent()).includes((await page.locator('#nextDoseTime').textContent()).split(' · ')[0]));
+  await page.locator('#careConfirmCancel').click();
+  assert.equal(await page.locator('#timeline .dose-status.recorded').count(),1);
+  assert.equal(await page.locator('#taken').textContent(),'1');assert.equal(await page.locator('.home-summary').getAttribute('data-progress'),'active');
   await page.locator('#openScheduleTools').click();await page.locator('[data-filter=taken]').click();assert.equal(await page.locator('#timeline .dose').count(),1);
   assert.ok(await page.locator('#timeline').evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('.apex-date-rail'))&Node.DOCUMENT_POSITION_PRECEDING)),'choose a day before reading its doses');await page.locator('#timeline [data-do=take]').click();await page.locator('#careConfirm').waitFor();assert.match(await page.locator('#careConfirmBody').textContent(),/have not taken it/);assert.equal(await page.locator('#taken').textContent(),'1');await page.locator('#careConfirmCancel').click();assert.equal(await page.locator('#taken').textContent(),'1');await page.locator('#timeline [data-do=take]').click();await page.locator('#careConfirmAccept').click();assert.equal(await page.locator('#taken').textContent(),'0');
   await page.locator('[data-filter=all]').click();await page.locator('#openScheduleTools').click();
