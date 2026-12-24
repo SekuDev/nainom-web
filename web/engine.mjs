@@ -25,18 +25,30 @@ export function trackedStock(meds,slotId){
 }
 
 // Keep the exact change with its dose. A new physical count supersedes prior adjustments.
-export function adjustDoseStock(stock,log,undo,today,newId){
- if(!validStock(stock))return null;
+export function doseStockDelta(stock,log,undo,today){
+ if(!validStock(stock)||!log||!Number.isFinite(dayNumber(log.day))||
+    !Number.isFinite(dayNumber(today))||log.day>today)return null;
  if(undo){
-  if(!log.stockCountId||log.stockCountId!==stock.countId||!Number.isInteger(log.stockUsed)||log.stockUsed<=0||log.stockUsed>100000-stock.remaining)return null;
-  stock.remaining+=log.stockUsed;
+  if(!log.stockCountId||log.stockCountId!==stock.countId||!Number.isInteger(log.stockUsed)||
+     log.stockUsed<=0||log.stockUsed>100000-stock.remaining)return null;
+  return log.stockUsed;
+ }
+ if(log.stockCountId||stock.perDose===0)return null;
+ return -Math.min(stock.remaining,stock.perDose??1);
+}
+export function adjustDoseStock(stock,log,undo,today,newId){
+ const delta=doseStockDelta(stock,log,undo,today);
+ if(delta===null)return null;
+ if(undo){
+  // Consume this adjustment only once, even if a stale callback runs again.
+  delete log.stockUsed;
+  delete log.stockCountId;
  }else{
-  if(log.day!==today||log.stockCountId||stock.perDose===0)return null;
   stock.countId??=newId();
   log.stockCountId=stock.countId;
-  log.stockUsed=Math.min(stock.remaining,stock.perDose??1);
-  stock.remaining-=log.stockUsed;
+  log.stockUsed=Math.abs(delta);
  }
+ stock.remaining+=delta;
  return stock.remaining;
 }
 

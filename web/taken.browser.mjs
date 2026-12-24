@@ -42,6 +42,34 @@ export async function exerciseTaken(browser){
   assert.equal(await p.textContent('.stock-line strong'),'2 units remaining');
   assert.equal(await p.getAttribute('.stock-line','data-level'),'ok');
   assert.deepEqual(await p.locator('.today-doses .dose-status:not(.recorded)').allTextContents(),['12:00 PM · Unmarked']);
+  // Backdate an extra time. Check cancellation, a reload, exact undo and a physical recount.
+  await tab('today');
+  const yesterday=()=>p.locator('#week .day').nth(2).tap();
+  const noon=()=>p.tap('#timeline [data-id="example@12:00"]');
+  const stored=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('nainom.web.sample.v1')));
+  const count=async()=> (await stored()).meds[0].stock.remaining;
+  await yesterday();
+  assert.ok(await p.isVisible('#logCaution'));
+  await noon();
+  assert.match(await p.textContent('#lateStockPreview'),/from 2 to 0/);
+  await p.screenshot({path:'artifacts/late-stock.png'});
+  await p.tap('#careConfirmCancel');
+  assert.equal(await count(),2);
+  await noon();await p.tap('#careConfirmAccept');
+  assert.equal(await count(),0);
+  assert.equal(await p.textContent('#taken'),'1');
+  await p.reload();await ready();await tab('cabinet');
+  assert.equal(await p.textContent('.stock-line strong'),'0 units remaining');
+  await tab('today');
+  if(await p.isHidden('#returnToday'))await yesterday();
+  await noon();assert.ok(await p.isHidden('#lateStockChoice'));
+  await p.tap('#careConfirmAccept');
+  assert.equal(await count(),2);
+  await noon();await p.uncheck('#lateStockDeduct');await p.tap('#careConfirmAccept');
+  assert.equal(await count(),2);
+  assert.equal(await p.textContent('#taken'),'1');
+  await noon();await p.tap('#careConfirmAccept');
+  assert.equal(await count(),2);
   assert.deepEqual(errors,[]);
  }finally{await context.close()}
 }

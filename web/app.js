@@ -3,7 +3,7 @@ import {setupCoast,journalWeek} from './coast.mjs';
 import {setupCalendar,inRange} from './calendar.mjs';
 import {alignLens,initLens,createSensory} from './feedback.mjs';
 import {motionAllowed,animateSafe,routeMotion,feedbackMotion,initVisualMotion,cancelVisualMotion,FLOW_TIMING} from './motion.mjs';
-import {trackedStock,adjustDoseStock,dayKey,shift,logKey,schedule,validate,progress,validStock,stockLevel,weeklyRecords,repeatLabel,upcomingDates,stockDates,rollDate,dayNumber,doseTimes,hasScheduleRecords,supplyOverview,scheduleEnded,progressForSlots,recordedDays} from './engine.mjs';
+import {doseStockDelta,trackedStock,adjustDoseStock,dayKey,shift,logKey,schedule,validate,progress,validStock,stockLevel,weeklyRecords,repeatLabel,upcomingDates,stockDates,rollDate,dayNumber,doseTimes,hasScheduleRecords,supplyOverview,scheduleEnded,progressForSlots,recordedDays} from './engine.mjs';
 import {encryptBackup,decryptBackup,validateBackup,canAppendRecord} from './backup.mjs';
 import {isVault,createVault,unlockVault,sealVault} from './vault.mjs';
 import {freshAscension,readAscension,validPackageEntries,cabinetMatches,validateSafetyProfile} from './ascension-data.mjs';
@@ -30,7 +30,12 @@ window.addEventListener('storage',event=>{if((event.key===STORE||event.key===nul
 paintStorageStatus();
 function change(msg){const saved=save();render();const confirmed=ok=>{if(ok&&msg){notify(msg);document.dispatchEvent(new CustomEvent('nainom:confirm'))}};if(typeof saved==='boolean')confirmed(saved);else saved.then(confirmed)}
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
-function showCareConfirm({title,subject,body,cancel='Cancel',accept='Confirm',run}){const d=$('#careConfirm');if(d.open)return;$('#careConfirmTitle').textContent=title;$('#careConfirmSubject').textContent=subject;$('#careConfirmBody').textContent=body;$('#careConfirmCancel').textContent=cancel;$('#careConfirmAccept').textContent=accept;let action=run;const yes=$('#careConfirmAccept');yes.onclick=()=>{const fn=action;action=null;d.close();if(fn)fn()};$('#careConfirmCancel').onclick=()=>{action=null;d.close()};d.onclose=()=>{if(!d.open){action=null;yes.onclick=null;$('#careConfirmSubject').textContent='';$('#careConfirmBody').textContent=''}};d.oncancel=()=>{action=null;yes.onclick=null};d.showModal();$('#careConfirmCancel').focus({preventScroll:true})}
+function showCareConfirm({title,subject,body,cancel='Cancel',accept='Confirm',run,stockPreview=''}){const d=$('#careConfirm');if(d.open)return;
+ const choice=$('#lateStockChoice'),deduct=$('#lateStockDeduct');
+ choice.hidden=!stockPreview;
+ deduct.checked=!!stockPreview;
+ $('#lateStockPreview').textContent=stockPreview;
+ $('#careConfirmTitle').textContent=title;$('#careConfirmSubject').textContent=subject;$('#careConfirmBody').textContent=body;$('#careConfirmCancel').textContent=cancel;$('#careConfirmAccept').textContent=accept;let action=run;const yes=$('#careConfirmAccept');yes.onclick=()=>{const fn=action;action=null;const adjust=!stockPreview||deduct.checked;d.close();if(fn)fn(adjust)};$('#careConfirmCancel').onclick=()=>{action=null;d.close()};d.onclose=()=>{if(!d.open){action=null;yes.onclick=null;choice.hidden=true;$('#lateStockPreview').textContent='';$('#careConfirmSubject').textContent='';$('#careConfirmBody').textContent=''}};d.oncancel=()=>{action=null;yes.onclick=null};d.showModal();$('#careConfirmCancel').focus({preventScroll:true})}
 function mayChangeCare(){return !clearBusy&&!vaultBusy&&!backupBusy&&!storageIssue&&!(vaultEnvelope&&!vaultSession)}
 function mayDeleteSchedule(m){return !!m&&!hasScheduleRecords(state.logs,m.id)&&!m.previousId&&!state.meds.some(x=>x.previousId===m.id)}
 function button(label,action,id){const b=node('button','',label);b.type='button';b.dataset.do=action;if(id)b.dataset.id=id;return b}
@@ -97,13 +102,21 @@ function visitDate(key) {
 }
 setupCalendar({getDate:()=>date,getState:()=>state,visit:visitDate});
 function handleDose(button,id){
- const day=date;
- if(day>dayKey()||$('#careConfirm').open)return;
+ const day=date,openedOn=dayKey();
+ if(day>openedOn||$('#careConfirm').open)return;
  const slot=schedule(state.meds,day).find(item=>item.id===id);
  if(!slot)return;
  const key=logKey(day,id),previous=state.logs[key];
  const subject=slot.name+' · '+slot.dose+' · '+timeText(slot.time)+' · '+day;
- function commit(){
+ const stock=trackedStock(state.meds,id),late=day<openedOn;
+ const delta=doseStockDelta(stock,previous||{day},!!previous,openedOn);
+ const before=stock?.remaining,countId=stock?.countId;
+ function commit(adjust=true){
+  const live=trackedStock(state.meds,id);
+  if(dayKey()!==openedOn||live!==stock||live?.remaining!==before||live?.countId!==countId||
+     doseStockDelta(live,previous||{day},!!previous,openedOn)!==delta){
+   render();notify('The date or stock changed. Review the entry again.');return;
+  }
   const current=schedule(state.meds,day).find(item=>item.id===id);
   if(!mayChangeCare()||state.logs[key]!==previous||date!==day||
      !current||current.name!==slot.name||current.dose!==slot.dose||current.time!==slot.time){
@@ -116,16 +129,25 @@ function handleDose(button,id){
    // The same button can immediately represent a different scheduled dose.
    if(button.id==='nextDoseMark')nextDoseGuardUntil=performance.now()+650;
   }
-  const remaining=adjustDoseStock(trackedStock(state.meds,id),previous||state.logs[key],!!previous,dayKey(),uid);
-  change((previous?'Record undone':'Marked taken')+' · '+timeText(slot.time)+(remaining===null?'':' · '+remaining+' left'));
+  const remaining=adjust?adjustDoseStock(stock,previous||state.logs[key],!!previous,openedOn,uid):null;
+  change((previous?'Record undone':'Marked taken')+' · '+timeText(slot.time)+(remaining===null?(stock?' · Stock unchanged':''):' · '+remaining+' left'));
   feedbackMotion($('.day-metric'),previous?'undo':'confirm');
  }
  if(previous){
-  showCareConfirm({title:'Undo dose record?',subject,body:'Only undo if you have not taken it and recorded it by mistake. This changes the record only. If unsure, do not take another dose based on this record. Ask a pharmacist or prescriber.',cancel:'Keep record',accept:'Confirm undo',run:commit});
+  showCareConfirm({title:'Undo dose record?',subject,body:'Only undo if you have not taken it and recorded it by mistake. If unsure, check with a pharmacist or prescriber before taking more. '+(delta===null?'Stock will not change.':'Stock will increase from '+before+' to '+(before+delta)+'.'),cancel:'Keep record',accept:'Confirm undo',run:commit});
   return;
  }
  const risk=reviewDose(slot.name,slot.dose,doseTimes(slot).length);
  const review=['exceeds','review'].includes(risk.level);
+ if(late){
+  const preview=delta<0?'Update stock from '+before+' to '+(before+delta):'';
+  const stockNote=!stock?'No stock is tracked.':stock.perDose===0?'Manual stock will not change.':
+   before<(stock.perDose??1)?'The recorded supply is too low for the full deduction. Check the actual count.':'';
+  showCareConfirm({title:'Log a past dose?',subject,stockPreview:preview,
+   body:(review?risk.message+' ':'')+'Only log a dose you already took on this date. Do not take another dose based on a missing entry. '+stockNote,
+   cancel:'Go back',accept:'Record already taken',run:commit});
+  return;
+ }
  if(review||(button.id==='nextDoseMark'&&performance.now()<nextDoseGuardUntil)){
   showCareConfirm({title:review?'Review this dose record':'Record a different dose?',subject,
    body:(review?risk.message:'The previous tap moved to the next scheduled dose.')+' Only record a dose if you have already taken it. This record is not permission to take it.',
@@ -147,6 +169,7 @@ function today(){
  $('#scheduleHeading').textContent=current?'Schedule':new Date(date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
  $('#returnToday').hidden=date===dayKey();$('#jumpDate').value=date;$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));const all=schedule(state.meds,date),p=progressForSlots(all,state.logs,date),days=recordedDays(state.logs);$('.home-summary').dataset.progress=p.total===0?'empty':p.pending===0?'complete':'active';$('#total').textContent=p.total;$('#taken').textContent=p.taken;$('#pending').textContent=p.pending;$('#ratio').textContent=p.percent===null?'—':p.percent+'%';$('#arcValue').style.transform='scaleX('+(p.total?p.taken/p.total:0)+')';$('#stageText').textContent=p.total?p.taken+' of '+p.total+' doses marked taken.':'No doses scheduled.';$('#selectedDay').setAttribute('aria-label',date===dayKey()?'Selected date: Today, '+date:'Selected date: '+date);$('#selectedDay').textContent=date===dayKey()?'Today':new Date(date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 $('#apexToday').disabled=date===dayKey();const week=$('#week'),weekFragment=document.createDocumentFragment();for(let i=-3;i<=3;i++){const d=shift(date,i),dt=new Date(d+'T12:00:00'),b=node('button','day'+(d===date?' selected':''));b.dataset.date=d;b.disabled=!inRange(d);b.setAttribute('aria-pressed',String(d===date));b.setAttribute('aria-label',d+(days.has(d)?', recorded activity':''));b.append(node('span','',dt.toLocaleDateString(undefined,{weekday:'short'})),node('b','',dt.getDate()),node('span','record-dot',days.has(d)?'●':''));weekFragment.append(b)}week.replaceChildren(weekFragment);
+$('#logCaution').hidden=date>dayKey()||!p.pending||filter==='taken';
 const tl=$('#timeline'),timelineFragment=document.createDocumentFragment();const next=all.find(m=>!state.logs[logKey(date,m.id)]);const showNext=!!next&&date===dayKey()&&filter==='all';$('#nextDose').hidden=!showNext;$('#nextDoseMark').disabled=!showNext;if(!showNext){
  delete $('#nextDoseMark').dataset.id;
  $('#nextDoseMark').removeAttribute('aria-label');
@@ -268,7 +291,7 @@ stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||reduced.mat
 stage.addEventListener('pointerleave',()=>{tx=ty=0;stage.style.removeProperty('--mx');stage.style.removeProperty('--my');kick()});
 
 const kapScene=$('.kap-scene'),kapMessage=$('#kapMessage'),kapTitle=$('#kapTitle'),kapAction=$('#kapAction');let kapTimer;
-const kapGuides={supply:{title:'Plan your supply',message:'Open Medicines, select Track stock and enter a counted quantity or refill date. Set how many stock units to subtract when you mark a dose taken today. Use zero for manual tracking.',action:'Open Medicines',nav:'cabinet'},access:{title:'Make reading easier',message:'Open Settings and choose Large under Accessibility. You can also reduce animations or use solid navigation.',action:'Open Settings',nav:'settings'},schedule:{title:'Set up a schedule',message:'Open Medicines to add a medicine. Use Today to see its schedule.',action:'Open Medicines',nav:'cabinet'},journal:{title:'View your records',message:'Open Journal to see dose records and notes. To undo a dose, select its date in Today.',action:'Open Journal',nav:'records'},labels:{title:'Find medicine information',message:'Explore links to official medicine labels and the Philippine product registry. Ask a pharmacist about personal medication questions.',action:'View medicine information',nav:'explore'}};
+const kapGuides={supply:{title:'Plan your supply',message:'Open Medicines, select Track stock and enter a counted quantity or refill date. Set how many stock units to subtract when you mark a dose taken. For older dates, check the proposed count first. Use zero for manual tracking.',action:'Open Medicines',nav:'cabinet'},access:{title:'Make reading easier',message:'Open Settings and choose Large under Accessibility. You can also reduce animations or use solid navigation.',action:'Open Settings',nav:'settings'},schedule:{title:'Set up a schedule',message:'Open Medicines to add a medicine. Use Today to see its schedule.',action:'Open Medicines',nav:'cabinet'},journal:{title:'View your records',message:'Open Journal to see dose records and notes. To undo a dose, select its date in Today.',action:'Open Journal',nav:'records'},labels:{title:'Find medicine information',message:'Explore links to official medicine labels and the Philippine product registry. Ask a pharmacist about personal medication questions.',action:'View medicine information',nav:'explore'}};
 function kapPose(pose){clearTimeout(kapTimer);kapScene.dataset.pose=pose;if(pose==='wave')kapTimer=setTimeout(()=>{kapScene.dataset.pose='idle'},1900)}
 $('#kapWave').addEventListener('click',()=>{kapPose('wave');$$('[data-kap]').forEach(b=>b.setAttribute('aria-pressed','false'));kapTitle.textContent='Hello! I’m Kap.';kapMessage.textContent='I can show you how to use Nainom.';kapAction.textContent='View medicine information';kapAction.dataset.nav='explore'});
 $$('[data-kap]').forEach(b=>b.addEventListener('click',()=>{const g=kapGuides[b.dataset.kap];if(!g)return;$$('[data-kap]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));kapTitle.textContent=g.title;kapMessage.textContent=g.message;kapAction.textContent=g.action;kapAction.dataset.nav=g.nav;kapPose('guide')}));
