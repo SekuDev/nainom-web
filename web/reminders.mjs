@@ -19,18 +19,22 @@ export function notice(index,explicit){
 
 // Group simultaneous times. Never turn a missing log into a dosing instruction.
 export function pending(state,now,since,repeats){
- const today=dayKey(new Date(now)), times=new Set();
+ const today=dayKey(new Date(now)), times=new Set(), reviews=new Set();
+ if(repeats)for(const med of state.meds)for(const check of med.checks||[]){
+  const age=(now-check.at)/minute;
+  if(check.at>=since&&age>=15&&age<=55)reviews.add(check.at);
+ }
  for(const day of [shift(today,-1),today]){
   for(const slot of schedule(state.meds,day)){
-   if(state.logs[logKey(day,slot.id)])continue;
+   if(state.logs[logKey(day,slot.id)]||slot.checks?.some(c=>c.day===day&&c.time===slot.time))continue;
    const at=Date.parse(day+'T'+slot.time+':00');
    if(at>=since&&at<=now&&now-at<=(repeats?55:10)*minute)times.add(at);
   }
  }
- return [...times].map(at=>{
+ return [...reviews].map(at=>({at:'review-'+at,stage:now-at>=45*minute?2:1,review:true})).concat([...times].map(at=>{
   const age=(now-at)/minute;
   return {at,stage:repeats&&age>=45?2:repeats&&age>=15?1:0};
- });
+ }));
 }
 
 // Generate one short, downloadable PCM bell motif locally.
@@ -109,7 +113,9 @@ export function setupAlerts({getState,canUse,notify,visit}){
    return;
   }
   if(!items.some(({at,stage})=>(p.seen[at]??-1)<stage)||now-p.last<minute)return;
-  const body=notice(p.index,p.explicit),custom=p.bell&&sound&&!document.hidden&&navigator.userActivation?.hasBeenActive;
+  const body=items.some(i=>i.review)
+   ?(p.explicit?'Unsure about a dose? Check with a pharmacist or prescriber before taking more.':'An entry needs review. Open Nainom to check.')
+   :notice(p.index,p.explicit),custom=p.bell&&sound&&!document.hidden&&navigator.userActivation?.hasBeenActive;
   const next={...p,last:now,index:p.index+1,seen:Object.fromEntries(items.map(({at,stage})=>[at,stage]))};
   save(next);
   try{
