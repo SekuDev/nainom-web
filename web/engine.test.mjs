@@ -51,10 +51,10 @@ test('stock follows a scheduled time across versions, with exact undo after a pa
  stock.perDose=1;
  assert.equal(apply(a,true),3);
 });
-test('manual stock, previous dates, legacy logs and recounts stay independent',()=>{
+test('manual stock, invalid dates, legacy logs and recounts stay independent',()=>{
  const stock={remaining:8,threshold:2},log={day:'2026-12-20'};
  const apply=(l,undo=false)=>adjustDoseStock(stock,l,undo,'2026-12-20',()=> 'baseline');
- assert.equal(apply({day:'2026-12-19'}),null);
+ for(const day of ['2026-12-21','2026-02-30',''])assert.equal(apply({day}),null);
  assert.equal(apply({...log},true),null);
  assert.equal(apply(log),7);
  stock.countId='recount';stock.remaining=20;
@@ -63,4 +63,20 @@ test('manual stock, previous dates, legacy logs and recounts stay independent',(
  assert.equal(apply({day:log.day}),null);
  assert.equal(stock.remaining,20);
  assert.equal(validStock({...stock,perDose:-1}),false);
+});
+
+test('late logs debit current stock once, including extra times and schedule edits',()=>{
+ const stock={remaining:5,threshold:1,perDose:2};
+ const meds=[{id:'old'},{id:'new',previousId:'old',stock}];
+ const log={id:'old@12:00',day:'2026-12-19'};
+ const apply=(entry,undo=false)=>adjustDoseStock(trackedStock(meds,entry.id),entry,undo,'2026-12-20',()=> 'c');
+ assert.equal(apply(log),3);
+ assert.equal(apply(log),null);
+ const morning={id:'old',day:log.day};
+ assert.equal(apply(morning),1);
+ assert.equal(apply(log,true),3);
+ assert.equal(apply(log,true),null);
+ stock.countId='recount';stock.remaining=20;
+ assert.equal(apply(morning,true),null);
+ assert.equal(stock.remaining,20);
 });
