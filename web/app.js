@@ -37,7 +37,7 @@ function showCareConfirm({title,subject,body,cancel='Cancel',accept='Confirm',ru
  $('#lateStockPreview').textContent=stockPreview;
  $('#careConfirmTitle').textContent=title;$('#careConfirmSubject').textContent=subject;$('#careConfirmBody').textContent=body;$('#careConfirmCancel').textContent=cancel;$('#careConfirmAccept').textContent=accept;let action=run;const yes=$('#careConfirmAccept');yes.onclick=()=>{const fn=action;action=null;const adjust=!stockPreview||deduct.checked;d.close();if(fn)fn(adjust)};$('#careConfirmCancel').onclick=()=>{action=null;d.close()};d.onclose=()=>{if(!d.open){action=null;yes.onclick=null;choice.hidden=true;$('#lateStockPreview').textContent='';$('#careConfirmSubject').textContent='';$('#careConfirmBody').textContent=''}};d.oncancel=()=>{action=null;yes.onclick=null};d.showModal();$('#careConfirmCancel').focus({preventScroll:true})}
 function mayChangeCare(){return !clearBusy&&!vaultBusy&&!backupBusy&&!storageIssue&&!(vaultEnvelope&&!vaultSession)}
-function mayDeleteSchedule(m){return !!m&&!hasScheduleRecords(state.logs,m.id)&&!m.previousId&&!state.meds.some(x=>x.previousId===m.id)}
+function mayDeleteSchedule(m){return !!m&&!m.checks?.length&&!hasScheduleRecords(state.logs,m.id)&&!m.previousId&&!state.meds.some(x=>x.previousId===m.id)}
 function button(label,action,id){const b=node('button','',label);b.type='button';b.dataset.do=action;if(id)b.dataset.id=id;return b}
 function empty(el,t){el.append(node('div','empty',t))}
 const tabs=[['today','Today','Today','M12 3v2 M12 19v2 M3 12h2 M19 12h2 M12 7a5 5 0 1 0 .01 0 M12 9v3l2 2'],['cabinet','Medicines','My medicines','M4.6 11.4 11.4 4.6a5.66 5.66 0 0 1 8 8l-6.8 6.8a5.66 5.66 0 0 1-8-8zM8 8l8 8'],['records','Journal','Journal','M6 3h11a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 19q0-2 2-2h13M8 8h7M8 12h5'],['explore','Explore','Explore','M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z'],['settings','Settings','Settings','M4 7h3m4 0h9M4 17h9m4 0h3M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0m6 10a2 2 0 1 0 4 0 2 2 0 1 0-4 0']];
@@ -101,6 +101,66 @@ function visitDate(key) {
  window.scrollTo({top:0,behavior:'instant'});
 }
 setupCalendar({getDate:()=>date,getState:()=>state,visit:visitDate});
+const needsCheck=(slot,day)=>slot.checks?.find(c=>c.day===day&&c.time===slot.time);
+const matchName=name=>name.trim().toLowerCase().replace(/\s+/g,' ');
+const checkAdvice='Check with a pharmacist or prescriber before taking more. If an extra dose is possible, contact a poison center or emergency service now.';
+function lastRecords(){
+ const records=new Map();
+ for(const log of Object.values(state.logs)){
+  const key=matchName(log.name),old=records.get(key);
+  if(!old||Date.parse(log.recorded)>Date.parse(old.recorded))records.set(key,log);
+ }
+ return records;
+}
+function lastText(log){
+ if(!log)return 'No matching entry on this device. A missing record cannot confirm a missed dose.';
+ const stamp=new Date(log.recorded).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+ return 'Last entry for this name · Scheduled '+log.day+' at '+timeText(log.time)+'. Logged '+stamp+'. This is the entry time, not proof of when it was taken.';
+}
+function showChecks(){
+ const panel=$('#doseChecks'),items=[];
+ for(const m of state.meds)for(const c of m.checks||[])items.push({m,c});
+ panel.replaceChildren();panel.hidden=!items.length;
+ if(!items.length)return;
+ panel.append(node('strong','','Needs review · '+items.length),node('p','',checkAdvice));
+ const options=button('Phone reminders');delete options.dataset.do;options.dataset.ascOpen='ascReminder';panel.append(options);
+ for(const {m,c} of items.sort((a,b)=>a.c.at-b.c.at)){
+  const b=node('button','',m.name+' · '+c.day+' · '+timeText(c.time)+' ›');
+  b.type='button';
+  b.onclick=()=>{
+   visitDate(c.day);
+   const id=m.time===c.time?m.id:m.id+'@'+c.time;
+   const target=$$('#today [data-do="take"]').find(x=>x.dataset.id===id);
+   target?.focus({preventScroll:true});target?.scrollIntoView({block:'center'});
+  };
+  panel.append(b);
+ }
+}
+function checkControls(el,slot,records){
+ el.querySelector('.dose-check')?.remove();
+ const day=date,flag=needsCheck(slot,day),row=node('div','dose-check');
+ const last=records.get(matchName(slot.name));
+ if(flag||last)row.append(node('small','',flag?'Unsure · Check before taking more.':lastText(last)));
+ const b=node('button','',flag?'Clear flag':'I’m not sure');
+ b.type='button';b.setAttribute('aria-label',b.textContent+' · '+slot.name+' · '+timeText(slot.time));
+ b.onclick=()=>{
+  const m=state.meds.find(x=>x.id===slot.id.split('@')[0]);
+  if(!m||!mayChangeCare())return;
+  showCareConfirm({title:flag?'Clear this alert?':'Unsure about this dose?',
+   subject:slot.name+' · '+slot.dose+' · '+day+' · '+timeText(slot.time),
+   body:lastText(last)+' '+checkAdvice+(flag?' Clear only after checking. This leaves the dose unlogged.':' This keeps the entry open without changing stock.'),
+   accept:flag?'Clear after checking':'Flag for review',run:()=>{
+    if(!mayChangeCare()||date!==day||day>dayKey()||!state.meds.includes(m)||state.logs[logKey(day,slot.id)]||needsCheck({...m,time:slot.time},day)!==flag)return;
+    if(flag)m.checks=m.checks.filter(c=>c!==flag);
+    else{
+     if(m.checks?.length>=1000){notify('Review limit reached. This alert was not saved.');return}
+     (m.checks??=[]).push({day,time:slot.time,at:Date.now()});
+    }
+    change(flag?'Flag cleared. Dose still unlogged.':'Flagged for review. Stock unchanged.');
+   }});
+ };
+ row.append(b);el.append(row);
+}
 function handleDose(button,id){
  const day=date,openedOn=dayKey();
  if(day>openedOn||$('#careConfirm').open)return;
@@ -108,6 +168,9 @@ function handleDose(button,id){
  if(!slot)return;
  const key=logKey(day,id),previous=state.logs[key];
  const subject=slot.name+' · '+slot.dose+' · '+timeText(slot.time)+' · '+day;
+ const flag=needsCheck(slot,day);
+ const unresolved=state.meds.find(m=>m.checks?.length&&matchName(m.name)===matchName(slot.name));
+ const caution=unresolved?'A dose with this name needs review. '+checkAdvice+' '+lastText(lastRecords().get(matchName(slot.name)))+' ':'';
  const stock=trackedStock(state.meds,id),late=day<openedOn;
  const delta=doseStockDelta(stock,previous||{day},!!previous,openedOn);
  const before=stock?.remaining,countId=stock?.countId;
@@ -125,6 +188,10 @@ function handleDose(button,id){
   if(previous)delete state.logs[key];
   else{
    if(!canAppendRecord(state,'logs')){notify('Dose record limit reached. This dose was not recorded.');return}
+   if(flag){
+    const med=state.meds.find(m=>m.id===id.split('@')[0]);
+    med.checks=med.checks.filter(c=>c!==flag);
+   }
    state.logs[key]={day,id,name:slot.name,dose:slot.dose,time:slot.time,recorded:new Date().toISOString()};
    // The same button can immediately represent a different scheduled dose.
    if(button.id==='nextDoseMark')nextDoseGuardUntil=performance.now()+650;
@@ -144,13 +211,13 @@ function handleDose(button,id){
   const stockNote=!stock?'No stock is tracked.':stock.perDose===0?'Manual stock will not change.':
    before<(stock.perDose??1)?'The recorded supply is too low for the full deduction. Check the actual count.':'';
   showCareConfirm({title:'Log a past dose?',subject,stockPreview:preview,
-   body:(review?risk.message+' ':'')+'Only log a dose you already took on this date. Do not take another dose based on a missing entry. '+stockNote,
+   body:caution+(review?risk.message+' ':'')+'Only log a dose you already took on this date. Do not take another dose based on a missing entry. '+stockNote,
    cancel:'Go back',accept:'Record already taken',run:commit});
   return;
  }
- if(review||(button.id==='nextDoseMark'&&performance.now()<nextDoseGuardUntil)){
-  showCareConfirm({title:review?'Review this dose record':'Record a different dose?',subject,
-   body:(review?risk.message:'The previous tap moved to the next scheduled dose.')+' Only record a dose if you have already taken it. This record is not permission to take it.',
+ if(unresolved||review||(button.id==='nextDoseMark'&&performance.now()<nextDoseGuardUntil)){
+  showCareConfirm({title:unresolved?'Check before logging':review?'Review this dose record':'Record a different dose?',subject,
+   body:caution+(review?risk.message:unresolved?'':'The previous tap moved to the next scheduled dose.')+' Only record a dose if you have already taken it. This record is not permission to take it.',
    cancel:'Go back',accept:'Record already taken',run:commit});
   return;
  }
@@ -158,7 +225,7 @@ function handleDose(button,id){
 }
 function doseStatus(slot,day){
  const taken=!!state.logs[logKey(day,slot.id)];
- return node('span','dose-status'+(taken?' recorded':''),timeText(slot.time)+(taken?' · ✓ Taken':' · Unmarked'));
+ return node('span','dose-status'+(taken?' recorded':''),timeText(slot.time)+(taken?' · ✓ Taken':needsCheck(slot,day)?' · Unsure':' · Unmarked'));
 }
 function today(){
  const current=date===dayKey();
@@ -170,17 +237,24 @@ function today(){
  $('#returnToday').hidden=date===dayKey();$('#jumpDate').value=date;$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));const all=schedule(state.meds,date),p=progressForSlots(all,state.logs,date),days=recordedDays(state.logs);$('.home-summary').dataset.progress=p.total===0?'empty':p.pending===0?'complete':'active';$('#total').textContent=p.total;$('#taken').textContent=p.taken;$('#pending').textContent=p.pending;$('#ratio').textContent=p.percent===null?'—':p.percent+'%';$('#arcValue').style.transform='scaleX('+(p.total?p.taken/p.total:0)+')';$('#stageText').textContent=p.total?p.taken+' of '+p.total+' doses marked taken.':'No doses scheduled.';$('#selectedDay').setAttribute('aria-label',date===dayKey()?'Selected date: Today, '+date:'Selected date: '+date);$('#selectedDay').textContent=date===dayKey()?'Today':new Date(date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 $('#apexToday').disabled=date===dayKey();const week=$('#week'),weekFragment=document.createDocumentFragment();for(let i=-3;i<=3;i++){const d=shift(date,i),dt=new Date(d+'T12:00:00'),b=node('button','day'+(d===date?' selected':''));b.dataset.date=d;b.disabled=!inRange(d);b.setAttribute('aria-pressed',String(d===date));b.setAttribute('aria-label',d+(days.has(d)?', recorded activity':''));b.append(node('span','',dt.toLocaleDateString(undefined,{weekday:'short'})),node('b','',dt.getDate()),node('span','record-dot',days.has(d)?'●':''));weekFragment.append(b)}week.replaceChildren(weekFragment);
 $('#logCaution').hidden=date>dayKey()||!p.pending||filter==='taken';
+showChecks();const records=lastRecords();
+$('#nextDose .dose-check')?.remove();
 const tl=$('#timeline'),timelineFragment=document.createDocumentFragment();const next=all.find(m=>!state.logs[logKey(date,m.id)]);const showNext=!!next&&date===dayKey()&&filter==='all';$('#nextDose').hidden=!showNext;$('#nextDoseMark').disabled=!showNext;if(!showNext){
  delete $('#nextDoseMark').dataset.id;
  $('#nextDoseMark').removeAttribute('aria-label');
  for(const field of ['#nextDoseName','#nextDoseTime','#nextDoseRisk'])$(field).textContent='';
-}if(showNext){$('#nextDoseName').textContent=next.name;$('#nextDoseTime').textContent=timeText(next.time)+' · '+next.dose;$('#nextDoseMark').dataset.id=next.id;$('#nextDoseMark').setAttribute('aria-label','Mark '+next.name+' taken, scheduled for '+timeText(next.time));const warning=$('#nextDoseRisk');const risk=reviewUpcomingDose(next.name,next.dose,doseTimes(next).length,state.logs,state.ascension.safetyProfile);warning.hidden=!['exceeds','review'].includes(risk.level);warning.textContent=warning.hidden?'':risk.title+'. Check before taking.'}const meds=all.filter(m=>filter==='all'||(filter==='taken')===!!state.logs[logKey(date,m.id)]);if(!meds.length){const box=node('div','empty schedule-empty');box.setAttribute('role','group');box.setAttribute('aria-label',all.length?'No matching dose records':'No doses scheduled');const mark=node('span','empty-mark');mark.setAttribute('aria-hidden','true');mark.append(node('i','sculpt '+(all.length?'search':state.meds.length?'calendar':'kap')));const emptyCopy=node('div','dc21-empty-copy');emptyCopy.append(node('strong','',all.length?'No matching doses':state.meds.length?'Nothing scheduled':'Start a sample schedule'),node('p','',all.length?'Choose a different filter.':'An empty list does not mean you should stop or change treatment.'));if(current&&!state.meds.length&&!state.notes.length&&!Object.keys(state.logs).length){
+}if(showNext){
+ const flagged=needsCheck(next,date);
+ $('#nextDoseMark').textContent=flagged?'Review':'Mark taken';
+ $('#nextDose div small').textContent=flagged?'Needs review':'Not yet logged';
+ checkControls($('#nextDose'),next,records);
+ $('#nextDoseName').textContent=next.name;$('#nextDoseTime').textContent=timeText(next.time)+' · '+next.dose;$('#nextDoseMark').dataset.id=next.id;$('#nextDoseMark').setAttribute('aria-label',(flagged?'Review ':'Mark taken · ')+next.name+', scheduled for '+timeText(next.time));const warning=$('#nextDoseRisk');const risk=reviewUpcomingDose(next.name,next.dose,doseTimes(next).length,state.logs,state.ascension.safetyProfile);warning.hidden=!['exceeds','review'].includes(risk.level);warning.textContent=warning.hidden?'':risk.title+'. Check before taking.'}const meds=all.filter(m=>filter==='all'||(filter==='taken')===!!state.logs[logKey(date,m.id)]);if(!meds.length){const box=node('div','empty schedule-empty');box.setAttribute('role','group');box.setAttribute('aria-label',all.length?'No matching dose records':'No doses scheduled');const mark=node('span','empty-mark');mark.setAttribute('aria-hidden','true');mark.append(node('i','sculpt '+(all.length?'search':state.meds.length?'calendar':'kap')));const emptyCopy=node('div','dc21-empty-copy');emptyCopy.append(node('strong','',all.length?'No matching doses':state.meds.length?'Nothing scheduled':'Start a sample schedule'),node('p','',all.length?'Choose a different filter.':'An empty list does not mean you should stop or change treatment.'));if(current&&!state.meds.length&&!state.notes.length&&!Object.keys(state.logs).length){
  const sample=node('button','sample-start','Load three examples');
  sample.type='button';
  sample.addEventListener('click',()=>{document.querySelector('[data-do=seed]').click();if(state.meds.length)$('#scheduleHeading').focus({preventScroll:true})});
  emptyCopy.append(sample);
 }
-box.append(mark,emptyCopy);timelineFragment.append(box)}for(const m of meds){if(showNext&&m.id===next.id)continue;const done=!!state.logs[logKey(date,m.id)],el=node('article','dose'+(done?' done':'')),art=node('div','med-art');art.setAttribute('aria-hidden','true');art.append(medicineSymbol(m.name));const copy=node('div','dose-copy');copy.append(node('h3','',m.name),node('small','',timeText(m.time)+' · '+m.dose));if(done)copy.append(node('span','dose-status recorded','✓ Taken'));const b=button(done?'Undo':'Mark taken','take',m.id);b.disabled=date>dayKey();b.setAttribute('aria-label',(done?'Undo recorded dose of ':'Record dose of ')+m.name+', scheduled for '+timeText(m.time));const risk=reviewDose(m.name,m.dose);if(['exceeds','review'].includes(risk.level))copy.append(node('small','dose-risk-label','Amount needs review'));el.append(art,copy,b);timelineFragment.append(el)}tl.replaceChildren(timelineFragment);
+box.append(mark,emptyCopy);timelineFragment.append(box)}for(const m of meds){if(showNext&&m.id===next.id)continue;const done=!!state.logs[logKey(date,m.id)],el=node('article','dose'+(done?' done':'')),art=node('div','med-art');art.setAttribute('aria-hidden','true');art.append(medicineSymbol(m.name));const copy=node('div','dose-copy');copy.append(node('h3','',m.name),node('small','',timeText(m.time)+' · '+m.dose));if(done)copy.append(node('span','dose-status recorded','✓ Taken'));const b=button(done?'Undo':needsCheck(m,date)?'Review':'Mark taken','take',m.id);b.disabled=date>dayKey();b.setAttribute('aria-label',(done?'Undo recorded dose of ':'Record dose of ')+m.name+', scheduled for '+timeText(m.time));const risk=reviewDose(m.name,m.dose);if(['exceeds','review'].includes(risk.level))copy.append(node('small','dose-risk-label','Amount needs review'));el.append(art,copy,b);if(!done&&date<=dayKey())checkControls(el,m,records);timelineFragment.append(el)}tl.replaceChildren(timelineFragment);
 renderSupply()}
 function renderHeat(){const heat=$('#heat'),fragment=document.createDocumentFragment(),days=recordedDays(state.logs),now=dayKey();for(let i=-27;i<=0;i++){const d=shift(now,i),on=days.has(d),cell=node('button',on?'marked':'');cell.type='button';cell.title=d+(on?' · recorded':' · no record');cell.dataset.day=d;cell.setAttribute('aria-label',cell.title+'; view schedule');cell.textContent=String(Number(d.slice(-2)));cell.addEventListener('click',()=>visitDate(d));fragment.append(cell)}heat.replaceChildren(fragment)}
 function medicineSymbol(name){const p=identifyMedicine(name),id=p?.id||'unknown';const categories={cetirizine:'allergy',loratadine:'allergy',montelukast:'allergy',amoxicillin:'infection',azithromycin:'infection',cephalexin:'infection',doxycycline:'infection',metronidazole:'infection',fluconazole:'infection',paracetamol:'pain',ibuprofen:'pain',naproxen:'pain',aspirin:'pain',amlodipine:'heart',losartan:'heart',atorvastatin:'heart',simvastatin:'heart',clopidogrel:'heart',warfarin:'heart',furosemide:'heart',spironolactone:'heart',acarbose:'metabolic',metformin:'metabolic',levothyroxine:'metabolic',iron:'supplement',omeprazole:'digestive',loperamide:'digestive'};const key=categories[id]||'general';const art=node('span','medicine-symbol');art.dataset.kind=key;art.setAttribute('aria-hidden','true');const paths={allergy:'M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z M19 3v4 M17 5h4',infection:'M7 4h10v4H7z M8 8v2l-2 2v8h12v-8l-2-2V8 M9 15h6 M12 12v6',pain:'M6 9l3-3a5 5 0 0 1 7 7l-3 3a5 5 0 0 1-7-7z M8 7l9 9',heart:'M3 11h4l2-5 4 12 3-7h5 M4 19h16',metabolic:'M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z M9 15h6 M12 12v6',supplement:'M12 3v18 M3 12h18 M6 6l12 12 M18 6L6 18',digestive:'M9 3v6c0 3 2 4 4 2s5-1 5 3c0 4-3 6-7 6H7v-3h4c2 0 3-1 3-2',general:'M8 3h8v4H8z M7 7h10l2 3v10H5V10z M9 14h6 M12 11v6'};art.append(icon(paths[key]));return art}
@@ -228,7 +302,7 @@ function records({summary=true}={}){
  }
 }
 function editor(id,origin){const f=$('#medForm');f.reset();f.elements.id.value='';f.elements.start.value=dayKey();f.elements.time.value='08:00';$('#extraTimeRows').replaceChildren();updateAddTime();$('#editorTitle').textContent='Add medicine';if(id){const m=state.meds.find(m=>m.id===id);if(!m||m.end||scheduleEnded(m,dayKey()))return;for(const k of ['id','name','dose','start','time','interval','notes','until','group','lot','packages'])f.elements[k].value=m[k]??'';f.elements.interval.value=m.once?'once':Array.isArray(m.weekdays)?'weekdays':[1,2,3,7,14].includes(m.interval)?String(m.interval):'custom';f.elements.customInterval.value=m.interval;for(const b of f.querySelectorAll('[name=weekday]'))b.checked=!!m.weekdays?.includes(Number(b.value));for(const time of m.extraTimes||[])addTimeRow(time);$('#editorTitle').textContent='Edit medicine'}refreshSchedulePreview();syncPicker(f.elements.interval,true);const dialog=$('#editor');dialog.showModal();medicineIntelligence?.refreshEditor();if(origin?.isConnected){const from=origin.getBoundingClientRect(),to=dialog.getBoundingClientRect();if(to.width&&to.height){const clamp=v=>Math.max(12,Math.min(88,v));dialog.style.transformOrigin=clamp((from.left+from.width/2-to.left)/to.width*100)+'% '+clamp((from.top+from.height/2-to.top)/to.height*100)+'%';dialog.dataset.ascMorph='true'}}else{delete dialog.dataset.ascMorph;dialog.style.transformOrigin=''}}
-$('#medForm').addEventListener('submit',e=>{e.preventDefault();if(storageIssue==='unreadable'||storageIssue==='conflict'||vaultBusy||vaultEnvelope&&!vaultSession){notify('Resolve the storage notice before editing.');return}const m=Object.fromEntries(new FormData(e.target));m.name=m.name.trim();m.dose=m.dose.trim();m.notes=m.notes.trim();m.group=m.group.trim();m.lot=m.lot.trim();m.packages=m.packages===''?null:Number(m.packages);if(m.packages!==null&&(!Number.isInteger(m.packages)||m.packages<0||m.packages>10000)){notify('Check package count.');return}const mode=m.interval;delete m.weekday;m.extraTimes=[...e.target.querySelectorAll('[name=extraTime]')].map(el=>el.value);delete m.extraTime;m.until=m.until||null;m.once=mode==='once';m.weekdays=mode==='weekdays'?[...e.target.querySelectorAll('[name=weekday]:checked')].map(b=>Number(b.value)):null;m.interval=m.once||m.weekdays!==null?1:mode==='custom'?Number(m.customInterval):Number(mode);delete m.customInterval;if(!validate(m)){notify('Check the name, amount, dates and times. Each daily time must be unique.');return}const doseReview=medicineIntelligence?.reviewSchedule(m);if(doseReview&&['exceeds','review'].includes(doseReview.level)){medicineIntelligence.refreshDose();$('#smartDoseReview').scrollIntoView({block:'center',behavior:'instant'});notify('Check the amount and medicine strength before saving this sample schedule.');return}const old=state.meds.find(x=>x.id===m.id);if(old){if(old.end||scheduleEnded(old,dayKey()))return;if(hasScheduleRecords(state.logs,old.id)){if(!canAppendRecord(state,'meds')){notify('Schedule limit reached. Existing schedules and records are unchanged.');return}if(!confirm('Keep past records and apply the edited schedule from tomorrow or its later start date?'))return;const next=shift(dayKey(),1);m.start=[next,m.start].sort().at(-1);if(!validate(m)){notify('Last scheduled date must be on or after the new start date.');return}old.end=next;if(validStock(old.stock)){m.stock={...old.stock};delete old.stock}m.start=[old.end,m.start].sort().at(-1);if(old.packageEntries){m.packageEntries=old.packageEntries;delete old.packageEntries}m.previousId=old.id;m.id=uid();state.meds.push(m)}else Object.assign(old,m)}else{if(!canAppendRecord(state,'meds')){notify('Schedule limit reached. Existing schedules are unchanged.');return}m.id=uid();state.meds.push(m)}$('#editor').close();change('Schedule saved')});
+$('#medForm').addEventListener('submit',e=>{e.preventDefault();if(storageIssue==='unreadable'||storageIssue==='conflict'||vaultBusy||vaultEnvelope&&!vaultSession){notify('Resolve the storage notice before editing.');return}const m=Object.fromEntries(new FormData(e.target));m.name=m.name.trim();m.dose=m.dose.trim();m.notes=m.notes.trim();m.group=m.group.trim();m.lot=m.lot.trim();m.packages=m.packages===''?null:Number(m.packages);if(m.packages!==null&&(!Number.isInteger(m.packages)||m.packages<0||m.packages>10000)){notify('Check package count.');return}const mode=m.interval;delete m.weekday;m.extraTimes=[...e.target.querySelectorAll('[name=extraTime]')].map(el=>el.value);delete m.extraTime;m.until=m.until||null;m.once=mode==='once';m.weekdays=mode==='weekdays'?[...e.target.querySelectorAll('[name=weekday]:checked')].map(b=>Number(b.value)):null;m.interval=m.once||m.weekdays!==null?1:mode==='custom'?Number(m.customInterval):Number(mode);delete m.customInterval;if(!validate(m)){notify('Check the name, amount, dates and times. Each daily time must be unique.');return}const doseReview=medicineIntelligence?.reviewSchedule(m);if(doseReview&&['exceeds','review'].includes(doseReview.level)){medicineIntelligence.refreshDose();$('#smartDoseReview').scrollIntoView({block:'center',behavior:'instant'});notify('Check the amount and medicine strength before saving this sample schedule.');return}const old=state.meds.find(x=>x.id===m.id);if(old){if(old.end||scheduleEnded(old,dayKey()))return;if(old.checks?.length||hasScheduleRecords(state.logs,old.id)){if(!canAppendRecord(state,'meds')){notify('Schedule limit reached. Existing schedules and records are unchanged.');return}if(!confirm('Keep past records and apply the edited schedule from tomorrow or its later start date?'))return;const next=shift(dayKey(),1);m.start=[next,m.start].sort().at(-1);if(!validate(m)){notify('Last scheduled date must be on or after the new start date.');return}old.end=next;if(validStock(old.stock)){m.stock={...old.stock};delete old.stock}m.start=[old.end,m.start].sort().at(-1);if(old.packageEntries){m.packageEntries=old.packageEntries;delete old.packageEntries}m.previousId=old.id;m.id=uid();state.meds.push(m)}else Object.assign(old,m)}else{if(!canAppendRecord(state,'meds')){notify('Schedule limit reached. Existing schedules are unchanged.');return}m.id=uid();state.meds.push(m)}$('#editor').close();change('Schedule saved')});
 let editingNote=null;
 function openNote(item=null){
  const f=$('#noteForm');f.reset();editingNote=item;

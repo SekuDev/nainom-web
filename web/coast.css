@@ -556,3 +556,11 @@ html[data-entry=app] body:not([data-glass=off]) #dock .dock-lens:before{
 }
 #lateStockChoice #lateStockDeduct{flex:none;appearance:auto;width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--deep)}
 #lateStockChoice small{display:block;font-weight:400;margin-top:4px;line-height:1.4;color:var(--ink)}
+
+/* Separate unresolved entries from taken records and the primary action. */
+#doseChecks{padding:16px;margin:0 0 14px;border-radius:20px;background:var(--paper);border:1px solid #c88636;border-inline-start:5px solid #c88636;overflow-wrap:anywhere}
+#doseChecks p{margin:6px 0 10px;font-size:14px;line-height:1.5}
+#doseChecks button,#today .dose-check button{min-height:44px;border:1px solid var(--edge);background:var(--paper);color:inherit;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+#doseChecks button{width:100%;text-align:start;margin-top:4px}
+#today .dose-check{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0;border-top:1px solid var(--edge);padding-top:8px}
+#today .dose-check small{flex:1 1 145px;font-size:13px;color:inherit;line-height:1.45;overflow-wrap:anywhere;white-space:normal;text-transform:none;letter-spacing:normal}

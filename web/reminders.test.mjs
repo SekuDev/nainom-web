@@ -31,3 +31,14 @@ test('wording, chime and optional calendar alarms',()=>{
  assert.equal(result.match(/BEGIN:VALARM/g).length,2);
  assert.doesNotMatch(result,/Sample/);
 });
+test('unsure replaces routine nudges with opt-in checks across midnight',()=>{
+ const med={...m,extraTimes:[],checks:[{day,time:m.time,at}]};
+ const check=(min,repeats=true)=>pending({meds:[med],logs:{}},at+min*60000,at,repeats);
+ assert.deepEqual(check(0),[]);
+ assert.deepEqual(check(15,false),[]);
+ assert.deepEqual(check(15),[{at:'review-'+at,stage:1,review:true}]);
+ assert.equal(check(45)[0].stage,2);
+ assert.deepEqual(check(56),[]);
+ med.checks=[];
+ assert.deepEqual(pending({meds:[med],logs:{[day+'|one']:true}},at+45*60000,at,true),[]);
+});
