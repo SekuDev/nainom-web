@@ -63,6 +63,7 @@ export function supplyPlan(state,start,span){
  return rows.sort((a,b)=>(a.firstGap||'z').localeCompare(b.firstGap||'z')||a.m.name.localeCompare(b.m.name));
 }
 
+const qty=(n,unit,plural=unit+'s')=>n+' '+(n===1?unit:plural);
 const stamp=value=>new Date(value).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
 const label=day=>new Date(day+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const el=(tag,cls='',text='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
@@ -93,12 +94,13 @@ export function setupReview({getState,canUse,visitSlot,openStock,timeText,change
   intro.replaceChildren();options.replaceChildren();
   if(supply){
    rows=supplyPlan(getState(),now,span);
-   intro.append(el('strong','',rows.filter(r=>r.shortfall).length+' with a projected shortfall'),
-    el('p','',label(now)+' – '+label(shift(now,span-1))+' · Assumes one stock deduction per unlogged slot, including unsure entries. Refills and package dates are excluded. Verify counts separately.'));
+   const excluded=rows.filter(r=>!r.per).length;
+   intro.append(el('strong','','Projected shortfalls · '+rows.filter(r=>r.shortfall).length),
+    el('p','',label(now)+' – '+label(shift(now,span-1))+' · Counts all unlogged slots, including unsure entries. Excludes refills and expiry. Verify on hand.'+(excluded?' No estimate for '+qty(excluded,'schedule')+'.':'')));
   }else{
    const d=days[index];
    intro.append(el('strong','',label(d.day)+' · '+d.logged+' of '+d.entries.length+' logged'),
-    el('p','',d.flagged+' unsure · '+(d.entries.length-d.logged-d.flagged)+' other unlogged. A blank entry does not confirm a missed dose.'));
+    el('p','',d.flagged+' unsure · '+(d.entries.length-d.logged-d.flagged)+' unlogged. A blank entry does not confirm a missed dose.'));
    const graph=el('div','review-days');
    days.forEach((item,i)=>{
     const b=action('',()=>{index=i;limit=16;render();intro.querySelector('[aria-pressed=true]').focus({preventScroll:true})});
@@ -127,25 +129,25 @@ export function setupReview({getState,canUse,visitSlot,openStock,timeText,change
   const selected=supply?rows.filter(r=>r.m.name.toLowerCase().includes(q)):
    days[index].entries.filter(e=>(filter==='All'||filter===e.status)&&e.name.toLowerCase().includes(q));
   list.replaceChildren();
-  $('#reviewCount').textContent=selected.length?selected.length+(supply?' schedules':' entries'):'Nothing matches this view.';
+  $('#reviewCount').textContent=selected.length?(supply?qty(selected.length,'schedule'):qty(selected.length,'entry','entries')):'Nothing matches this view.';
   for(const r of selected.slice(0,limit)){
    const card=el('article','review-item');
    if(supply){
     const {m,stock,per,units,slots,firstGap,lowOn}=r;
-    card.append(el('strong','',m.name),el('small','',m.dose+' · '+slots+' unlogged slots'+(r.flags?' · '+r.flags+' unsure':'')));
+    card.append(el('strong','',m.name),el('small','',m.dose+' · '+qty(slots,'unlogged slot')+(r.flags?' · '+r.flags+' unsure':'')));
     card.append(el('p','',!stock?'Stock not tracked':!per?stock.remaining+' left · Manual tracking':
-     stock.remaining+' on hand · '+units+' units planned at '+per+' per slot'));
+     stock.remaining+' on hand · '+qty(units,'unit')+' planned at '+per+' per slot'));
     if(per){
      const meter=el('div','review-meter'),fill=el('i');fill.style.width=(units?Math.min(100,100*stock.remaining/units):100)+'%';meter.append(fill);card.append(meter);
-     if(firstGap)card.append(el('b','review-warn',r.shortfall+' units short over this period · First gap '+label(firstGap)));
+     if(firstGap)card.append(el('b','review-warn',qty(r.shortfall,'unit')+' short over this period · First gap '+label(firstGap)));
      else if(stock.remaining<=stock.threshold||lowOn)card.append(el('b','review-warn',stock.remaining<=stock.threshold?'Already at or below stock alert':'Stock alert projected '+label(lowOn)));
-     else card.append(el('small','',(stock.remaining-units)+' units projected left'));
+     else card.append(el('small','',qty(stock.remaining-units,'unit')+' projected left'));
     }
     if(stock?.expiry)card.append(el('small','','Expiry · '+stock.expiry));
     if(stock?.refill)card.append(el('small','','Refill · '+stock.refill));
     if(r.byDay.length){
      const detail=el('details');detail.append(el('summary','','Daily breakdown'));
-     for(const {day,count} of r.byDay)detail.append(el('small','',label(day)+' · '+count+' slots'+(per?' · '+count*per+' units':'')));
+     for(const {day,count} of r.byDay)detail.append(el('small','',label(day)+' · '+qty(count,'slot')+(per?' · '+qty(count*per,'unit'):'')));
      card.append(detail);
     }
     card.append(action(stock?'Update stock':'Track stock',()=>{if(canUse()){sheet.close();openStock(m.id)}}));
@@ -155,7 +157,7 @@ export function setupReview({getState,canUse,visitSlot,openStock,timeText,change
     if(r.flag)card.append(el('small','','Flagged '+stamp(r.flag.at)));
     if(r.log){
      card.append(el('small','','Logged '+stamp(r.log.recorded)),el('small','',r.log.takenAt?'Reported intake '+stamp(r.log.takenAt):'Actual intake time unknown'),
-      el('small','',r.log.stockUsed===undefined?'No stock deduction recorded':'Stock deducted · '+r.log.stockUsed+' units'));
+      el('small','',r.log.stockUsed===undefined?'No stock deduction recorded':'Stock deducted · '+qty(r.log.stockUsed,'unit')));
     }
     card.append(action('View in schedule',()=>{if(canUse()){sheet.close();visitSlot(day,r.id)}}));
    }

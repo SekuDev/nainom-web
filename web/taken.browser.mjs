@@ -73,8 +73,15 @@ export async function exerciseTaken(browser){
   await p.screenshot({path:'artifacts/review-plan.png'});
   assert.ok(await p.locator('#reviewSheet').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
   await p.setViewportSize({width:360,height:800});
+  assert.equal(await p.textContent('#reviewCount'),'1 schedule');
   await p.tap('#reviewList button');await p.waitForSelector('#stockDialog[open]');
   await p.keyboard.press('Escape');
+  await p.tap('#theme');await p.waitForSelector('body[data-theme=night]');
+  await p.tap('#reviewLaunch');await p.tap('#reviewSheet [data-review=supply]');
+  await p.tap('#reviewList summary');
+  await p.locator('#reviewList article').first().evaluate(el=>el.scrollIntoView({block:'start'}));
+  await p.waitForTimeout(480);await p.screenshot({path:'artifacts/review-night.png'});
+  await p.tap('[data-close-sheet="reviewSheet"]');await p.tap('#theme');
   await tab('cabinet');
   assert.equal(await p.textContent('.stock-line strong'),'1 unit remaining');
   assert.equal(await p.getAttribute('.stock-line','data-level'),'low');
