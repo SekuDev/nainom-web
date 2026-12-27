@@ -564,3 +564,50 @@ html[data-entry=app] body:not([data-glass=off]) #dock .dock-lens:before{
 #doseChecks button{width:100%;text-align:start;margin-top:4px}
 #today .dose-check{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0;border-top:1px solid var(--edge);padding-top:8px}
 #today .dose-check small{flex:1 1 145px;font-size:13px;color:inherit;line-height:1.45;overflow-wrap:anywhere;white-space:normal;text-transform:none;letter-spacing:normal}
+
+/* Daily review */
+html[data-entry=app] body :is(#reviewLaunch,.review-link){
+ width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:start;
+ background:var(--paper);color:var(--ink);border:1px solid var(--rim);border-radius:20px;
+ box-shadow:var(--rest);padding:12px 15px;margin:10px 0;font-size:15px;min-height:48px
+}
+#reviewLaunch[hidden]{display:none!important}
+#reviewLaunch .review-icon{display:grid;place-items:center;border-radius:15px;width:42px;height:42px;flex:none;background:var(--stage);color:var(--accent)}
+#reviewLaunch span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+#reviewLaunch small{display:block;color:var(--soft);font-size:13px;font-weight:500;margin-top:3px}
+:is(#reviewLaunch,.review-link)>span:last-child{font-size:23px;color:var(--accent)}
+#reviewSheet{width:min(96vw,570px);overflow:auto}
+#reviewSheet .review-switch{display:flex;flex-wrap:wrap;padding:4px;background:var(--dc-recess);border-radius:18px;margin:12px 0;gap:2px}
+html[data-entry=app] #reviewSheet .review-switch button{flex:1 0 auto;min-height:44px;background:transparent;padding:6px 8px;font-size:14px;color:var(--soft);border:none;box-shadow:none;border-radius:14px}
+html[data-entry=app] #reviewSheet .review-switch button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--rest)}
+#reviewIntro{background:linear-gradient(120deg,#031c49f5,#073576cc),url(./bay-night.webp) center/cover;color:white;padding:16px;border-radius:23px;font-size:14px;line-height:1.48}
+#reviewIntro strong{font:700 23px/1.15 var(--title-face);color:white}
+#reviewIntro p{color:#edf6ff;font-size:14px;margin:6px 0}
+#reviewIntro small{color:#effaff;font-size:12px;white-space:pre-wrap}
+.review-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:14px}
+html[data-entry=app] #reviewIntro .review-days button{background:#ffffff0f;border:1px solid #ffffff30;border-radius:14px;box-shadow:none;color:white;font-size:15px;min-width:0;padding:4px 0;display:grid;gap:5px;justify-items:center}
+html[data-entry=app] #reviewIntro .review-days button[aria-pressed=true]{border-color:#68f2dd;background:#47dbd933}
+.review-bar{display:flex;flex-direction:column-reverse;overflow:hidden;width:9px;height:44px;border-radius:8px;background:#ffffff32}
+.review-bar i,.review-meter i{display:block;background:#62f2db}
+.review-bar .unsure{background:#ffcb72}
+#reviewQuery,.review-delay select{width:100%;min-height:48px;font-size:16px}
+.review-delay{display:grid;margin:12px 0;gap:6px}
+#alertPreview{display:block;line-height:1.5;margin-bottom:10px}
+.review-settings{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:10px 0}
+.review-settings label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+#reviewConfirm{appearance:auto;min-height:22px;flex:none;width:22px;height:22px;margin:0;accent-color:var(--deep)}
+#reviewList .review-item{border:1px solid var(--edge);padding:16px;margin-top:10px;background:var(--paper);box-shadow:var(--rest);border-radius:20px;overflow-wrap:anywhere}
+#reviewList strong{display:block;font-size:19px;line-height:1.3;margin-top:4px}
+#reviewList b{display:block;color:var(--accent);font-size:14px}
+#reviewList .review-warn{border-inline-start:3px solid #d99327;padding-inline-start:8px;color:var(--ink)}
+#reviewList summary{font-size:14px;line-height:1.4;padding:13px 0;cursor:pointer}
+#reviewList p{font-size:15px;margin:8px 0}
+.review-meter{overflow:hidden;border-radius:9px;background:var(--dc-recess);height:9px;margin:10px 0}
+.review-meter i{height:100%;background:linear-gradient(90deg,#1664d2,#00aa94)}
+html[data-entry=app] #reviewSheet :is(.review-settings,.review-item) button,#reviewMore{min-height:44px;border-radius:15px;background:var(--stage);color:var(--accent);padding:9px 13px;font-size:14px}
+#reviewList button,#reviewMore{width:100%;margin-top:10px}
+@media(max-width:380px){
+ #reviewIntro{padding:12px 8px}
+ #reviewIntro .review-days small{font-size:10px}
+ html[data-entry=app] #reviewOptions button{flex:1 1 40%}
+}

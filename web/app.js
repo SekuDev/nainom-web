@@ -1,3 +1,4 @@
+import {setupReview} from './review.mjs';
 import {setupAlerts} from './reminders.mjs';
 import {setupCoast,journalWeek} from './coast.mjs';
 import {setupCalendar,inRange} from './calendar.mjs';
@@ -115,7 +116,14 @@ function lastRecords(){
 function lastText(log){
  if(!log)return 'No matching entry on this device. A missing record cannot confirm a missed dose.';
  const stamp=new Date(log.recorded).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
- return 'Last entry for this name · Scheduled '+log.day+' at '+timeText(log.time)+'. Logged '+stamp+'. This is the entry time, not proof of when it was taken.';
+ return 'Last entry for this name · Scheduled '+log.day+' at '+timeText(log.time)+'. Logged '+stamp+'. '+(log.takenAt?'Reported intake '+new Date(log.takenAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})+'.':'Actual intake time unknown.');
+}
+function visitSlot(day,id){
+ visitDate(day);
+ const target=$$('#today [data-do="take"]').find(x=>x.dataset.id===id&&!x.disabled);
+ if(target){
+  target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'instant'});
+ }
 }
 function showChecks(){
  const panel=$('#doseChecks'),items=[];
@@ -128,10 +136,7 @@ function showChecks(){
   const b=node('button','',m.name+' · '+c.day+' · '+timeText(c.time)+' ›');
   b.type='button';
   b.onclick=()=>{
-   visitDate(c.day);
-   const id=m.time===c.time?m.id:m.id+'@'+c.time;
-   const target=$$('#today [data-do="take"]').find(x=>x.dataset.id===id);
-   target?.focus({preventScroll:true});target?.scrollIntoView({block:'center'});
+   visitSlot(c.day,m.time===c.time?m.id:m.id+'@'+c.time);
   };
   panel.append(b);
  }
@@ -215,9 +220,11 @@ function handleDose(button,id){
    cancel:'Go back',accept:'Record already taken',run:commit});
   return;
  }
- if(unresolved||review||(button.id==='nextDoseMark'&&performance.now()<nextDoseGuardUntil)){
-  showCareConfirm({title:unresolved?'Check before logging':review?'Review this dose record':'Record a different dose?',subject,
-   body:caution+(review?risk.message:unresolved?'':'The previous tap moved to the next scheduled dose.')+' Only record a dose if you have already taken it. This record is not permission to take it.',
+ const rapid=button.id==='nextDoseMark'&&performance.now()<nextDoseGuardUntil;
+ if(unresolved||review||rapid||state.confirmDoses===true){
+  showCareConfirm({title:unresolved?'Check before logging':review?'Review this dose record':rapid?'Record a different dose?':'Mark this dose taken?',subject,
+   stockPreview:state.confirmDoses===true&&delta<0?'Update stock from '+before+' to '+(before+delta):'',
+   body:caution+(review?risk.message:unresolved?'':rapid?'The previous tap moved to the next scheduled dose.':lastText(lastRecords().get(matchName(slot.name))))+' Only record a dose if you have already taken it. This record is not permission to take it.',
    cancel:'Go back',accept:'Record already taken',run:commit});
   return;
  }
@@ -238,6 +245,9 @@ function today(){
 $('#apexToday').disabled=date===dayKey();const week=$('#week'),weekFragment=document.createDocumentFragment();for(let i=-3;i<=3;i++){const d=shift(date,i),dt=new Date(d+'T12:00:00'),b=node('button','day'+(d===date?' selected':''));b.dataset.date=d;b.disabled=!inRange(d);b.setAttribute('aria-pressed',String(d===date));b.setAttribute('aria-label',d+(days.has(d)?', recorded activity':''));b.append(node('span','',dt.toLocaleDateString(undefined,{weekday:'short'})),node('b','',dt.getDate()),node('span','record-dot',days.has(d)?'●':''));weekFragment.append(b)}week.replaceChildren(weekFragment);
 $('#logCaution').hidden=date>dayKey()||!p.pending||filter==='taken';
 showChecks();const records=lastRecords();
+ $('#reviewLaunch').hidden=!state.meds.length;
+ const latest=Array.from(records.values()).sort((a,b)=>Date.parse(b.recorded)-Date.parse(a.recorded))[0];
+ $('#reviewSummary').textContent=latest?'Last logged · '+latest.name+' · '+new Date(latest.recorded).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'7-day history, reminders and stock';
 $('#nextDose .dose-check')?.remove();
 const tl=$('#timeline'),timelineFragment=document.createDocumentFragment();const next=all.find(m=>!state.logs[logKey(date,m.id)]);const showNext=!!next&&date===dayKey()&&filter==='all';$('#nextDose').hidden=!showNext;$('#nextDoseMark').disabled=!showNext;if(!showNext){
  delete $('#nextDoseMark').dataset.id;
@@ -293,7 +303,7 @@ function records({summary=true}={}){
  const notes=state.notes.filter(item=>match(item.day,item.text)).reverse().sort((a,b)=>b.day.localeCompare(a.day));
  const historyFragment=document.createDocumentFragment(),noteFragment=document.createDocumentFragment();
  if(!logs.length)empty(historyFragment,'No matching dose records.');
- for(const l of logs.slice(0,journalLimits.logs)){const row=node('div','history'),copy=node('div');copy.append(node('strong','',l.name),node('div','',l.day+' · '+l.time+' · '+l.dose));const timeEditor=node('details','history-intake');timeEditor.append(node('summary','',l.takenAt?'Actual intake time recorded':'Add actual intake time'));const label=node('label','','When was this dose actually taken?'),input=node('input');input.type='datetime-local';const localValue=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);input.max=localValue(new Date());input.value=l.takenAt?localValue(new Date(l.takenAt)):'';label.append(input);const set=node('button','','Save intake time');set.type='button';set.addEventListener('click',()=>{const k=logKey(l.day,l.id);if(!mayChangeCare()||state.logs[k]!==l){notify('Record changed. Check again.');return}const at=input.value?new Date(input.value):null;if(at&&(!Number.isFinite(at.getTime())||at.getTime()>Date.now())){notify('Enter an actual time that is not in the future.');return}if(at)l.takenAt=at.toISOString();else delete l.takenAt;change(at?'Intake time saved':'Intake time removed')});timeEditor.append(label,node('small','','Use only a time you know. Leave blank if uncertain; the scheduled and recorded times are not proof of intake.'),set);copy.append(timeEditor);row.append(copy,node('small','','Recorded'));historyFragment.append(row)}
+ for(const l of logs.slice(0,journalLimits.logs)){const row=node('div','history'),copy=node('div');copy.append(node('strong','',l.name),node('div','',l.day+' · '+l.time+' · '+l.dose));copy.append(node('small','','Logged '+new Date(l.recorded).toLocaleString()+(l.takenAt?' · Reported intake '+new Date(l.takenAt).toLocaleString():'')));const timeEditor=node('details','history-intake');timeEditor.append(node('summary','',l.takenAt?'Actual intake time recorded':'Add actual intake time'));const label=node('label','','When was this dose actually taken?'),input=node('input');input.type='datetime-local';const localValue=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);input.max=localValue(new Date());input.value=l.takenAt?localValue(new Date(l.takenAt)):'';label.append(input);const set=node('button','','Save intake time');set.type='button';set.addEventListener('click',()=>{const k=logKey(l.day,l.id);if(!mayChangeCare()||state.logs[k]!==l){notify('Record changed. Check again.');return}const at=input.value?new Date(input.value):null;if(at&&(!Number.isFinite(at.getTime())||at.getTime()>Date.now())){notify('Enter an actual time that is not in the future.');return}if(at)l.takenAt=at.toISOString();else delete l.takenAt;change(at?'Intake time saved':'Intake time removed')});timeEditor.append(label,node('small','','Use only a time you know. Leave blank if uncertain; the scheduled and recorded times are not proof of intake.'),set);copy.append(timeEditor);row.append(copy,node('small','','Recorded'));historyFragment.append(row)}
  if(!notes.length)empty(noteFragment,'No matching notes.');
  for(const item of notes.slice(0,journalLimits.notes)){const row=node('div','history'),copy=node('div');copy.append(node('div','',item.text),node('small','',item.day));const actions=node('div','note-actions');const edit=button('Edit','edit-note',item.id);edit.addEventListener('click',()=>{if(mayChangeCare())openNote(item)});actions.append(edit,button('Delete','delete-note',item.id));row.append(copy,actions);noteFragment.append(row)}
  h.replaceChildren(historyFragment);n.replaceChildren(noteFragment);
@@ -531,7 +541,7 @@ async function clearLocalRecords(){
  if(clearBusy||backupBusy||vaultBusy||pendingWrites||storageRetryBusy||storageUnsaved||storageIssue||vaultEnvelope&&!vaultSession){notify('Finish saving or resolve the storage notice before deleting records.');return}
  if(emptyRecords()){notify('No local care records to delete.');return}
  if(!confirm('Permanently delete all local medicine schedules, dose records, notes and care workspace entries in this browser? This cannot be undone. Existing downloaded backups and cloud preview data are not deleted.'))return;
- const next={...fresh(),theme:state.theme,motion:state.motion,glass:state.glass,sound:state.sound,haptics:state.haptics,reading:state.reading};
+ const next={...fresh(),theme:state.theme,motion:state.motion,glass:state.glass,sound:state.sound,haptics:state.haptics,reading:state.reading,confirmDoses:state.confirmDoses===true};
  for(const key of ['layout','scene','shortcuts','palette','contrast','lockMinutes','privacy','lastRotation'])next.ascension[key]=structuredClone(state.ascension[key]);
  const shell=$('.shell'),wasInert=shell.inert,b=$('[data-do=reset]');clearBusy=true;b.disabled=true;shell.inert=true;
  try{if(!await writeState(next)){paintStorageStatus();notify('Records were not deleted. Resolve the storage notice and try again.');return}state=next;storageUnsaved=false;paintStorageStatus();render();await alerts.stop().catch(()=>{});notify('Local records deleted');}
@@ -610,3 +620,5 @@ settingsQuery.addEventListener('input',findSettings);
 document.addEventListener('nainom:routechange',()=>{if(active!=='settings'&&settingsQuery.value){settingsQuery.value='';findSettings()}});
 
 refreshCoast=setupCoast({getState:()=>state,getDate:()=>date,visit:visitDate,canUse:canUseAscension,timeText,openSupplyEditor:openStock,openPackages});
+
+setupReview({getState:()=>state,canUse:canUseAscension,visitSlot,openStock,timeText,change});

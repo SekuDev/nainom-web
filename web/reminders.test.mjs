@@ -42,3 +42,16 @@ test('unsure replaces routine nudges with opt-in checks across midnight',()=>{
  med.checks=[];
  assert.deepEqual(pending({meds:[med],logs:{[day+'|one']:true}},at+45*60000,at,true),[]);
 });
+test('only upcoming checks when enabling after a flag, adjustable delay and midnight',()=>{
+ const meds=[{...m,extraTimes:[],checks:[{day,time:m.time,at}]}];
+ const run=(age,start,delay)=>pending({meds,logs:{}},at+age*60000,at+start*60000,true,delay);
+ assert.equal(run(15,4)[0].stage,1);
+ assert.equal(run(18,17).length,0);
+ assert.equal(run(45,17)[0].stage,2);
+ assert.equal(run(5,1,'early')[0].stage,1);
+ assert.equal(run(15,1,'early')[0].stage,2);
+ assert.equal(run(26,1,'early').length,0);
+ assert.equal(run(45,1,'spaced')[0].stage,1);
+ assert.equal(run(60,1,'spaced')[0].stage,2);
+ assert.equal(run(71,1,'spaced').length,0);
+});
