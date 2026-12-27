@@ -18,22 +18,26 @@ export function notice(index,explicit){
 }
 
 // Group simultaneous times. Never turn a missing log into a dosing instruction.
-export function pending(state,now,since,repeats){
+const cadence=id=>id==='early'?[5,15]:id==='spaced'?[30,60]:[15,45];
+export function pending(state,now,since,repeats,delay){
+ const [first,last]=cadence(delay);
  const today=dayKey(new Date(now)), times=new Set(), reviews=new Set();
  if(repeats)for(const med of state.meds)for(const check of med.checks||[]){
   const age=(now-check.at)/minute;
-  if(check.at>=since&&age>=15&&age<=55)reviews.add(check.at);
+  // Opt in to upcoming follow-ups, even for a flag created before enabling alerts.
+  const due=age>=last?last:first;
+  if(age>=due&&age<=last+10&&check.at+due*minute>=since)reviews.add(check.at);
  }
  for(const day of [shift(today,-1),today]){
   for(const slot of schedule(state.meds,day)){
    if(state.logs[logKey(day,slot.id)]||slot.checks?.some(c=>c.day===day&&c.time===slot.time))continue;
    const at=Date.parse(day+'T'+slot.time+':00');
-   if(at>=since&&at<=now&&now-at<=(repeats?55:10)*minute)times.add(at);
+   if(at>=since&&at<=now&&now-at<=(repeats?last+10:10)*minute)times.add(at);
   }
  }
- return [...reviews].map(at=>({at:'review-'+at,stage:now-at>=45*minute?2:1,review:true})).concat([...times].map(at=>{
+ return [...reviews].map(at=>({at:'review-'+at,stage:now-at>=last*minute?2:1,review:true})).concat([...times].map(at=>{
   const age=(now-at)/minute;
-  return {at,stage:repeats&&age>=45?2:repeats&&age>=15?1:0};
+  return {at,stage:repeats&&age>=last?2:repeats&&age>=first?1:0};
  }));
 }
 
@@ -68,11 +72,20 @@ export function setupAlerts({getState,canUse,notify,visit}){
  }
  function ring(){sound.currentTime=0;return sound.play()}
  $('alertListen').onclick=()=>ring().catch(()=>status.textContent='Sound unavailable. Check your media volume.');
+ const delay=$('reviewDelay');
+ function preview(){
+  const [first,last]=cadence(delay.value);
+  delay.disabled=!$('repeats').checked;
+  $('alertPreview').textContent=delay.disabled?'One scheduled alert. No follow-ups.':
+   'Example · A 9:00 AM entry gets follow-ups at 9:'+String(first).padStart(2,'0')+' and '+(last===60?'10:00':'9:'+last)+' AM if still open. Only upcoming alerts are included.';
+ }
  const options=['explicit','repeats','bell'];
  function paint(){
   const p=read();
   button.textContent=p?'Turn off reminders':'Enable phone reminders';
   for(const id of options)$(id).checked=p?p[id]:id!=='explicit';
+  delay.value=p?.delay==='early'||p?.delay==='spaced'?p.delay:'standard';
+  preview();
   status.textContent=p?(window.Notification?.permission==='granted'?'On while Nainom is running and unlocked.':'Paused. Allow notifications in your browser settings.'):'Off on this device.';
  }
  const registration=()=>navigator.serviceWorker?.getRegistration();
@@ -94,20 +107,24 @@ export function setupAlerts({getState,canUse,notify,visit}){
    const reg=await registration();
    if(!reg?.active||!reg.showNotification)throw Error();
    if(!canUse()||!$('ascReminder').open)return;
-   save({since:Math.floor(Date.now()/minute)*minute,index:0,seen:{},
+   save({since:Math.floor(Date.now()/minute)*minute,index:0,seen:{},delay:delay.value,
     ...Object.fromEntries(options.map(id=>[id,$(id).checked]))});
    paint();tick();
   }catch{status.textContent='Could not enable alerts. Try the installed app or use calendar alerts.'}
   finally{busy=button.disabled=false}
  };
- for(const id of options)$(id).onchange=()=>{
-  const p=read();if(p){save({...p,[id]:$(id).checked});tick()}
+ for(const id of [...options,'reviewDelay'])$(id).onchange=()=>{
+  try{
+   const p=read();
+   if(p){save({...p,...(id==='reviewDelay'?{delay:delay.value}:{[id]:$(id).checked})});tick()}
+   preview();
+  }catch{status.textContent='Could not save alert preferences.'}
  };
  async function check(){
   if(!read()||!canUse()||window.Notification?.permission!=='granted')return;
   const reg=await registration(),p=read();
   if(!reg||!p||!canUse())return;
-  const now=Date.now(),items=pending(getState(),now,p.since,p.repeats);
+  const now=Date.now(),items=pending(getState(),now,p.since,p.repeats,p.delay);
   if(!items.length){
    if(p.last){delete p.last;p.seen={};save(p);await dismiss(reg)}
    return;
